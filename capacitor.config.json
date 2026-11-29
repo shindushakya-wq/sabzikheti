@@ -1,0 +1,8 @@
+{
+  "appId": "com.cropsabzidoctor.app",
+  "appName": "CROP & SABZI DOCTOR",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
