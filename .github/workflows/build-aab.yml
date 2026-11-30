@@ -41,20 +41,23 @@ jobs:
 
       - name: Add AdMob App ID
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           from pathlib import Path
+
           strings_path = Path("android/app/src/main/res/values/strings.xml")
           content = strings_path.read_text(encoding="utf-8")
           if "admob_app_id" not in content:
-              content = content.replace("</resources>", "    <string name=\"admob_app_id\">ca-app-pub-9080924068230638~1931518908</string>\n</resources>")
+              entry = '    <string name="admob_app_id">ca-app-pub-9080924068230638~1931518908</string>\n</resources>'
+              content = content.replace("</resources>", entry)
               strings_path.write_text(content, encoding="utf-8")
+
           manifest_path = Path("android/app/src/main/AndroidManifest.xml")
           mcontent = manifest_path.read_text(encoding="utf-8")
-          meta = "        <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"@string/admob_app_id\"/>\n"
+          meta = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id"/>\n'
           if "com.google.android.gms.ads.APPLICATION_ID" not in mcontent:
               mcontent = mcontent.replace("</application>", meta + "    </application>")
               manifest_path.write_text(mcontent, encoding="utf-8")
-          '
+          EOF
 
       - name: Configure Release Signing
         env:
@@ -65,25 +68,29 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.keystore
-            python3 -c '
-            from pathlib import Path
-            gradle_path = Path("android/app/build.gradle")
-            g = gradle_path.read_text(encoding="utf-8")
-            signing_block = """
-    signingConfigs {
-        release {
-            storeFile file("release-key.keystore")
-            storePassword System.getenv("STORE_PASSWORD")
-            keyAlias System.getenv("KEY_ALIAS")
-            keyPassword System.getenv("KEY_PASSWORD")
-        }
-    }
-"""
-            if "signingConfigs" not in g:
-                g = g.replace("buildTypes {", signing_block + "\n    buildTypes {")
-            g = g.replace("release {\n            minifyEnabled false", "release {\n            signingConfig signingConfigs.release\n            minifyEnabled false")
-            gradle_path.write_text(g, encoding="utf-8")
-            '
+            python3 - << 'EOF'
+          from pathlib import Path
+
+          gradle_path = Path("android/app/build.gradle")
+          g = gradle_path.read_text(encoding="utf-8")
+          signing_block = """
+          signingConfigs {
+              release {
+                  storeFile file("release-key.keystore")
+                  storePassword System.getenv("STORE_PASSWORD")
+                  keyAlias System.getenv("KEY_ALIAS")
+                  keyPassword System.getenv("KEY_PASSWORD")
+              }
+          }
+          """
+          if "signingConfigs" not in g:
+              g = g.replace("buildTypes {", signing_block + "\n    buildTypes {")
+          g = g.replace(
+              "release {\n            minifyEnabled false",
+              "release {\n            signingConfig signingConfigs.release\n            minifyEnabled false"
+          )
+          gradle_path.write_text(g, encoding="utf-8")
+          EOF
           fi
 
       - name: Build Release AAB
