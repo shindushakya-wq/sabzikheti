@@ -56,13 +56,43 @@ jobs:
               manifest_path.write_text(mcontent, encoding="utf-8")
           '
 
-      - name: Build Debug AAB
+      - name: Configure Release Signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.keystore
+            python3 -c '
+            from pathlib import Path
+            gradle_path = Path("android/app/build.gradle")
+            g = gradle_path.read_text(encoding="utf-8")
+            signing_block = """
+    signingConfigs {
+        release {
+            storeFile file("release-key.keystore")
+            storePassword System.getenv("STORE_PASSWORD")
+            keyAlias System.getenv("KEY_ALIAS")
+            keyPassword System.getenv("KEY_PASSWORD")
+        }
+    }
+"""
+            if "signingConfigs" not in g:
+                g = g.replace("buildTypes {", signing_block + "\n    buildTypes {")
+            g = g.replace("release {\n            minifyEnabled false", "release {\n            signingConfig signingConfigs.release\n            minifyEnabled false")
+            gradle_path.write_text(g, encoding="utf-8")
+            '
+          fi
+
+      - name: Build Release AAB
         run: |
           cd android
-          ./gradlew bundleDebug
+          ./gradlew bundleRelease
 
       - name: Upload AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: crop-sabzi-doctor-aab
-          path: android/app/build/outputs/bundle/debug/app-debug.aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
