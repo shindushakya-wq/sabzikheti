@@ -409,7 +409,6 @@
       letter-spacing: 0.2px;
     }
 
-    /* Swipeable Photo Carousel + Dots */
     .var-carousel-box {
       margin-bottom: 14px;
     }
@@ -579,9 +578,9 @@
     .card-services { background: #f1f5f9; border-color: #cbd5e1; } .card-services h3 { color: #334155; }
 
     .video-card-item { background: white; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
-    .video-thumb-box { position: relative; width: 100%; height: 95px; background: #000; }
+    .video-thumb-box { position: relative; width: 100%; height: 175px; background: #000; }
     .video-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
-    .video-play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.6); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .video-play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.65); color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
     .video-card-title { font-size: 11.5px; font-weight: bold; color: #1f2937; padding: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .social-box { background: white; border-radius: 14px; padding: 14px; margin-top: 15px; text-align: center; border: 1px solid #e5e7eb; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
@@ -936,7 +935,7 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v13.3
+      CROP & SABZI DOCTOR • v13.4
     </div>
   </div>
 
@@ -1612,7 +1611,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '13.3';
+    const APP_VERSION = '13.4';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
 
@@ -4301,6 +4300,43 @@
       window.activeStories = list;
     }
 
+    function extractYouTubeVideoId(url) {
+      if (!url || typeof url !== 'string') return '';
+      const clean = url.trim();
+      const patterns = [
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{6,})/i,
+        /(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.+&v=)([a-zA-Z0-9_-]{6,})/i,
+        /(?:youtu\.be\/)([a-zA-Z0-9_-]{6,})/i,
+        /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{6,})/i
+      ];
+      for (const pat of patterns) {
+        const match = clean.match(pat);
+        if (match && match[1]) return match[1];
+      }
+      return '';
+    }
+
+    function playVideoInsideCard(cardEl, videoUrl) {
+      if (!cardEl || !videoUrl) return;
+      const ytId = extractYouTubeVideoId(videoUrl);
+      const mediaBox = cardEl.querySelector('.video-thumb-box');
+      if (!mediaBox) return;
+
+      if (ytId) {
+        const embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&playsinline=1&rel=0`;
+        mediaBox.innerHTML = `
+          <iframe
+            src="${embedSrc}"
+            style="width:100%; height:100%; border:0; display:block;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>`;
+        cardEl.onclick = null;
+      } else {
+        window.open(videoUrl, '_blank');
+      }
+    }
+
     function renderDynamicVideos() {
       const container = document.getElementById('dynamicVideosContainer');
       if (!container) return;
@@ -4310,7 +4346,16 @@
         vids = [{ title: "YouTube", thumbnail: "https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400", videoUrl: "https://www.youtube.com/@NMGKISAN" }];
       }
       vids.forEach(v => {
-        container.innerHTML += `<div class="video-card-item" onclick="window.open('${v.videoUrl.replace(/'/g, "\\'")}', '_blank')"><div class="video-thumb-box"><img src="${v.thumbnail.replace(/"/g, '&quot;')}" onerror="this.src='https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400'"><div class="video-play-icon">▶</div></div><div class="video-card-title">${escapeHtml(v.title)}</div></div>`;
+        const safeUrlJs = String(v.videoUrl || '').replace(/'/g, "\\'");
+        const safeThumb = String(v.thumbnail || '').replace(/"/g, '&quot;');
+        container.innerHTML += `
+          <div class="video-card-item" onclick="playVideoInsideCard(this, '${safeUrlJs}')">
+            <div class="video-thumb-box">
+              <img src="${safeThumb}" onerror="this.src='https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400'">
+              <div class="video-play-icon">▶</div>
+            </div>
+            <div class="video-card-title">${escapeHtml(v.title)}</div>
+          </div>`;
       });
     }
 
