@@ -409,6 +409,61 @@
       letter-spacing: 0.2px;
     }
 
+    /* Swipeable Photo Carousel + Dots */
+    .var-carousel-box {
+      margin-bottom: 14px;
+    }
+    .var-carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      -webkit-overflow-scrolling: touch;
+    }
+    .var-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    .var-carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 210px;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .var-carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .var-carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .var-carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: none;
+      padding: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .var-carousel-dot.active {
+      background: #15803d;
+      transform: scale(1.25);
+    }
+
     .stories-wrapper { display: flex; gap: 12px; overflow-x: auto; padding: 12px 4px; background: #ffffff; border-radius: 14px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); -webkit-overflow-scrolling: touch; }
     .stories-wrapper::-webkit-scrollbar { display: none; }
     .story-item { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; text-align: center; }
@@ -572,8 +627,6 @@
     .arrow { color: #9ca3af; font-weight: bold; }
 
     .variety-card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 16px; border: 1px solid #e5e7eb; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .var-photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .var-photo { width: 100%; height: 150px; object-fit: contain; border-radius: 10px; background-color: #f8fafc; display: block; border: 1px solid #e2e8f0; cursor: pointer; padding: 6px; }
 
     .var-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
     .badge-variety { background: #e8f5e9; color: #1b5e20; font-size: 12px; padding: 4px 10px; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #bbf7d0; }
@@ -883,7 +936,7 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v13.2
+      CROP & SABZI DOCTOR • v13.3
     </div>
   </div>
 
@@ -1559,7 +1612,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '13.2';
+    const APP_VERSION = '13.3';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
 
@@ -1783,6 +1836,65 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function buildPhotoCarouselHtml(photos, carouselId) {
+      if (!Array.isArray(photos) || photos.length === 0) return '';
+      const validPhotos = photos.filter(u => typeof u === 'string' && u.trim().startsWith('http'));
+      if (validPhotos.length === 0) return '';
+
+      if (validPhotos.length === 1) {
+        const safeSingle = validPhotos[0].trim().replace(/"/g, '&quot;');
+        const safeSingleJs = validPhotos[0].trim().replace(/'/g, "\\'");
+        return `
+          <div class="var-carousel-box">
+            <div class="var-carousel-track">
+              <div class="var-carousel-slide">
+                <img src="${safeSingle}" alt="Photo" onclick="openImageModal('${safeSingleJs}')" onerror="this.remove()">
+              </div>
+            </div>
+          </div>`;
+      }
+
+      const slidesHtml = validPhotos.map((u) => {
+        const safeUrl = u.trim().replace(/"/g, '&quot;');
+        const safeJs = u.trim().replace(/'/g, "\\'");
+        return `
+          <div class="var-carousel-slide">
+            <img src="${safeUrl}" alt="Photo" onclick="openImageModal('${safeJs}')" onerror="this.remove()">
+          </div>`;
+      }).join('');
+
+      const dotsHtml = validPhotos.map((_, dIdx) => `
+        <button type="button" class="var-carousel-dot ${dIdx === 0 ? 'active' : ''}" data-dot-idx="${dIdx}" aria-label="Photo ${dIdx + 1}" onclick="scrollCarouselToSlide('${carouselId}', ${dIdx})"></button>
+      `).join('');
+
+      return `
+        <div class="var-carousel-box">
+          <div class="var-carousel-track" id="${carouselId}" onscroll="syncCarouselDots('${carouselId}')">
+            ${slidesHtml}
+          </div>
+          <div class="var-carousel-dots" id="${carouselId}_dots">${dotsHtml}</div>
+        </div>`;
+    }
+
+    function scrollCarouselToSlide(carouselId, slideIdx) {
+      const track = document.getElementById(carouselId);
+      if (!track) return;
+      track.scrollTo({
+        left: slideIdx * track.clientWidth,
+        behavior: 'smooth'
+      });
+    }
+
+    function syncCarouselDots(carouselId) {
+      const track = document.getElementById(carouselId);
+      const dotsWrap = document.getElementById(`${carouselId}_dots`);
+      if (!track || !dotsWrap || !track.clientWidth) return;
+      const activeIdx = Math.round(track.scrollLeft / track.clientWidth);
+      dotsWrap.querySelectorAll('.var-carousel-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIdx);
+      });
     }
 
     function setSafeTrCache(key, value) {
@@ -4669,13 +4781,15 @@
       if (list.length === 0) {
         container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280; padding:20px;">⭐ ${escapeHtml(t.lblNoFav)}</div>`;
       } else {
-        list.forEach(v => {
+        list.forEach((v, fIdx) => {
           const pInfo = parsePriceAndDiscount(v.price, v.discount);
           const rateVal = pInfo.unitPrice > 0
             ? (pInfo.hasDiscount ? `<s style="color:#6b7280;">₹${pInfo.unitPrice}</s> <b>₹${pInfo.finalUnitPrice}</b>` : `<b>₹${pInfo.unitPrice}</b>`)
             : `<b>${escapeHtml(v.price || t.lblAskWhatsApp)}</b>`;
+          const carouselHtml = buildPhotoCarouselHtml(v.photos, `favCarousel_${fIdx}`);
           container.innerHTML += `
             <div class="variety-card">
+              ${carouselHtml}
               <div class="var-header-row">
                 <span class="badge-variety">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)}</span>
                 <span class="badge-company">${escapeHtml(v.company)}</span>
@@ -4812,14 +4926,7 @@
       const savedClass = isSaved ? "saved" : "";
       const pInfo = parsePriceAndDiscount(v.price, v.discount);
 
-      let photosHtml = '';
-      if (v.photos && v.photos.length > 0) {
-        photosHtml += '<div class="var-photo-grid">';
-        v.photos.forEach(img => {
-          photosHtml += `<img src="${img.replace(/"/g, '&quot;')}" class="var-photo" onclick="openImageModal('${img.replace(/'/g, "\\'")}')">`;
-        });
-        photosHtml += '</div>';
-      }
+      const carouselHtml = buildPhotoCarouselHtml(v.photos, `varDetailCarousel_${idx}`);
 
       const rateDisplay = pInfo.unitPrice > 0
         ? (pInfo.hasDiscount
@@ -4880,7 +4987,7 @@
 
       document.getElementById('varietyDetailContainer').innerHTML = `
         <div class="variety-card">
-          ${photosHtml}
+          ${carouselHtml}
           <div class="var-header-row">
             <span class="badge-variety">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)}</span>
             <span class="badge-company">${escapeHtml(v.company)}</span>
@@ -4968,7 +5075,7 @@
           const cleanSymptoms = escapeHtml(d.symptoms);
           const cleanCure = escapeHtml(d.cure);
           const p = (d.photo && d.photo.trim().startsWith('http'))
-            ? `<img src="${d.photo.trim().replace(/"/g, '&quot;')}" class="disease-photo" onclick="openImageModal('${d.photo.trim().replace(/'/g, "\\'")}')" alt="${cleanName}">`
+            ? `<img src="${d.photo.trim().replace(/"/g, '&quot;')}" class="disease-photo" onclick="openImageModal('${d.photo.trim().replace(/'/g, "\\'")}')" alt="${cleanName}" onerror="this.remove()">`
             : '';
           const iconEmoji = getCropEmoji(crop);
 
@@ -5015,7 +5122,7 @@
         container.innerHTML = `<div class="variety-card" style="text-align:center;">-</div>`;
       } else {
         steps.forEach(s => {
-          const p = (s.photo && s.photo.trim().startsWith('http')) ? `<img src="${s.photo.trim().replace(/"/g, '&quot;')}" style="max-height:140px; width:100%; object-fit:contain; border-radius:8px; margin-top:6px;" onclick="openImageModal('${s.photo.trim().replace(/'/g, "\\'")}')">` : '';
+          const p = (s.photo && s.photo.trim().startsWith('http')) ? `<img src="${s.photo.trim().replace(/"/g, '&quot;')}" style="max-height:140px; width:100%; object-fit:contain; border-radius:8px; margin-top:6px;" onclick="openImageModal('${s.photo.trim().replace(/'/g, "\\'")}')" onerror="this.remove()">` : '';
           container.innerHTML += `<div class="schedule-step"><b>⏱️ ${escapeHtml(t.lblTime)}: ${escapeHtml(s.time)}</b><p>🧪 <b>${escapeHtml(t.lblMed)}:</b> ${escapeHtml(s.med)}</p><p>🎯 <b>${escapeHtml(t.lblPurpose)}:</b> ${escapeHtml(s.purpose)}</p>${p}</div>`;
         });
       }
@@ -5153,7 +5260,7 @@
       }
       list.forEach(c => {
         const cleanName = escapeHtml(c.name);
-        const p = (c.photo && c.photo.trim().startsWith('http')) ? `<div class="chem-img-side"><img src="${c.photo.trim().replace(/"/g, '&quot;')}" onclick="openImageModal('${c.photo.trim().replace(/'/g, "\\'")}')" alt="${cleanName}"></div>` : '';
+        const p = (c.photo && c.photo.trim().startsWith('http')) ? `<div class="chem-img-side"><img src="${c.photo.trim().replace(/"/g, '&quot;')}" onclick="openImageModal('${c.photo.trim().replace(/'/g, "\\'")}')" alt="${cleanName}" onerror="this.remove()"></div>` : '';
         container.innerHTML += `
           <div class="chem-card">
             <div class="chem-title">🧪 ${cleanName} (${escapeHtml(c.type)})</div>
@@ -5501,7 +5608,8 @@
 
       container.innerHTML = '';
       cropRows.forEach(item => {
-        container.innerHTML += `<div class="list-item" onclick="openAtoZDetail('${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${getCropEmoji(item.rawCrop)}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
+        const thumbHtml = resolveCropThumbHtml(item.rawCrop || item.origCrop);
+        container.innerHTML += `<div class="list-item" onclick="openAtoZDetail('${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${thumbHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
       });
 
       const t = getT();
@@ -5524,8 +5632,14 @@
       }
 
       const cleanTitle = escapeHtml(d.titleText);
+      const cropImgUrl = getSheetCropPhotoUrl(d.rawCrop || crop) || getMappedCropImageUrl(d.rawCrop || crop) || '';
+      const heroImgHtml = cropImgUrl
+        ? `<div style="margin-bottom:12px; text-align:center;"><img src="${cropImgUrl.replace(/"/g, '&quot;')}" alt="${cleanTitle}" style="width:100%; max-height:190px; object-fit:contain; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0; padding:6px; cursor:pointer;" onclick="openImageModal('${cropImgUrl.replace(/'/g, "\\'")}')" onerror="this.remove()"></div>`
+        : '';
+
       container.innerHTML = `
         <div class="variety-card" style="border-left:5px solid #16a34a; padding:16px;">
+          ${heroImgHtml}
           <h3 style="color:#1b5e20; font-size:18px; margin-bottom:12px;">${getCropEmoji(d.rawCrop || crop)} ${cleanTitle}</h3>
           <div class="schedule-step"><b>1. 🟫 ${escapeHtml(await translateSheetText('मिट्टी', currentLang))}</b><p>${escapeHtml(d.soil)}</p></div>
           <div class="schedule-step"><b>2. 🌱 ${escapeHtml(await translateSheetText('बुवाई', currentLang))}</b><p>${escapeHtml(d.sowing)}</p></div>
