@@ -780,7 +780,7 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v12.7
+      CROP & SABZI DOCTOR • v12.9
     </div>
   </div>
 
@@ -930,7 +930,7 @@
       </div>
       <div class="menu-box card-companies" id="menuCard_gComp" onclick="showCompaniesList()">
         <div class="icon" id="menuIcon_gComp" data-fallback="🏢">🏢</div>
-        <div class="card-label-wrap"><h3 id="gComp">All कंपनी बीज</h3></div>
+        <div class="card-label-wrap"><h3 id="gComp">All Brands</h3></div>
       </div>
       <div class="menu-box card-chemicals" id="menuCard_gChem" onclick="showChemicalsScreen()">
         <div class="icon" id="menuIcon_gChem" data-fallback="🧪">🧪</div>
@@ -1430,7 +1430,7 @@
     <div id="cropDiseasesContainer"></div>
   </div>
 
-  <!-- SCREEN: All कंपनी सूची -->
+  <!-- SCREEN: All Brands सूची -->
   <div id="screen-companies" class="screen">
     <div id="companiesContainer"></div>
   </div>
@@ -1451,8 +1451,30 @@
   </div>
 
   <script>
-    const APP_VERSION = '12.7';
+    const APP_VERSION = '12.9';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
+    const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
+
+    let bannerAdShownOnce = false;
+    async function initAndShowCapacitorBannerAd() {
+      if (bannerAdShownOnce) return;
+      try {
+        const cap = window.Capacitor;
+        const admob = cap && cap.Plugins && cap.Plugins.AdMob;
+        if (!cap || !cap.isNativePlatform || !cap.isNativePlatform() || !admob) {
+          return;
+        }
+        await admob.initialize({});
+        await admob.showBanner({
+          adId: ADMOB_BANNER_UNIT_ID,
+          adSize: "ADAPTIVE_BANNER",
+          position: "BOTTOM_CENTER",
+          margin: 68,
+          isTesting: false
+        });
+        bannerAdShownOnce = true;
+      } catch (e) {}
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyDoB-CCghRUdK3DVJqGkx3hQdJOA0YQB5s",
@@ -1487,6 +1509,7 @@
     let cropPhotoSheetMap = {};
     let buttonPhotoMap = {};
     let categoryPhotoMap = {};
+    let companyPhotoMap = {};
     let scheduleRecords = {};
     let protectionRecords = {};
     let chemicalsRecords = [];
@@ -1642,6 +1665,15 @@
         .replace(/<extra_id_\d+>/gi, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
+    }
+
+    function escapeHtml(str) {
+      return cleanExtraIdTokens(String(str || ''))
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function setSafeTrCache(key, value) {
@@ -1869,18 +1901,18 @@
       const qty = Math.max(1, parseInt(document.getElementById('orderQtyInput').value || '1', 10));
       const pInfo = parsePriceAndDiscount(v.price, v.discount);
 
-      let totalHtml = '<b>कुल राशि:</b> WhatsApp पर कन्फर्म करें';
+      let totalHtml = `<b>कुल राशि:</b> ${escapeHtml('WhatsApp पर कन्फर्म करें')}`;
       if (pInfo.unitPrice > 0) {
         const totalAmt = pInfo.finalUnitPrice * qty;
         totalHtml = `<b>कुल राशि (${qty} पैकेट):</b> <span style="color:#15803d; font-size:15px;">₹${totalAmt}</span>`
-          + (pInfo.hasDiscount ? ` <span style="font-size:11.5px; color:#dc2626;">(${pInfo.discountLabel} लागू)</span>` : '');
+          + (pInfo.hasDiscount ? ` <span style="font-size:11.5px; color:#dc2626;">(${escapeHtml(pInfo.discountLabel)} लागू)</span>` : '');
       }
 
       box.innerHTML = `
-        <div><b>🏢 कंपनी:</b> ${cleanExtraIdTokens(v.company || '-')}</div>
-        <div><b>${getCropEmoji(v.crop)} किस्म:</b> ${cleanExtraIdTokens(v.variety || '-')} (${cleanExtraIdTokens(v.crop || '-')})</div>
-        <div><b>📦 पैकेट साइज:</b> ${cleanExtraIdTokens(v.packSize || 'मानक पैकेट')}</div>
-        <div><b>💰 रेट:</b> ${pInfo.hasDiscount ? `<s style="color:#6b7280;">${pInfo.displayPriceText}</s> <b>${pInfo.displayFinalPriceText}</b> <span class="badge-discount">${pInfo.discountLabel}</span>` : `<b>${pInfo.displayPriceText}</b>`}</div>
+        <div><b>🏢 कंपनी:</b> ${escapeHtml(v.company || '-')}</div>
+        <div><b>${getCropEmoji(v.crop)} किस्म:</b> ${escapeHtml(v.variety || '-')} (${escapeHtml(v.crop || '-')})</div>
+        <div><b>📦 पैकेट साइज:</b> ${escapeHtml(v.packSize || 'मानक पैकेट')}</div>
+        <div><b>💰 रेट:</b> ${pInfo.hasDiscount ? `<s style="color:#6b7280;">${escapeHtml(pInfo.displayPriceText)}</s> <b>${escapeHtml(pInfo.displayFinalPriceText)}</b> <span class="badge-discount">${escapeHtml(pInfo.discountLabel)}</span>` : `<b>${escapeHtml(pInfo.displayPriceText)}</b>`}</div>
         <div style="margin-top:4px; padding-top:4px; border-top:1px dashed #86efac;">${totalHtml}</div>
       `;
     }
@@ -2029,18 +2061,18 @@
         resultBox.innerHTML = orders.map(ord => `
           <div class="variety-card" style="border-left:5px solid #16a34a;">
             <div class="var-header-row">
-              <span class="badge-variety">🆔 ${cleanExtraIdTokens(ord.orderId || '-')}</span>
-              <span class="badge-company">📦 ${cleanExtraIdTokens(ord.status || 'ऑर्डर प्राप्त हुआ')}</span>
+              <span class="badge-variety">🆔 ${escapeHtml(ord.orderId || '-')}</span>
+              <span class="badge-company">📦 ${escapeHtml(ord.status || 'ऑर्डर प्राप्त हुआ')}</span>
             </div>
-            <div class="var-info-row">👤 <b>किसान:</b> <span>${cleanExtraIdTokens(ord.farmerName || '-')}</span></div>
-            <div class="var-info-row">📞 <b>मोबाइल:</b> <span>${cleanExtraIdTokens(ord.phone || '-')}</span></div>
-            <div class="var-info-row">🌱 <b>बीज विवरण:</b> <span>${cleanExtraIdTokens(ord.items || '-')}</span></div>
-            <div class="var-info-row">💰 <b>कुल राशि:</b> <span>₹${ord.totalAmount || 0}</span></div>
-            <div class="var-info-row">📍 <b>पता:</b> <span>${cleanExtraIdTokens(ord.address || '-')}</span></div>
-            <div class="var-info-row">📅 <b>समय:</b> <span>${cleanExtraIdTokens(ord.timestamp || '-')}</span></div>
+            <div class="var-info-row">👤 <b>किसान:</b> <span>${escapeHtml(ord.farmerName || '-')}</span></div>
+            <div class="var-info-row">📞 <b>मोबाइल:</b> <span>${escapeHtml(ord.phone || '-')}</span></div>
+            <div class="var-info-row">🌱 <b>बीज विवरण:</b> <span>${escapeHtml(ord.items || '-')}</span></div>
+            <div class="var-info-row">💰 <b>कुल राशि:</b> <span>₹${Number(ord.totalAmount) || 0}</span></div>
+            <div class="var-info-row">📍 <b>पता:</b> <span>${escapeHtml(ord.address || '-')}</span></div>
+            <div class="var-info-row">📅 <b>समय:</b> <span>${escapeHtml(ord.timestamp || '-')}</span></div>
             ${ord.trackingNo ? `
               <div class="price-highlight-box" style="margin-top:8px;">
-                <div>🚚 <b>Speed Post:</b> <span style="color:#1d4ed8; font-weight:bold;">${cleanExtraIdTokens(ord.trackingNo)}</span></div>
+                <div>🚚 <b>Speed Post:</b> <span style="color:#1d4ed8; font-weight:bold;">${escapeHtml(ord.trackingNo)}</span></div>
                 <a href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank" style="background:#2563eb; color:white; padding:6px 10px; border-radius:6px; font-size:12px; text-decoration:none; font-weight:bold;">🔍 डाक ट्रैक करें</a>
               </div>` : ''}
           </div>
@@ -2059,7 +2091,7 @@
       if (k === 'gatoz' || k.includes('atoz') || k.includes('guide') || k.includes('खेती')) return 'gAtoz';
       if (k === 'gdisc' || k.includes('disc') || k.includes('चर्चा')) return 'gDisc';
       if (k === 'gadv' || k.includes('adv') || k.includes('सलाहकार')) return 'gAdv';
-      if (k === 'gcomp' || k.includes('comp') || k.includes('कंपनी')) return 'gComp';
+      if (k === 'gcomp' || k.includes('comp') || k.includes('brand') || k.includes('कंपनी')) return 'gComp';
       if (k === 'gchem' || k.includes('chem') || k.includes('दवाइयाँ')) return 'gChem';
       if (k === 'gserv' || k.includes('serv') || k.includes('सेवाएं')) return 'gServ';
       return rawKey.trim();
@@ -2108,6 +2140,31 @@
       return map;
     }
 
+    function parseCompanyPhotosCSV(text) {
+      const map = {};
+      if (!text) return map;
+      parseCSV(text).forEach((cols, idx) => {
+        const rawComp = cleanExtraIdTokens(cols[0] || '');
+        const url = (cols[1] || '').trim();
+        if (!rawComp || !url.startsWith('http')) return;
+        const low = rawComp.toLowerCase();
+        if (idx === 0 && (low === 'company' || low === 'brand' || low.includes('कंपनी') || low.includes('photo'))) return;
+        map[rawComp] = url;
+        map[low] = url;
+      });
+      return map;
+    }
+
+    function resolveCompanyThumbHtml(compName) {
+      const cleanName = cleanExtraIdTokens(compName || '');
+      const url = companyPhotoMap[cleanName] || companyPhotoMap[cleanName.toLowerCase()] || '';
+      if (url && url.startsWith('http')) {
+        const safeUrl = url.replace(/"/g, '&quot;');
+        return `<img src="${safeUrl}" alt="${escapeHtml(cleanName)}" loading="lazy" style="max-width:84px; max-height:44px; width:auto; height:auto; object-fit:contain; background:#ffffff; border-radius:6px; border:1px solid #d1d5db; padding:3px; display:block;" onerror="this.outerHTML='<span style=&quot;font-size:24px;&quot;>🏢</span>'">`;
+      }
+      return `<span style="font-size:24px;">🏢</span>`;
+    }
+
     function renderCategoryListIcons() {
       const prefixes = ['allCatIcon_', 'protCatIcon_', 'schedCatIcon_'];
       CATEGORY_LIST_KEYS.forEach(catKey => {
@@ -2119,7 +2176,7 @@
           const fallbackEmoji = iconEl.getAttribute('data-fallback') || '🌱';
           const safeFallback = fallbackEmoji.replace(/'/g, "\\'");
           if (url && url.startsWith('http')) {
-            iconEl.innerHTML = `<img src="${safeUrl}" alt="${catKey}" loading="lazy" onerror="this.parentElement.innerHTML='${safeFallback}';">`;
+            iconEl.innerHTML = `<img src="${safeUrl}" alt="${escapeHtml(catKey)}" loading="lazy" onerror="this.parentElement.innerHTML='${safeFallback}';">`;
           } else {
             iconEl.innerHTML = fallbackEmoji;
           }
@@ -2193,11 +2250,11 @@
         txtAiTitle: "🎙️ AI कृषि डॉक्टर से बोलकर बात करें", aiSubText: "टैप करें और फसल या बीमारी का नाम बोलें...",
         txtSprayAdvice: "स्प्रे हेतु सुबह या शाम का समय चुनें", searchPlaceholder: "🔍 फसल या किस्म लिखें...",
         gCrops: "सभी किस्में", gProt: "फसल सुरक्षा", gSched: "स्प्रे शेड्यूल", gAtoz: "खेती कैसे करें (A-Z)",
-        gDisc: "किसान चर्चा", gAdv: "सलाहकार", gComp: "All कंपनी बीज", gChem: "दवाइयाँ Chemicals", gServ: "Other सेवाएं",
+        gDisc: "किसान चर्चा", gAdv: "सलाहकार", gComp: "All Brands", gChem: "दवाइयाँ Chemicals", gServ: "Other सेवाएं",
         txtPlaySub: "हमें प्ले स्टोर पर रेट करें और ऐप शेयर करें।", txtRateBtn: "रेट करें",
         txtVideoHead: "📺 ताज़ा कृषि वीडियो व रील्स", txtSeeAll: "सभी देखें >", txtSocialHead: "हमारे साथ सोशल मीडिया पर जुड़ें",
         fabText: "तुरंत समाधान", navHome: "होम", navCrops: "किस्में", navSched: "शेड्यूल", navProt: "सुरक्षा", navHelp: "सलाहकार",
-        cropsTitle: "सभी किस्में", protTitle: "फसल सुरक्षा", schedTitle: "स्प्रे शेड्यूल", compTitle: "सीड कंपनी",
+        cropsTitle: "सभी किस्में", protTitle: "फसल सुरक्षा", schedTitle: "स्प्रे शेड्यूल", compTitle: "All Brands",
         chemTitle: "दवाइयाँ Chemicals", mandiTitle: "मंडी भाव", weatherTitle: "मौसम", profileTitle: "किसान प्रोफाइल",
         favoritesTitle: "पसंदीदा किस्में", atozTitle: "खेती गाइड (A-Z)", discTitle: "किसान चर्चा", privacyTitle: "गोपनीयता नीति",
         reportsTitle: "AI जांच रिपोर्ट", schemesTitle: "सरकारी योजनाएं", expertTitle: "एक्सपर्ट सुझाव", pestTitle: "कीट अलर्ट",
@@ -2246,11 +2303,11 @@
         txtAiTitle: "🎙️ Talk to AI Agri Doctor", aiSubText: "Tap and speak crop or disease name...",
         txtSprayAdvice: "Choose morning or evening for spraying", searchPlaceholder: "🔍 Search crop or variety...",
         gCrops: "All Varieties", gProt: "Crop Protection", gSched: "Spray Schedule", gAtoz: "Farming Guide (A-Z)",
-        gDisc: "Farmer Discussion", gAdv: "Advisor", gComp: "All Company Seeds", gChem: "Chemicals & Medicines", gServ: "Other Services",
+        gDisc: "Farmer Discussion", gAdv: "Advisor", gComp: "All Brands", gChem: "Chemicals & Medicines", gServ: "Other Services",
         txtPlaySub: "Rate us on Play Store and share app.", txtRateBtn: "Rate Us",
         txtVideoHead: "📺 Latest Agri Videos & Reels", txtSeeAll: "See All >", txtSocialHead: "Connect with us on Social Media",
         fabText: "Instant Solution", navHome: "Home", navCrops: "Varieties", navSched: "Schedule", navProt: "Protection", navHelp: "Advisor",
-        cropsTitle: "All Varieties", protTitle: "Crop Protection", schedTitle: "Spray Schedule", compTitle: "Seed Companies",
+        cropsTitle: "All Varieties", protTitle: "Crop Protection", schedTitle: "Spray Schedule", compTitle: "All Brands",
         chemTitle: "Chemicals", mandiTitle: "Mandi Prices", weatherTitle: "Weather", profileTitle: "Farmer Profile",
         favoritesTitle: "Favorites", atozTitle: "Farming Guide (A-Z)", discTitle: "Discussion", privacyTitle: "Privacy Policy",
         reportsTitle: "AI Reports", schemesTitle: "Gov Schemes", expertTitle: "Expert Tips", pestTitle: "Pest Alerts",
@@ -2312,7 +2369,7 @@
       try {
         const payload = {
           savedAt: Date.now(),
-          sheetRecords, cropPhotoSheetMap, buttonPhotoMap, categoryPhotoMap, scheduleRecords, protectionRecords,
+          sheetRecords, cropPhotoSheetMap, buttonPhotoMap, categoryPhotoMap, companyPhotoMap, scheduleRecords, protectionRecords,
           chemicalsRecords, chemicalsRecordsByLang,
           alertsRecords, tipsRecords, aiReportsRecords, dailyStories,
           videoRecords, atozGuideRecords, privacyData, notificationsList,
@@ -2333,6 +2390,7 @@
         cropPhotoSheetMap = data.cropPhotoSheetMap && typeof data.cropPhotoSheetMap === 'object' ? data.cropPhotoSheetMap : {};
         buttonPhotoMap = data.buttonPhotoMap && typeof data.buttonPhotoMap === 'object' ? data.buttonPhotoMap : {};
         categoryPhotoMap = data.categoryPhotoMap && typeof data.categoryPhotoMap === 'object' ? data.categoryPhotoMap : {};
+        companyPhotoMap = data.companyPhotoMap && typeof data.companyPhotoMap === 'object' ? data.companyPhotoMap : {};
         scheduleRecords = data.scheduleRecords && typeof data.scheduleRecords === 'object' ? data.scheduleRecords : {};
         protectionRecords = data.protectionRecords && typeof data.protectionRecords === 'object' ? data.protectionRecords : {};
         chemicalsRecordsByLang = data.chemicalsRecordsByLang && typeof data.chemicalsRecordsByLang === 'object' ? data.chemicalsRecordsByLang : {};
@@ -2716,8 +2774,8 @@
         ]);
         const dEl = document.getElementById('privacyDisclaimerText');
         const pEl = document.getElementById('privacyPolicyText');
-        if (dEl && dTr) dEl.innerHTML = cleanExtraIdTokens(dTr);
-        if (pEl && pTr) pEl.innerHTML = cleanExtraIdTokens(pTr);
+        if (dEl && dTr) dEl.innerHTML = escapeHtml(dTr);
+        if (pEl && pTr) pEl.innerHTML = escapeHtml(pTr);
       }
     }
 
@@ -2836,7 +2894,7 @@
       setText('txtLoginSub', t.txtLoginSub);
       const gmailBtnEl = document.getElementById('txtGmailBtn');
       if (gmailBtnEl && t.txtGmailBtn) {
-        gmailBtnEl.innerHTML = `<span>G</span><span>${cleanExtraIdTokens(t.txtGmailBtn)}</span>`;
+        gmailBtnEl.innerHTML = `<span>G</span><span>${escapeHtml(t.txtGmailBtn)}</span>`;
       }
       setText('txtLoginPolicyNote', t.txtLoginPolicyNote);
       setText('txtSkipLogin', t.txtSkipLogin);
@@ -3004,7 +3062,7 @@
 
       container.innerHTML += `
         <div style="background:#eff6ff; padding:10px 12px; border-radius:10px; border-left:4px solid #2563eb; font-size:13.5px; color:#1e40af; align-self:flex-end; max-width:85%;">
-          <b>👤 ${t.chatYou}:</b> ${msg}
+          <b>👤 ${escapeHtml(t.chatYou)}:</b> ${escapeHtml(msg)}
         </div>`;
 
       inputElem.value = '';
@@ -3013,7 +3071,7 @@
       if (!navigator.onLine) {
         container.innerHTML += `
           <div style="background:#fef3c7; padding:10px 12px; border-radius:10px; border-left:4px solid #d97706; font-size:13.5px; color:#92400e; max-width:85%;">
-            <b>📴 ${t.chatNetErrHead}:</b> ${t.chatNetErrDesc}
+            <b>📴 ${escapeHtml(t.chatNetErrHead)}:</b> ${escapeHtml(t.chatNetErrDesc)}
           </div>`;
         container.scrollTop = container.scrollHeight;
         return;
@@ -3022,7 +3080,7 @@
       const loadingId = 'loading_' + Date.now();
       container.innerHTML += `
         <div id="${loadingId}" style="background:#f0fdf4; padding:10px 12px; border-radius:10px; border-left:4px solid #16a34a; font-size:13.5px; color:#166534; max-width:85%;">
-          <b>👨‍⚕️ AI ${t.chatDoc}:</b> ${t.chatThinking}
+          <b>👨‍⚕️ AI ${escapeHtml(t.chatDoc)}:</b> ${escapeHtml(t.chatThinking)}
         </div>`;
       container.scrollTop = container.scrollHeight;
 
@@ -3046,7 +3104,7 @@
 
         container.innerHTML += `
           <div style="background:#f0fdf4; padding:10px 12px; border-radius:10px; border-left:4px solid #16a34a; font-size:13.5px; color:#166534; max-width:85%;">
-            <b>👨‍⚕️ AI ${t.chatDoc}:</b> ${reply.replace(/\n/g, '<br>')}
+            <b>👨‍⚕️ AI ${escapeHtml(t.chatDoc)}:</b> ${escapeHtml(reply).replace(/\n/g, '<br>')}
           </div>`;
 
         container.scrollTop = container.scrollHeight;
@@ -3057,7 +3115,7 @@
 
         container.innerHTML += `
           <div style="background:#fee2e2; padding:10px 12px; border-radius:10px; border-left:4px solid #dc2626; font-size:13.5px; color:#991b1b; max-width:85%;">
-            <b>⚠️ ${t.chatNetErrHead}:</b> ${t.chatNetErrDesc}
+            <b>⚠️ ${escapeHtml(t.chatNetErrHead)}:</b> ${escapeHtml(t.chatNetErrDesc)}
           </div>`;
         container.scrollTop = container.scrollHeight;
       }
@@ -3169,7 +3227,7 @@
 
       const rawSummary = `🌱 फसल: ${cropTr} | 📅 बुवाई: ${dS} | 🌿 पहली खाद (15 दिन): ${d1} | ⚡ दूसरी खाद (35 दिन): ${d2} | 🎯 कटाई (${daysToHarvest} दिन): ${dH}`;
       const translatedSummary = cleanExtraIdTokens(await translateSheetText(rawSummary, currentLang));
-      document.getElementById('calcResultText').innerHTML = translatedSummary.replace(/\s*\|\s*/g, '<br>');
+      document.getElementById('calcResultText').innerHTML = escapeHtml(translatedSummary).replace(/\s*\|\s*/g, '<br>');
     }
 
     function detectUserLocation(onDone) {
@@ -3307,11 +3365,11 @@
           const emoji = getCropEmoji(r.commodity);
           tbody.innerHTML += `
             <tr>
-              <td>${r.state} (${r.district})</td>
-              <td><b>${r.market}</b></td>
-              <td>${emoji} <b>${r.commodity}</b></td>
-              <td>₹${r.min_price}</td>
-              <td><span style="color:#16a34a; font-weight:bold;">₹${r.max_price}</span></td>
+              <td>${escapeHtml(r.state)} (${escapeHtml(r.district)})</td>
+              <td><b>${escapeHtml(r.market)}</b></td>
+              <td>${emoji} <b>${escapeHtml(r.commodity)}</b></td>
+              <td>₹${escapeHtml(r.min_price)}</td>
+              <td><span style="color:#16a34a; font-weight:bold;">₹${escapeHtml(r.max_price)}</span></td>
             </tr>`;
         });
         loadingDiv.style.display = 'none';
@@ -3439,7 +3497,7 @@
     }
 
     function resolveCropThumbHtml(cropName) {
-      const safeName = cleanExtraIdTokens(cropName || '').replace(/"/g, '&quot;');
+      const safeName = escapeHtml(cropName || '');
       const emoji = getCropEmoji(cropName);
       const sheetUrl = getSheetCropPhotoUrl(cropName);
       const fallbackUrl = getMappedCropImageUrl(cropName);
@@ -3787,19 +3845,19 @@
     }
 
     function renderPrivacyUI() {
-      if (privacyData.disclaimer) document.getElementById('privacyDisclaimerText').innerHTML = cleanExtraIdTokens(privacyData.disclaimer);
-      if (privacyData.policy) document.getElementById('privacyPolicyText').innerHTML = cleanExtraIdTokens(privacyData.policy);
+      if (privacyData.disclaimer) document.getElementById('privacyDisclaimerText').innerHTML = escapeHtml(privacyData.disclaimer);
+      if (privacyData.policy) document.getElementById('privacyPolicyText').innerHTML = escapeHtml(privacyData.policy);
       if (currentLang !== 'hi' && navigator.onLine) {
         if (privacyData.disclaimer) {
           translateSheetText(privacyData.disclaimer, currentLang).then(tr => {
             const el = document.getElementById('privacyDisclaimerText');
-            if (el && tr) el.innerHTML = cleanExtraIdTokens(tr);
+            if (el && tr) el.innerHTML = escapeHtml(tr);
           });
         }
         if (privacyData.policy) {
           translateSheetText(privacyData.policy, currentLang).then(tr => {
             const el = document.getElementById('privacyPolicyText');
-            if (el && tr) el.innerHTML = cleanExtraIdTokens(tr);
+            if (el && tr) el.innerHTML = escapeHtml(tr);
           });
         }
       }
@@ -3810,8 +3868,8 @@
       if (!notificationsList.length) return;
       notifContainer.innerHTML = notificationsList.map(n => `
         <div class="schedule-step" style="border-left:4px solid #16a34a; margin-bottom:10px;">
-          <b>🌾 ${cleanExtraIdTokens(n.title)}</b>
-          <p style="margin-top:4px;">${cleanExtraIdTokens(n.desc)}</p>
+          <b>🌾 ${escapeHtml(n.title)}</b>
+          <p style="margin-top:4px;">${escapeHtml(n.desc)}</p>
         </div>`).join('');
     }
 
@@ -3828,7 +3886,7 @@
       showLoader();
       try {
         const [
-          csvSheet1, csvCropPhotos, csvButtonPhotos, csvCategoryPhotos, csvPriv, csvNotif,
+          csvSheet1, csvCropPhotos, csvButtonPhotos, csvCategoryPhotos, csvCompanyPhotos, csvPriv, csvNotif,
           csvSchedSabzi, csvSchedAnaaj, csvSchedPhal, csvSchedPhool, csvSchedOther,
           csvProtSabzi, csvProtAnaaj, csvProtPhal, csvProtPhool, csvProtOther,
           csvAtoZ, csvStories, csvVideos,
@@ -3838,6 +3896,7 @@
           fetchRawCSV('CropPhotos'),
           fetchRawCSV('ButtonPhotos'),
           fetchRawCSV('CategoryPhotos'),
+          fetchRawCSV('CompanyPhotos'),
           fetchRawCSV('Privacy'),
           fetchRawCSV('Notifications'),
           fetchFirstAvailableCSV(['Schedule', 'Sabzi']),
@@ -3879,6 +3938,11 @@
         }
         renderCategoryListIcons();
 
+        const parsedCompanyPhotos = parseCompanyPhotosCSV(csvCompanyPhotos);
+        if (Object.keys(parsedCompanyPhotos).length > 0) {
+          companyPhotoMap = parsedCompanyPhotos;
+        }
+
         const parsedVarieties = parseVarietiesCSV(csvSheet1);
         if (parsedVarieties.length > 0) sheetRecords = parsedVarieties;
 
@@ -3898,7 +3962,7 @@
           parseCSV(csvPriv).slice(1).forEach(cols => {
             if (cols[0]) {
               const low = cols[0].toLowerCase();
-              const line = `<p style="margin-bottom:8px;"><b>${cleanExtraIdTokens(cols[0])}:</b> ${cleanExtraIdTokens(cols[1] || '')}</p>`;
+              const line = `<p style="margin-bottom:8px;"><b>${escapeHtml(cols[0])}:</b> ${escapeHtml(cols[1] || '')}</p>`;
               if (low.includes('डिस्क्लेमर') || low.includes('disclaimer') || low.includes('अस्वीकरण')) dHtml += line;
               else if (low.includes('गोपनीयता') || low.includes('privacy') || low.includes('नीति')) pHtml += line;
               else dHtml += line;
@@ -4008,9 +4072,9 @@
         list.push({ title: '🌾', type: 'photo', url: 'https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400', icon: '🌱', desc: '' });
       }
       list.forEach((st, idx) => {
-        let t = st.icon || '🌱';
-        if (st.url && st.url.startsWith('http') && st.type !== 'video') t = `<img src="${st.url}">`;
-        container.innerHTML += `<div class="story-item" onclick="openStoryPlayer(${idx})"><div class="story-ring">${t}</div><span class="story-name">${cleanExtraIdTokens(st.title)}</span></div>`;
+        let t = escapeHtml(st.icon || '🌱');
+        if (st.url && st.url.startsWith('http') && st.type !== 'video') t = `<img src="${st.url.replace(/"/g, '&quot;')}">`;
+        container.innerHTML += `<div class="story-item" onclick="openStoryPlayer(${idx})"><div class="story-ring">${t}</div><span class="story-name">${escapeHtml(st.title)}</span></div>`;
       });
       window.activeStories = list;
     }
@@ -4024,7 +4088,7 @@
         vids = [{ title: "YouTube", thumbnail: "https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400", videoUrl: "https://www.youtube.com/@NMGKISAN" }];
       }
       vids.forEach(v => {
-        container.innerHTML += `<div class="video-card-item" onclick="window.open('${v.videoUrl}', '_blank')"><div class="video-thumb-box"><img src="${v.thumbnail}" onerror="this.src='https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400'"><div class="video-play-icon">▶</div></div><div class="video-card-title">${cleanExtraIdTokens(v.title)}</div></div>`;
+        container.innerHTML += `<div class="video-card-item" onclick="window.open('${v.videoUrl.replace(/'/g, "\\'")}', '_blank')"><div class="video-thumb-box"><img src="${v.thumbnail.replace(/"/g, '&quot;')}" onerror="this.src='https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400'"><div class="video-play-icon">▶</div></div><div class="video-card-title">${escapeHtml(v.title)}</div></div>`;
       });
     }
 
@@ -4202,7 +4266,7 @@
           const drawDays = () => {
             container.innerHTML = days.map(day => `
               <div class="forecast-day-row">
-                <div style="min-width:95px;"><b>${day.label}</b><div style="font-size:11px; color:#6b7280;">${day.icon} ${day.desc}</div></div>
+                <div style="min-width:95px;"><b>${escapeHtml(day.label)}</b><div style="font-size:11px; color:#6b7280;">${day.icon} ${escapeHtml(day.desc)}</div></div>
                 <div style="font-size:11.5px; color:#374151;">💨 ${day.wind} km/h<br>🌧️ ${day.rain} mm</div>
                 <div style="text-align:right; font-weight:bold; color:#1b5e20;">${day.tMax}° / ${day.tMin}°</div>
               </div>
@@ -4235,6 +4299,7 @@
       }
       window.scrollTo(0, 0);
       syncBannerOffset();
+      initAndShowCapacitorBannerAd();
     }
 
     function goBack() {
@@ -4365,7 +4430,7 @@
       } else {
         cropRows.forEach(item => {
           const displayHtml = resolveCropThumbHtml(item.origCrop);
-          container.innerHTML += `<div class="list-item" onclick="filterByCropAndCategory('${item.origCrop.replace(/'/g, "\\'")}', '${categoryName.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${cleanExtraIdTokens(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
+          container.innerHTML += `<div class="list-item" onclick="filterByCropAndCategory('${item.origCrop.replace(/'/g, "\\'")}', '${categoryName.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
         });
       }
 
@@ -4422,7 +4487,7 @@
       } else {
         cropRows.forEach(item => {
           const displayHtml = resolveCropThumbHtml(item.origCrop);
-          container.innerHTML += `<div class="list-item" onclick="showCropDiseasesList('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${cleanExtraIdTokens(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
+          container.innerHTML += `<div class="list-item" onclick="showCropDiseasesList('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
         });
       }
 
@@ -4464,7 +4529,7 @@
       } else {
         cropRows.forEach(item => {
           const displayHtml = resolveCropThumbHtml(item.origCrop);
-          container.innerHTML += `<div class="list-item" onclick="openCropScheduleDetail('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${cleanExtraIdTokens(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
+          container.innerHTML += `<div class="list-item" onclick="openCropScheduleDetail('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
         });
       }
 
@@ -4492,31 +4557,31 @@
       const t = getT();
       container.innerHTML = '';
       if (list.length === 0) {
-        container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280; padding:20px;">⭐ ${cleanExtraIdTokens(t.lblNoFav)}</div>`;
+        container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280; padding:20px;">⭐ ${escapeHtml(t.lblNoFav)}</div>`;
       } else {
         list.forEach(v => {
           const pInfo = parsePriceAndDiscount(v.price, v.discount);
           const rateVal = pInfo.unitPrice > 0
             ? (pInfo.hasDiscount ? `<s style="color:#6b7280;">₹${pInfo.unitPrice}</s> <b>₹${pInfo.finalUnitPrice}</b>` : `<b>₹${pInfo.unitPrice}</b>`)
-            : `<b>${cleanExtraIdTokens(v.price || t.lblAskWhatsApp)}</b>`;
+            : `<b>${escapeHtml(v.price || t.lblAskWhatsApp)}</b>`;
           container.innerHTML += `
             <div class="variety-card">
               <div class="var-header-row">
-                <span class="badge-variety">${getCropEmoji(v.crop)} ${cleanExtraIdTokens(v.variety)}</span>
-                <span class="badge-company">${cleanExtraIdTokens(v.company)}</span>
-                ${pInfo.hasDiscount ? `<span class="badge-discount">${cleanExtraIdTokens(pInfo.discountLabel)}</span>` : ''}
+                <span class="badge-variety">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)}</span>
+                <span class="badge-company">${escapeHtml(v.company)}</span>
+                ${pInfo.hasDiscount ? `<span class="badge-discount">${escapeHtml(pInfo.discountLabel)}</span>` : ''}
               </div>
-              <div class="var-title">${getCropEmoji(v.crop)} ${cleanExtraIdTokens(v.variety)} (${cleanExtraIdTokens(v.crop)})</div>
-              <div class="var-info-row">🏢 <b>${cleanExtraIdTokens(t.lblCompany)}:</b> <span>${cleanExtraIdTokens(v.company || '-')}</span></div>
-              <div class="var-info-row">🌾 <b>${cleanExtraIdTokens(t.lblCrop)}:</b> <span>${cleanExtraIdTokens(v.crop || '-')}</span></div>
-              <div class="var-info-row">🌱 <b>${cleanExtraIdTokens(t.lblSegment)}:</b> <span>${cleanExtraIdTokens(v.segment || '-')}</span></div>
-              <div class="var-info-row">📦 <b>${cleanExtraIdTokens(t.lblPackSize)}:</b> <span>${cleanExtraIdTokens(v.packSize || '-')}</span></div>
-              <div class="var-info-row">💰 <b>${cleanExtraIdTokens(t.lblRate)}:</b> <span>${rateVal}</span></div>
-              <div class="var-info-row">⭐ <b>${cleanExtraIdTokens(t.lblFeatures)}:</b> <span>${cleanExtraIdTokens(v.features || '-')}</span></div>
-              <div class="var-info-row">⚖️ <b>${cleanExtraIdTokens(t.lblWeight)}:</b> <span>${cleanExtraIdTokens(v.weight || '-')}</span></div>
-              <div class="var-info-row">⏱️ <b>${cleanExtraIdTokens(t.lblMaturity)}:</b> <span>${cleanExtraIdTokens(v.maturity || '-')}</span></div>
-              <div class="var-info-row">🛡️ <b>${cleanExtraIdTokens(t.lblDisease)}:</b> <span>${cleanExtraIdTokens(v.resistance || '-')}</span></div>
-              <button class="btn-action" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; margin-top:10px;" onclick="toggleBookmark('${v.variety.replace(/'/g, "\\'")}', this); showFavoritesScreen();">❌ ${cleanExtraIdTokens(t.lblRemove)}</button>
+              <div class="var-title">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)} (${escapeHtml(v.crop)})</div>
+              <div class="var-info-row">🏢 <b>${escapeHtml(t.lblCompany)}:</b> <span>${escapeHtml(v.company || '-')}</span></div>
+              <div class="var-info-row">🌾 <b>${escapeHtml(t.lblCrop)}:</b> <span>${escapeHtml(v.crop || '-')}</span></div>
+              <div class="var-info-row">🌱 <b>${escapeHtml(t.lblSegment)}:</b> <span>${escapeHtml(v.segment || '-')}</span></div>
+              <div class="var-info-row">📦 <b>${escapeHtml(t.lblPackSize)}:</b> <span>${escapeHtml(v.packSize || '-')}</span></div>
+              <div class="var-info-row">💰 <b>${escapeHtml(t.lblRate)}:</b> <span>${rateVal}</span></div>
+              <div class="var-info-row">⭐ <b>${escapeHtml(t.lblFeatures)}:</b> <span>${escapeHtml(v.features || '-')}</span></div>
+              <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(v.weight || '-')}</span></div>
+              <div class="var-info-row">⏱️ <b>${escapeHtml(t.lblMaturity)}:</b> <span>${escapeHtml(v.maturity || '-')}</span></div>
+              <div class="var-info-row">🛡️ <b>${escapeHtml(t.lblDisease)}:</b> <span>${escapeHtml(v.resistance || '-')}</span></div>
+              <button class="btn-action" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; margin-top:10px;" onclick="toggleBookmark('${v.variety.replace(/'/g, "\\'")}', this); showFavoritesScreen();">❌ ${escapeHtml(t.lblRemove)}</button>
             </div>`;
         });
       }
@@ -4550,7 +4615,7 @@
           let photosHtml = '';
           if (v.photos && v.photos.length > 0) {
             photosHtml += '<div class="var-photo-grid">';
-            v.photos.forEach(img => { photosHtml += `<img src="${img}" class="var-photo" onclick="openImageModal('${img}')">`; });
+            v.photos.forEach(img => { photosHtml += `<img src="${img.replace(/"/g, '&quot;')}" class="var-photo" onclick="openImageModal('${img.replace(/'/g, "\\'")}')">`; });
             photosHtml += '</div>';
           }
           const origVarName = (list[idx] && list[idx].variety) ? list[idx].variety : v.variety;
@@ -4562,16 +4627,16 @@
             ? (pInfo.hasDiscount
                 ? `<s style="color:#6b7280; font-size:12.5px; margin-left:4px;">₹${pInfo.unitPrice}</s> <b style="color:#15803d; font-size:15px;">₹${pInfo.finalUnitPrice}</b>`
                 : `<b style="color:#15803d; font-size:15px; margin-left:4px;">₹${pInfo.unitPrice}</b>`)
-            : `<b style="color:#15803d; font-size:14px; margin-left:4px;">${cleanExtraIdTokens(v.price || t.lblAskWhatsApp)}</b>`;
+            : `<b style="color:#15803d; font-size:14px; margin-left:4px;">${escapeHtml(v.price || t.lblAskWhatsApp)}</b>`;
 
           const priceBoxHtml = `
             <div class="price-highlight-box">
               <div>
-                <span style="font-size:12px; color:#374151;">💰 <b>${cleanExtraIdTokens(t.lblRate)}:</b></span>
+                <span style="font-size:12px; color:#374151;">💰 <b>${escapeHtml(t.lblRate)}:</b></span>
                 ${rateDisplay}
-                ${v.packSize ? `<span style="font-size:11.5px; color:#4b5563; margin-left:6px;">(${cleanExtraIdTokens(v.packSize)})</span>` : ''}
+                ${v.packSize ? `<span style="font-size:11.5px; color:#4b5563; margin-left:6px;">(${escapeHtml(v.packSize)})</span>` : ''}
               </div>
-              ${pInfo.hasDiscount ? `<span class="badge-discount">🏷️ ${cleanExtraIdTokens(pInfo.discountLabel)}</span>` : ''}
+              ${pInfo.hasDiscount ? `<span class="badge-discount">🏷️ ${escapeHtml(pInfo.discountLabel)}</span>` : ''}
             </div>
           `;
 
@@ -4579,26 +4644,26 @@
             <div class="variety-card">
               ${photosHtml}
               <div class="var-header-row">
-                <span class="badge-variety">${getCropEmoji(v.crop)} ${cleanExtraIdTokens(v.variety)}</span>
-                <span class="badge-company">${cleanExtraIdTokens(v.company)}</span>
-                ${pInfo.hasDiscount ? `<span class="badge-discount">${cleanExtraIdTokens(pInfo.discountLabel)}</span>` : ''}
+                <span class="badge-variety">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)}</span>
+                <span class="badge-company">${escapeHtml(v.company)}</span>
+                ${pInfo.hasDiscount ? `<span class="badge-discount">${escapeHtml(pInfo.discountLabel)}</span>` : ''}
               </div>
-              <div class="var-title">${getCropEmoji(v.crop)} ${cleanExtraIdTokens(v.variety)} (${cleanExtraIdTokens(v.crop)})</div>
+              <div class="var-title">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)} (${escapeHtml(v.crop)})</div>
 
               ${priceBoxHtml}
 
-              <div class="var-info-row">🏢 <b>${cleanExtraIdTokens(t.lblCompany)}:</b> <span>${cleanExtraIdTokens(v.company || '-')}</span></div>
-              <div class="var-info-row">🌾 <b>${cleanExtraIdTokens(t.lblCrop)}:</b> <span>${cleanExtraIdTokens(v.crop || '-')}</span></div>
-              <div class="var-info-row">🌱 <b>${cleanExtraIdTokens(t.lblSegment)}:</b> <span>${cleanExtraIdTokens(v.segment || '-')}</span></div>
-              <div class="var-info-row">📦 <b>${cleanExtraIdTokens(t.lblPackSize)}:</b> <span>${cleanExtraIdTokens(v.packSize || '-')}</span></div>
-              <div class="var-info-row">⭐ <b>${cleanExtraIdTokens(t.lblFeatures)}:</b> <span>${cleanExtraIdTokens(v.features || '-')}</span></div>
-              <div class="var-info-row">⚖️ <b>${cleanExtraIdTokens(t.lblWeight)}:</b> <span>${cleanExtraIdTokens(v.weight || '-')}</span></div>
-              <div class="var-info-row">⏱️ <b>${cleanExtraIdTokens(t.lblMaturity)}:</b> <span>${cleanExtraIdTokens(v.maturity || '-')}</span></div>
-              <div class="var-info-row">🛡️ <b>${cleanExtraIdTokens(t.lblDisease)}:</b> <span>${cleanExtraIdTokens(v.resistance || '-')}</span></div>
+              <div class="var-info-row">🏢 <b>${escapeHtml(t.lblCompany)}:</b> <span>${escapeHtml(v.company || '-')}</span></div>
+              <div class="var-info-row">🌾 <b>${escapeHtml(t.lblCrop)}:</b> <span>${escapeHtml(v.crop || '-')}</span></div>
+              <div class="var-info-row">🌱 <b>${escapeHtml(t.lblSegment)}:</b> <span>${escapeHtml(v.segment || '-')}</span></div>
+              <div class="var-info-row">📦 <b>${escapeHtml(t.lblPackSize)}:</b> <span>${escapeHtml(v.packSize || '-')}</span></div>
+              <div class="var-info-row">⭐ <b>${escapeHtml(t.lblFeatures)}:</b> <span>${escapeHtml(v.features || '-')}</span></div>
+              <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(v.weight || '-')}</span></div>
+              <div class="var-info-row">⏱️ <b>${escapeHtml(t.lblMaturity)}:</b> <span>${escapeHtml(v.maturity || '-')}</span></div>
+              <div class="var-info-row">🛡️ <b>${escapeHtml(t.lblDisease)}:</b> <span>${escapeHtml(v.resistance || '-')}</span></div>
 
               <div style="display:flex; gap:8px; margin-top:14px;">
-                <button type="button" class="btn-action btn-wa" style="flex:2;" onclick="openSeedOrderModal(${idx})">🛒 ${cleanExtraIdTokens(t.lblBuySeed)}</button>
-                <button type="button" class="btn-action bookmark-btn ${savedClass}" style="flex:1;" onclick="toggleBookmark('${origVarName.replace(/'/g, "\\'")}', this)">${saveBtnText}</button>
+                <button type="button" class="btn-action btn-wa" style="flex:2;" onclick="openSeedOrderModal(${idx})">🛒 ${escapeHtml(t.lblBuySeed)}</button>
+                <button type="button" class="btn-action bookmark-btn ${savedClass}" style="flex:1;" onclick="toggleBookmark('${origVarName.replace(/'/g, "\\'")}', this)">${escapeHtml(saveBtnText)}</button>
               </div>
             </div>`;
         });
@@ -4655,19 +4720,19 @@
         container.innerHTML = `<div class="variety-card" style="text-align:center;">-</div>`;
       } else {
         items.forEach(d => {
-          const cleanName = cleanExtraIdTokens(d.name);
-          const cleanSymptoms = cleanExtraIdTokens(d.symptoms);
-          const cleanCure = cleanExtraIdTokens(d.cure);
+          const cleanName = escapeHtml(d.name);
+          const cleanSymptoms = escapeHtml(d.symptoms);
+          const cleanCure = escapeHtml(d.cure);
           const p = (d.photo && d.photo.trim().startsWith('http'))
-            ? `<img src="${d.photo.trim()}" class="disease-photo" onclick="openImageModal('${d.photo.trim()}')" alt="${cleanName}">`
+            ? `<img src="${d.photo.trim().replace(/"/g, '&quot;')}" class="disease-photo" onclick="openImageModal('${d.photo.trim().replace(/'/g, "\\'")}')" alt="${cleanName}">`
             : '';
           const iconEmoji = getCropEmoji(crop);
 
           container.innerHTML += `
             <div class="disease-card">
-              <div class="disease-title"><span style="margin-right:6px;">${iconEmoji}</span><b>${cleanExtraIdTokens(t.lblDisease)}:</b> ${cleanName}</div>
-              <div class="disease-symptom">🔍 <b>${cleanExtraIdTokens(t.lblSymptoms)}:</b> ${cleanSymptoms}</div>
-              <div class="disease-cure-box">💊 <b>${cleanExtraIdTokens(t.lblCure)}:</b> ${cleanCure}</div>
+              <div class="disease-title"><span style="margin-right:6px;">${iconEmoji}</span><b>${escapeHtml(t.lblDisease)}:</b> ${cleanName}</div>
+              <div class="disease-symptom">🔍 <b>${escapeHtml(t.lblSymptoms)}:</b> ${cleanSymptoms}</div>
+              <div class="disease-cure-box">💊 <b>${escapeHtml(t.lblCure)}:</b> ${cleanCure}</div>
               ${p}
             </div>`;
         });
@@ -4706,8 +4771,8 @@
         container.innerHTML = `<div class="variety-card" style="text-align:center;">-</div>`;
       } else {
         steps.forEach(s => {
-          const p = (s.photo && s.photo.trim().startsWith('http')) ? `<img src="${s.photo.trim()}" style="max-height:140px; width:100%; object-fit:contain; border-radius:8px; margin-top:6px;" onclick="openImageModal('${s.photo.trim()}')">` : '';
-          container.innerHTML += `<div class="schedule-step"><b>⏱️ ${cleanExtraIdTokens(t.lblTime)}: ${cleanExtraIdTokens(s.time)}</b><p>🧪 <b>${cleanExtraIdTokens(t.lblMed)}:</b> ${cleanExtraIdTokens(s.med)}</p><p>🎯 <b>${cleanExtraIdTokens(t.lblPurpose)}:</b> ${cleanExtraIdTokens(s.purpose)}</p>${p}</div>`;
+          const p = (s.photo && s.photo.trim().startsWith('http')) ? `<img src="${s.photo.trim().replace(/"/g, '&quot;')}" style="max-height:140px; width:100%; object-fit:contain; border-radius:8px; margin-top:6px;" onclick="openImageModal('${s.photo.trim().replace(/'/g, "\\'")}')">` : '';
+          container.innerHTML += `<div class="schedule-step"><b>⏱️ ${escapeHtml(t.lblTime)}: ${escapeHtml(s.time)}</b><p>🧪 <b>${escapeHtml(t.lblMed)}:</b> ${escapeHtml(s.med)}</p><p>🎯 <b>${escapeHtml(t.lblPurpose)}:</b> ${escapeHtml(s.purpose)}</p>${p}</div>`;
         });
       }
 
@@ -4733,7 +4798,14 @@
 
       container.innerHTML = '';
       compRows.forEach(item => {
-        container.innerHTML += `<div class="list-item" onclick="selectCompany('${item.origComp.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">🏢</span><span class="list-title">${cleanExtraIdTokens(item.displayComp)}</span></div><span class="arrow">&gt;</span></div>`;
+        container.innerHTML += `
+          <div class="list-item" onclick="selectCompany('${item.origComp.replace(/'/g, "\\'")}')">
+            <div class="list-left">
+              <span class="list-icon" style="width:auto; min-width:42px; height:auto; min-height:38px;">${resolveCompanyThumbHtml(item.origComp)}</span>
+              <span class="list-title">${escapeHtml(item.displayComp)}</span>
+            </div>
+            <span class="arrow">&gt;</span>
+          </div>`;
       });
 
       const t = getT();
@@ -4767,7 +4839,7 @@
       container.innerHTML = '';
       cropRows.forEach(item => {
         const displayHtml = resolveCropThumbHtml(item.origCrop);
-        container.innerHTML += `<div class="list-item" onclick="filterByCompanyAndCrop('${comp.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${cleanExtraIdTokens(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
+        container.innerHTML += `<div class="list-item" onclick="filterByCompanyAndCrop('${comp.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
       });
 
       openScreen('screen-company-crops', headerTitleText);
@@ -4836,16 +4908,16 @@
         container.innerHTML = `<div class="variety-card" style="text-align:center;">-</div>`;
       }
       list.forEach(c => {
-        const cleanName = cleanExtraIdTokens(c.name);
-        const p = (c.photo && c.photo.trim().startsWith('http')) ? `<div class="chem-img-side"><img src="${c.photo.trim()}" onclick="openImageModal('${c.photo.trim()}')" alt="${cleanName}"></div>` : '';
+        const cleanName = escapeHtml(c.name);
+        const p = (c.photo && c.photo.trim().startsWith('http')) ? `<div class="chem-img-side"><img src="${c.photo.trim().replace(/"/g, '&quot;')}" onclick="openImageModal('${c.photo.trim().replace(/'/g, "\\'")}')" alt="${cleanName}"></div>` : '';
         container.innerHTML += `
           <div class="chem-card">
-            <div class="chem-title">🧪 ${cleanName} (${cleanExtraIdTokens(c.type)})</div>
+            <div class="chem-title">🧪 ${cleanName} (${escapeHtml(c.type)})</div>
             <div class="chem-body-row">
               <div class="chem-info-side">
-                <div class="chem-tech">🔬 <b>${cleanExtraIdTokens(t.lblTech)}:</b> ${cleanExtraIdTokens(c.tech)}</div>
-                <div class="chem-use">🌿 <b>${cleanExtraIdTokens(t.lblUse)}:</b> ${cleanExtraIdTokens(c.use)}</div>
-                <div class="chem-dose">💧 <b>${cleanExtraIdTokens(t.lblDose)}:</b> ${cleanExtraIdTokens(c.dose)}</div>
+                <div class="chem-tech">🔬 <b>${escapeHtml(t.lblTech)}:</b> ${escapeHtml(c.tech)}</div>
+                <div class="chem-use">🌿 <b>${escapeHtml(t.lblUse)}:</b> ${escapeHtml(c.use)}</div>
+                <div class="chem-dose">💧 <b>${escapeHtml(t.lblDose)}:</b> ${escapeHtml(c.dose)}</div>
               </div>
               ${p}
             </div>
@@ -4882,7 +4954,7 @@
       }
 
       container.innerHTML = items.length > 0
-        ? items.map(item => `<div class="schedule-step"><b>💡 ${cleanExtraIdTokens(item.title)}</b><p>${cleanExtraIdTokens(item.desc)}</p>${item.date ? `<span style="font-size:11px; color:#6b7280;">📅 ${cleanExtraIdTokens(item.date)}</span>` : ''}</div>`).join('')
+        ? items.map(item => `<div class="schedule-step"><b>💡 ${escapeHtml(item.title)}</b><p>${escapeHtml(item.desc)}</p>${item.date ? `<span style="font-size:11px; color:#6b7280;">📅 ${escapeHtml(item.date)}</span>` : ''}</div>`).join('')
         : `<div class="schedule-step" style="text-align:center; color:#6b7280;">गूगल शीट (ExpertTips) में अभी सुझाव उपलब्ध नहीं हैं।</div>`;
 
       const t = getT();
@@ -4903,7 +4975,7 @@
       }
 
       container.innerHTML = items.length > 0
-        ? items.map(a => `<div class="pest-alert-card"><b>⚠️ ${cleanExtraIdTokens(a.title)}</b><p style="margin-top:4px; font-size:13.5px;">${cleanExtraIdTokens(a.desc)}</p>${a.date ? `<span style="font-size:11px; opacity:0.8;">📅 ${cleanExtraIdTokens(a.date)}</span>` : ''}</div>`).join('')
+        ? items.map(a => `<div class="pest-alert-card"><b>⚠️ ${escapeHtml(a.title)}</b><p style="margin-top:4px; font-size:13.5px;">${escapeHtml(a.desc)}</p>${a.date ? `<span style="font-size:11px; opacity:0.8;">📅 ${escapeHtml(a.date)}</span>` : ''}</div>`).join('')
         : `<div class="variety-card" style="padding:14px; text-align:center; color:#6b7280;">गूगल शीट (PestAlerts) में अभी अलर्ट उपलब्ध नहीं हैं।</div>`;
 
       const t = getT();
@@ -4924,7 +4996,7 @@
       }
 
       container.innerHTML = items.length > 0
-        ? items.map(rep => `<div class="variety-card" style="border-left:5px solid #16a34a;"><b>🌿 ${cleanExtraIdTokens(rep.title)}</b><p style="margin-top:6px; font-size:13.5px; line-height:1.5;">${cleanExtraIdTokens(rep.desc || '').replace(/\n/g, '<br>')}</p>${rep.date ? `<span style="font-size:11px; color:#6b7280; display:block; margin-top:6px;">🕒 ${cleanExtraIdTokens(rep.date)}</span>` : ''}</div>`).join('')
+        ? items.map(rep => `<div class="variety-card" style="border-left:5px solid #16a34a;"><b>🌿 ${escapeHtml(rep.title)}</b><p style="margin-top:6px; font-size:13.5px; line-height:1.5;">${escapeHtml(rep.desc || '').replace(/\n/g, '<br>')}</p>${rep.date ? `<span style="font-size:11px; color:#6b7280; display:block; margin-top:6px;">🕒 ${escapeHtml(rep.date)}</span>` : ''}</div>`).join('')
         : `<div class="variety-card" style="text-align:center; color:#6b7280;">गूगल शीट (Diagnosis) में अभी कोई AI जांच रिपोर्ट नहीं है।</div>`;
 
       const t = getT();
@@ -5123,7 +5195,7 @@
 
         if (resultText) {
           resultText = cleanExtraIdTokens(await translateSheetText(resultText, currentLang));
-          document.getElementById('smartSymptoms').innerHTML = resultText.replace(/\n/g, '<br>');
+          document.getElementById('smartSymptoms').innerHTML = escapeHtml(resultText).replace(/\n/g, '<br>');
           document.getElementById('btnDocWhatsapp').href = `https://wa.me/916378475002?text=${encodeURIComponent(resultText)}`;
           document.getElementById('docResultCard').style.display = 'block';
           speakAiAnswer(resultText.slice(0, 120));
@@ -5185,7 +5257,7 @@
 
       container.innerHTML = '';
       cropRows.forEach(item => {
-        container.innerHTML += `<div class="list-item" onclick="openAtoZDetail('${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${getCropEmoji(item.rawCrop)}</span><span class="list-title">${cleanExtraIdTokens(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
+        container.innerHTML += `<div class="list-item" onclick="openAtoZDetail('${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${getCropEmoji(item.rawCrop)}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
       });
 
       const t = getT();
@@ -5207,31 +5279,30 @@
         applyCachedStringsToObjectList([d], ['titleText', 'soil', 'sowing', 'seed', 'fertilizer', 'weed', 'irrigation', 'care', 'harvesting', 'postHarvest']);
       }
 
-      const cleanTitle = cleanExtraIdTokens(d.titleText);
+      const cleanTitle = escapeHtml(d.titleText);
       container.innerHTML = `
         <div class="variety-card" style="border-left:5px solid #16a34a; padding:16px;">
           <h3 style="color:#1b5e20; font-size:18px; margin-bottom:12px;">${getCropEmoji(d.rawCrop || crop)} ${cleanTitle}</h3>
-          <div class="schedule-step"><b>1. 🟫 ${cleanExtraIdTokens(await translateSheetText('मिट्टी', currentLang))}</b><p>${cleanExtraIdTokens(d.soil)}</p></div>
-          <div class="schedule-step"><b>2. 🌱 ${cleanExtraIdTokens(await translateSheetText('बुवाई', currentLang))}</b><p>${cleanExtraIdTokens(d.sowing)}</p></div>
-          <div class="schedule-step"><b>3. 📦 ${cleanExtraIdTokens(await translateSheetText('बीज दर', currentLang))}</b><p>${cleanExtraIdTokens(d.seed)}</p></div>
-          <div class="schedule-step"><b>4. 🧪 ${cleanExtraIdTokens(await translateSheetText('खाद व उर्वरक', currentLang))}</b><p>${cleanExtraIdTokens(d.fertilizer)}</p></div>
-          <div class="schedule-step"><b>5. 🌿 ${cleanExtraIdTokens(await translateSheetText('खरपतवार प्रबंधन', currentLang))}</b><p>${cleanExtraIdTokens(d.weed)}</p></div>
-          <div class="schedule-step"><b>6. 💧 ${cleanExtraIdTokens(await translateSheetText('सिंचाई', currentLang))}</b><p>${cleanExtraIdTokens(d.irrigation)}</p></div>
-          <div class="schedule-step"><b>7. 🛡️ ${cleanExtraIdTokens(await translateSheetText('फसल सुरक्षा', currentLang))}</b><p>${cleanExtraIdTokens(d.care)}</p></div>
-          <div class="schedule-step"><b>8. ✂️ ${cleanExtraIdTokens(await translateSheetText('तुड़ाई / कटाई', currentLang))}</b><p>${cleanExtraIdTokens(d.harvesting)}</p></div>
-          <div class="schedule-step" style="background:#fef3c7;"><b style="color:#b45309;">9. 💰 ${cleanExtraIdTokens(await translateSheetText('भंडारण व मंडी', currentLang))}</b><p>${cleanExtraIdTokens(d.postHarvest)}</p></div>
+          <div class="schedule-step"><b>1. 🟫 ${escapeHtml(await translateSheetText('मिट्टी', currentLang))}</b><p>${escapeHtml(d.soil)}</p></div>
+          <div class="schedule-step"><b>2. 🌱 ${escapeHtml(await translateSheetText('बुवाई', currentLang))}</b><p>${escapeHtml(d.sowing)}</p></div>
+          <div class="schedule-step"><b>3. 📦 ${escapeHtml(await translateSheetText('बीज दर', currentLang))}</b><p>${escapeHtml(d.seed)}</p></div>
+          <div class="schedule-step"><b>4. 🧪 ${escapeHtml(await translateSheetText('खाद व उर्वरक', currentLang))}</b><p>${escapeHtml(d.fertilizer)}</p></div>
+          <div class="schedule-step"><b>5. 🌿 ${escapeHtml(await translateSheetText('खरपतवार प्रबंधन', currentLang))}</b><p>${escapeHtml(d.weed)}</p></div>
+          <div class="schedule-step"><b>6. 💧 ${escapeHtml(await translateSheetText('सिंचाई', currentLang))}</b><p>${escapeHtml(d.irrigation)}</p></div>
+          <div class="schedule-step"><b>7. 🛡️ ${escapeHtml(await translateSheetText('फसल सुरक्षा', currentLang))}</b><p>${escapeHtml(d.care)}</p></div>
+          <div class="schedule-step"><b>8. ✂️ ${escapeHtml(await translateSheetText('तुड़ाई / कटाई', currentLang))}</b><p>${escapeHtml(d.harvesting)}</p></div>
+          <div class="schedule-step" style="background:#fef3c7;"><b style="color:#b45309;">9. 💰 ${escapeHtml(await translateSheetText('भंडारण व मंडी', currentLang))}</b><p>${escapeHtml(d.postHarvest)}</p></div>
         </div>`;
 
       if (!isRefresh) {
-        openScreen('screen-atoz-detail', cleanTitle);
+        openScreen('screen-atoz-detail', d.titleText);
       } else if (document.getElementById('screen-atoz-detail').classList.contains('active')) {
-        document.getElementById('headerTitle').innerText = cleanTitle;
+        document.getElementById('headerTitle').innerText = d.titleText;
         const curTop = navHistory[navHistory.length - 1];
-        if (curTop && curTop.id === 'screen-atoz-detail') curTop.title = cleanTitle;
+        if (curTop && curTop.id === 'screen-atoz-detail') curTop.title = d.titleText;
       }
     }
 
-    /* किसान चर्चा (KisanCharcha + Drive फोटो + कमेंट) */
     function openFarmerDiscussionScreen() {
       const authorEl = document.getElementById('discussionAuthor');
       if (authorEl && !authorEl.value) {
@@ -5260,28 +5331,28 @@
       container.innerHTML = '';
       list.forEach(p => {
         const postId = String(p.postId || p.id || '');
-        const author = cleanExtraIdTokens(p.farmerName || p.author || 'किसान भाई');
-        const question = cleanExtraIdTokens(p.question || p.text || '');
+        const author = escapeHtml(p.farmerName || p.author || 'किसान भाई');
+        const question = escapeHtml(p.question || p.text || '');
         const photoUrl = (p.photoUrl || p.image || '').trim();
-        const timestamp = cleanExtraIdTokens(p.timestamp || p.date || '');
+        const timestamp = escapeHtml(p.timestamp || p.date || '');
 
         const imgHtml = photoUrl
-          ? `<div style="margin-top:8px; text-align:center;"><img src="${photoUrl}" style="max-height:220px; width:100%; object-fit:contain; border-radius:8px; border:1px solid #e5e7eb; cursor:pointer;" onclick="openImageModal('${photoUrl.replace(/'/g, "\\'")}')" onerror="this.parentElement.style.display='none';"></div>`
+          ? `<div style="margin-top:8px; text-align:center;"><img src="${photoUrl.replace(/"/g, '&quot;')}" style="max-height:220px; width:100%; object-fit:contain; border-radius:8px; border:1px solid #e5e7eb; cursor:pointer;" onclick="openImageModal('${photoUrl.replace(/'/g, "\\'")}')" onerror="this.parentElement.style.display='none';"></div>`
           : '';
 
         const replies = Array.isArray(p.replies) ? p.replies : (Array.isArray(p.comments) ? p.comments : []);
         let commentsHtml = '<div style="margin-top:10px; border-top:1px dashed #cbd5e1; padding-top:8px;">';
         if (replies.length > 0) {
           replies.forEach(cm => {
-            const cAuthor = cleanExtraIdTokens(cm.farmerName || cm.author || 'किसान साथी');
-            const cText = cleanExtraIdTokens(cm.reply || cm.text || '');
+            const cAuthor = escapeHtml(cm.farmerName || cm.author || 'किसान साथी');
+            const cText = escapeHtml(cm.reply || cm.text || '');
             commentsHtml += `<div class="discussion-comment-item" style="background:#f8fafc; padding:6px 10px; border-radius:6px; margin-bottom:5px; font-size:12.5px;"><b style="color:#1e2937;">💬 ${cAuthor}:</b> ${cText}</div>`;
           });
         }
 
         commentsHtml += `
           <div style="display:flex; gap:6px; margin-top:8px;">
-            <input type="text" id="commentInput_${postId}" class="form-control" placeholder="कमेंट लिखें..." style="padding:6px 10px; font-size:13px;">
+            <input type="text" id="commentInput_${escapeHtml(postId)}" class="form-control" placeholder="कमेंट लिखें..." style="padding:6px 10px; font-size:13px;">
             <button type="button" class="btn-action btn-wa" style="padding:6px 12px; font-size:12px; width:auto;" onclick="addCommentToPost('${postId.replace(/'/g, "\\'")}')">➤</button>
           </div>
         </div>`;
@@ -5503,6 +5574,8 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
+      initAndShowCapacitorBannerAd();
+
       try {
         for (let v = 1; v <= 8; v++) {
           localStorage.removeItem(`crop_sabzi_offline_sheets_v${v}`);
