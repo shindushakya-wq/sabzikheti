@@ -134,10 +134,15 @@
     body.dark-mode .stories-wrapper,
     body.dark-mode .quick-pill,
     body.dark-mode #aiChatMessagesContainer,
-    body.dark-mode .seed-order-summary {
+    body.dark-mode .seed-order-summary,
+    body.dark-mode .seed-grid-card {
       background-color: #1e2937;
       color: #f8fafc;
       border-color: #334155;
+    }
+
+    body.dark-mode .seed-grid-img-wrap {
+      background-color: #0f172a;
     }
 
     body.dark-mode .pest-alert-card {
@@ -256,13 +261,13 @@
       color: inherit;
     }
 
-    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn {
+    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card {
       transition: transform 0.1s ease, opacity 0.1s ease;
       cursor: pointer;
     }
-    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active {
-      transform: scale(0.95);
-      opacity: 0.8;
+    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active {
+      transform: scale(0.97);
+      opacity: 0.9;
     }
 
     .app-header { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); color: white; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
@@ -305,6 +310,105 @@
 
     .screen { display: none; padding: 14px; max-width: 480px; margin: auto; }
     .screen.active { display: block; }
+
+    /* 2-Column Variety Store Grid (दूसरी फोटो की तरह) */
+    .seed-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .seed-grid-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .seed-discount-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #15803d;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    .seed-grid-img-wrap {
+      width: 100%;
+      height: 132px;
+      background: #f8fafc;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid #f1f5f9;
+    }
+    .seed-grid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .seed-grid-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.35;
+      margin-bottom: 3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .seed-grid-company {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .seed-grid-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .seed-grid-price-new {
+      font-size: 14px;
+      font-weight: 800;
+      color: #15803d;
+    }
+    .seed-grid-price-old {
+      font-size: 11.5px;
+      color: #6b7280;
+      text-decoration: line-through;
+    }
+    .seed-grid-buy-btn {
+      width: 100%;
+      background: #4d7c0f;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
 
     .stories-wrapper { display: flex; gap: 12px; overflow-x: auto; padding: 12px 4px; background: #ffffff; border-radius: 14px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); -webkit-overflow-scrolling: touch; }
     .stories-wrapper::-webkit-scrollbar { display: none; }
@@ -470,7 +574,7 @@
 
     .variety-card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 16px; border: 1px solid #e5e7eb; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
     .var-photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .var-photo { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; background-color: #f3f4f6; display: block; border: 1px solid #e2e8f0; cursor: pointer; }
+    .var-photo { width: 100%; height: 150px; object-fit: contain; border-radius: 10px; background-color: #f8fafc; display: block; border: 1px solid #e2e8f0; cursor: pointer; padding: 6px; }
 
     .var-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
     .badge-variety { background: #e8f5e9; color: #1b5e20; font-size: 12px; padding: 4px 10px; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #bbf7d0; }
@@ -780,7 +884,7 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v13.0
+      CROP & SABZI DOCTOR • v13.1
     </div>
   </div>
 
@@ -1400,9 +1504,9 @@
     <div id="cropsContainer"></div>
   </div>
 
-  <!-- SCREEN: चयनित फसल की किस्में सूची -->
+  <!-- SCREEN: चयनित फसल की किस्में सूची (2-कॉलम ग्रिड) -->
   <div id="screen-seeds" class="screen">
-    <div id="varietiesContainer"></div>
+    <div id="varietiesContainer" class="seed-grid-2col"></div>
   </div>
 
   <!-- SCREEN: चयनित वैरायटी की पूरी जानकारी -->
@@ -1456,7 +1560,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '13.0';
+    const APP_VERSION = '13.1';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
 
@@ -1834,15 +1938,15 @@
         const flatMatch = cleanDiscStr.match(/(?:₹|rs\.?|off|छूट)?\s*(\d+(?:\.\d+)?)/i);
         if (cleanDiscStr.includes('%') && pctMatch) {
           discountPercent = parseFloat(pctMatch[1]);
-          discountLabel = `${discountPercent}% छूट`;
+          discountLabel = `${discountPercent}% OFF`;
         } else if (/छूट|off|₹|rs/i.test(cleanDiscStr) && flatMatch) {
           discountFlat = parseFloat(flatMatch[1]);
           discountLabel = cleanDiscStr.includes('छूट') || cleanDiscStr.toLowerCase().includes('off')
             ? cleanDiscStr
-            : `₹${discountFlat} छूट`;
+            : `₹${discountFlat} OFF`;
         } else if (flatMatch) {
           discountPercent = parseFloat(flatMatch[1]);
-          discountLabel = `${discountPercent}% छूट`;
+          discountLabel = `${discountPercent}% OFF`;
         } else {
           discountLabel = cleanDiscStr;
         }
@@ -2166,7 +2270,7 @@
       const url = companyPhotoMap[cleanName] || companyPhotoMap[cleanName.toLowerCase()] || '';
       if (url && url.startsWith('http')) {
         const safeUrl = url.replace(/"/g, '&quot;');
-        return `<img src="${safeUrl}" alt="${escapeHtml(cleanName)}" loading="lazy" style="max-width:84px; max-height:44px; width:auto; height:auto; object-fit:contain; background:#ffffff; border-radius:6px; border:1px solid #d1d5db; padding:3px; display:block;" onerror="this.outerHTML='<span style=&quot;font-size:24px;&quot;>🏢</span>'">`;
+        return `<img src="${safeUrl}" alt="${escapeHtml(cleanName)}" loading="lazy" style="max-width:84px; max-height:44px; width:auto; height:auto; object-fit:contain; background:#ffffff; border-radius:6px; border:1px solid #d1d5db; padding:3px; display:block;" onerror="this.remove()">`;
       }
       return `<span style="font-size:24px;">🏢</span>`;
     }
@@ -2180,9 +2284,8 @@
           const iconEl = document.getElementById(`${prefix}${catKey}`);
           if (!iconEl) return;
           const fallbackEmoji = iconEl.getAttribute('data-fallback') || '🌱';
-          const safeFallback = fallbackEmoji.replace(/'/g, "\\'");
           if (url && url.startsWith('http')) {
-            iconEl.innerHTML = `<img src="${safeUrl}" alt="${escapeHtml(catKey)}" loading="lazy" onerror="this.parentElement.innerHTML='${safeFallback}';">`;
+            iconEl.innerHTML = `<img src="${safeUrl}" alt="${escapeHtml(catKey)}" loading="lazy" onerror="this.remove()">`;
           } else {
             iconEl.innerHTML = fallbackEmoji;
           }
@@ -3512,7 +3615,7 @@
       const chosenUrl = sheetUrl || fallbackUrl;
 
       if (chosenUrl) {
-        return `<img src="${chosenUrl.trim()}" alt="${safeName}" loading="lazy" onerror="this.outerHTML='<span style=&quot;font-size:24px;&quot;>${emoji}</span>'">`;
+        return `<img src="${chosenUrl.trim()}" alt="${safeName}" loading="lazy" onerror="this.remove()">`;
       }
       return `<span style="font-size:24px;">${emoji}</span>`;
     }
@@ -4613,27 +4716,41 @@
         applyCachedStringsToObjectList(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount']);
       }
 
+      const t = getT();
       container.innerHTML = '';
       if (renderItems.length === 0) {
-        container.innerHTML = `<div class="variety-card" style="text-align:center;">-</div>`;
+        container.innerHTML = `<div class="variety-card" style="grid-column: 1 / -1; text-align:center;">-</div>`;
       } else {
         renderItems.forEach((v, idx) => {
           const pInfo = parsePriceAndDiscount(v.price, v.discount);
-          const priceText = pInfo.unitPrice > 0 ? `₹${pInfo.finalUnitPrice}` : cleanExtraIdTokens(v.price || '');
-          const thumbHtml = (v.photos && v.photos.length > 0 && v.photos[0].startsWith('http'))
-            ? `<img src="${v.photos[0].replace(/"/g, '&quot;')}" alt="${escapeHtml(v.variety)}" loading="lazy" onerror="this.outerHTML='${resolveCropThumbHtml(v.crop).replace(/'/g, "\\'")}'">`
-            : resolveCropThumbHtml(v.crop);
+          const imgSrc = (v.photos && v.photos.length > 0 && v.photos[0].startsWith('http'))
+            ? v.photos[0]
+            : (getSheetCropPhotoUrl(v.crop) || getMappedCropImageUrl(v.crop) || '');
+
+          const cardTitle = `${escapeHtml(v.crop || '')} ${escapeHtml(v.variety || '-')}`.trim();
+          const packLabel = v.packSize ? ` (${escapeHtml(v.packSize)})` : '';
+          const priceHtml = pInfo.unitPrice > 0
+            ? `<span class="seed-grid-price-new">${escapeHtml(pInfo.displayFinalPriceText)}</span>${pInfo.hasDiscount ? `<span class="seed-grid-price-old">${escapeHtml(pInfo.displayPriceText)}</span>` : ''}`
+            : `<span class="seed-grid-price-new" style="font-size:12px;">${escapeHtml(v.price || t.lblAskWhatsApp)}</span>`;
+
+          const discountBadgeHtml = pInfo.hasDiscount
+            ? `<span class="seed-discount-pill">${escapeHtml(pInfo.discountLabel)}</span>`
+            : '';
+
+          const imgHtml = imgSrc
+            ? `<img src="${imgSrc.replace(/"/g, '&quot;')}" alt="${escapeHtml(v.variety || v.crop || '')}" loading="lazy" onerror="this.remove()">`
+            : `<span style="font-size:38px;">${getCropEmoji(v.crop)}</span>`;
 
           container.innerHTML += `
-            <div class="list-item" onclick="openSingleVarietyDetail(${idx})">
-              <div class="list-left">
-                <span class="list-icon">${thumbHtml}</span>
-                <div>
-                  <div class="list-title">${getCropEmoji(v.crop)} ${escapeHtml(v.variety || '-')}</div>
-                  <div style="font-size:12px; color:#6b7280; margin-top:2px;">${escapeHtml(v.company || '')}${priceText ? ` • <b style="color:#15803d;">${escapeHtml(priceText)}</b>` : ''}</div>
-                </div>
+            <div class="seed-grid-card" onclick="openSingleVarietyDetail(${idx})">
+              ${discountBadgeHtml}
+              <div class="seed-grid-img-wrap">${imgHtml}</div>
+              <div>
+                <div class="seed-grid-title">${cardTitle}${packLabel}</div>
+                <div class="seed-grid-company">${escapeHtml(v.company || '')}</div>
+                <div class="seed-grid-price-row">${priceHtml}</div>
               </div>
-              <span class="arrow">&gt;</span>
+              <button type="button" class="seed-grid-buy-btn" onclick="event.stopPropagation(); openSeedOrderModal(${idx})">🛒 ${escapeHtml(t.lblBuySeed)}</button>
             </div>`;
         });
       }
@@ -5386,7 +5503,7 @@
         const timestamp = escapeHtml(p.timestamp || p.date || '');
 
         const imgHtml = photoUrl
-          ? `<div style="margin-top:8px; text-align:center;"><img src="${photoUrl.replace(/"/g, '&quot;')}" style="max-height:220px; width:100%; object-fit:contain; border-radius:8px; border:1px solid #e5e7eb; cursor:pointer;" onclick="openImageModal('${photoUrl.replace(/'/g, "\\'")}')" onerror="this.parentElement.style.display='none';"></div>`
+          ? `<div style="margin-top:8px; text-align:center;"><img src="${photoUrl.replace(/"/g, '&quot;')}" style="max-height:220px; width:100%; object-fit:contain; border-radius:8px; border:1px solid #e5e7eb; cursor:pointer;" onclick="openImageModal('${photoUrl.replace(/'/g, "\\'")}')" onerror="this.remove()"></div>`
           : '';
 
         const replies = Array.isArray(p.replies) ? p.replies : (Array.isArray(p.comments) ? p.comments : []);
