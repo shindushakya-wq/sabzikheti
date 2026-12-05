@@ -935,7 +935,7 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v13.4
+      CROP & SABZI DOCTOR • v13.5
     </div>
   </div>
 
@@ -1318,12 +1318,7 @@
   <div id="screen-privacy" class="screen">
     <div class="variety-card" style="border-left:5px solid #0369a1; padding: 16px;">
       <div id="privacyContentBox">
-        <div class="schedule-step" style="background:#fef2f2; border-color:#fca5a5; margin-bottom:14px;">
-          <div id="privacyDisclaimerText">...</div>
-        </div>
-        <div class="schedule-step" style="background:#f0fdf4; border-color:#bbf7d0;">
-          <div id="privacyPolicyText">...</div>
-        </div>
+        <div class="schedule-step" style="text-align:center; color:#6b7280;">⏳</div>
       </div>
     </div>
   </div>
@@ -1611,7 +1606,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '13.4';
+    const APP_VERSION = '13.5';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
 
@@ -1659,8 +1654,8 @@
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAL07-rB5fhtMhiJsxVwLNeoULqGA8JZ60VHhhVYrzEYyyuzVvdUFI8JuFgNxVFcS63g/exec";
     const BASE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1F6RufBWk0pIaRutCf_Na7fqsc8y7bNgNyQjOkl3Gc7Y/gviz/tq?tqx=out:csv&sheet=';
-    const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v9';
-    const TR_CACHE_PREFIX = 'sheet_tr_v9_';
+    const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v10';
+    const TR_CACHE_PREFIX = 'sheet_tr_v10_';
     const MENU_BUTTON_KEYS = ['gCrops', 'gProt', 'gSched', 'gAtoz', 'gDisc', 'gAdv', 'gComp', 'gChem', 'gServ'];
     const CATEGORY_LIST_KEYS = ['सब्जियां', 'अनाज', 'फल', 'फूल', 'अन्य'];
 
@@ -1680,7 +1675,7 @@
     let dailyStories = [];
     let videoRecords = [];
     let atozGuideRecords = {};
-    let privacyData = { disclaimer: '', policy: '' };
+    let privacyData = { items: [] };
     let notificationsList = [];
     let allSchedRowsGlobal = [];
     let allProtRowsGlobal = [];
@@ -1826,6 +1821,19 @@
         .replace(/<extra_id_\d+>/gi, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
+    }
+
+    function decodeHtmlEntitiesText(str) {
+      if (!str || typeof str !== 'string') return '';
+      const txt = document.createElement('textarea');
+      txt.innerHTML = cleanExtraIdTokens(str);
+      return txt.value;
+    }
+
+    function stripHtmlTagsPlain(str) {
+      if (!str || typeof str !== 'string') return '';
+      const decoded = decodeHtmlEntitiesText(str);
+      return cleanExtraIdTokens(decoded.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '));
     }
 
     function escapeHtml(str) {
@@ -2622,7 +2630,7 @@
         dailyStories = Array.isArray(data.dailyStories) ? data.dailyStories : [];
         videoRecords = Array.isArray(data.videoRecords) ? data.videoRecords : [];
         atozGuideRecords = data.atozGuideRecords && typeof data.atozGuideRecords === 'object' ? data.atozGuideRecords : {};
-        privacyData = data.privacyData && typeof data.privacyData === 'object' ? data.privacyData : { disclaimer: '', policy: '' };
+        privacyData = data.privacyData && Array.isArray(data.privacyData.items) ? data.privacyData : { items: [] };
         notificationsList = Array.isArray(data.notificationsList) ? data.notificationsList : [];
         allSchedRowsGlobal = Array.isArray(data.allSchedRowsGlobal) ? data.allSchedRowsGlobal : [];
         allProtRowsGlobal = Array.isArray(data.allProtRowsGlobal) ? data.allProtRowsGlobal : [];
@@ -2988,15 +2996,12 @@
         });
       }
 
-      if (privacyData.disclaimer || privacyData.policy) {
-        const [dTr, pTr] = await Promise.all([
-          privacyData.disclaimer ? translateSheetText(privacyData.disclaimer, currentLang) : Promise.resolve(''),
-          privacyData.policy ? translateSheetText(privacyData.policy, currentLang) : Promise.resolve('')
-        ]);
-        const dEl = document.getElementById('privacyDisclaimerText');
-        const pEl = document.getElementById('privacyPolicyText');
-        if (dEl && dTr) dEl.innerHTML = escapeHtml(dTr);
-        if (pEl && pTr) pEl.innerHTML = escapeHtml(pTr);
+      if (Array.isArray(privacyData.items) && privacyData.items.length > 0) {
+        runBackgroundTranslation(privacyData.items, ['title', 'desc'], () => {
+          if (document.getElementById('screen-privacy').classList.contains('active')) {
+            renderPrivacyUI();
+          }
+        });
       }
     }
 
@@ -3844,6 +3849,26 @@
       return list;
     }
 
+    function parsePrivacySheetCSV(csvText) {
+      if (!csvText) return [];
+      const rows = parseCSV(csvText);
+      const items = [];
+      rows.forEach((cols, idx) => {
+        const rawTitle = stripHtmlTagsPlain(cols[0] || '');
+        const rawDesc = stripHtmlTagsPlain(cols[1] || '');
+        if (!rawTitle && !rawDesc) return;
+        if (
+          idx === 0 &&
+          (rawTitle.toLowerCase() === 'title' || rawTitle === 'शीर्षक') &&
+          (rawDesc.toLowerCase() === 'description' || rawDesc === 'विवरण')
+        ) {
+          return;
+        }
+        items.push({ title: rawTitle, desc: rawDesc });
+      });
+      return items;
+    }
+
     function parseVarietiesCSV(text) {
       if (!text) return [];
       return parseCSV(text).map(cols => {
@@ -4065,22 +4090,48 @@
       });
     }
 
-    function renderPrivacyUI() {
-      if (privacyData.disclaimer) document.getElementById('privacyDisclaimerText').innerHTML = escapeHtml(privacyData.disclaimer);
-      if (privacyData.policy) document.getElementById('privacyPolicyText').innerHTML = escapeHtml(privacyData.policy);
-      if (currentLang !== 'hi' && navigator.onLine) {
-        if (privacyData.disclaimer) {
-          translateSheetText(privacyData.disclaimer, currentLang).then(tr => {
-            const el = document.getElementById('privacyDisclaimerText');
-            if (el && tr) el.innerHTML = escapeHtml(tr);
-          });
-        }
-        if (privacyData.policy) {
-          translateSheetText(privacyData.policy, currentLang).then(tr => {
-            const el = document.getElementById('privacyPolicyText');
-            if (el && tr) el.innerHTML = escapeHtml(tr);
-          });
-        }
+    function drawPrivacyItems(items) {
+      const container = document.getElementById('privacyContentBox');
+      if (!container) return;
+
+      if (!Array.isArray(items) || items.length === 0) {
+        container.innerHTML = `<div class="schedule-step" style="text-align:center; color:#6b7280;">Privacy शीट में अभी कोई विवरण उपलब्ध नहीं है।</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => {
+        const isPolicy = /privacy|गोपनीयता|डेटा|अधिकार|नियम/i.test(item.title);
+        const boxStyle = isPolicy
+          ? 'background:#f0fdf4; border-color:#86efac;'
+          : 'background:#fef2f2; border-color:#fca5a5;';
+        const titleColor = isPolicy ? '#15803d' : '#b91c1c';
+
+        return `
+          <div class="schedule-step" style="${boxStyle} margin-bottom:${idx === items.length - 1 ? '0' : '12px'};">
+            <b style="color:${titleColor}; font-size:14.5px; margin-bottom:6px;">${escapeHtml(item.title)}</b>
+            <p style="margin:0; font-size:13.5px; line-height:1.6;">${escapeHtml(item.desc)}</p>
+          </div>`;
+      }).join('');
+    }
+
+    async function renderPrivacyUI() {
+      const list = Array.isArray(privacyData.items) ? privacyData.items.map(x => ({ ...x })) : [];
+      if (list.length === 0) {
+        drawPrivacyItems([]);
+        return;
+      }
+
+      if (currentLang === 'hi') {
+        drawPrivacyItems(list);
+        return;
+      }
+
+      applyCachedStringsToObjectList(list, ['title', 'desc']);
+      drawPrivacyItems(list);
+
+      if (navigator.onLine) {
+        await translateObjectListNow(list, ['title', 'desc'], currentLang);
+        drawPrivacyItems(list);
       }
     }
 
@@ -4179,18 +4230,11 @@
         if (parsedReports.length > 0) aiReportsRecords = parsedReports;
 
         if (csvPriv) {
-          let dHtml = "", pHtml = "";
-          parseCSV(csvPriv).slice(1).forEach(cols => {
-            if (cols[0]) {
-              const low = cols[0].toLowerCase();
-              const line = `<p style="margin-bottom:8px;"><b>${escapeHtml(cols[0])}:</b> ${escapeHtml(cols[1] || '')}</p>`;
-              if (low.includes('डिस्क्लेमर') || low.includes('disclaimer') || low.includes('अस्वीकरण')) dHtml += line;
-              else if (low.includes('गोपनीयता') || low.includes('privacy') || low.includes('नीति')) pHtml += line;
-              else dHtml += line;
-            }
-          });
-          privacyData = { disclaimer: dHtml, policy: pHtml };
-          renderPrivacyUI();
+          const parsedPriv = parsePrivacySheetCSV(csvPriv);
+          if (parsedPriv.length > 0) {
+            privacyData = { items: parsedPriv };
+            renderPrivacyUI();
+          }
         }
 
         if (csvNotif) {
@@ -5980,7 +6024,7 @@
       initAndShowCapacitorBannerAd();
 
       try {
-        for (let v = 1; v <= 8; v++) {
+        for (let v = 1; v <= 9; v++) {
           localStorage.removeItem(`crop_sabzi_offline_sheets_v${v}`);
         }
       } catch (e) {}
