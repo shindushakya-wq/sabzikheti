@@ -135,10 +135,16 @@
     body.dark-mode .quick-pill,
     body.dark-mode #aiChatMessagesContainer,
     body.dark-mode .seed-order-summary,
-    body.dark-mode .seed-grid-card {
+    body.dark-mode .seed-grid-card,
+    body.dark-mode .visual-tile-card,
+    body.dark-mode .cat-mini-search {
       background-color: #1e2937;
       color: #f8fafc;
       border-color: #334155;
+    }
+
+    body.dark-mode .visual-tile-label {
+      color: #f8fafc;
     }
 
     body.dark-mode .seed-grid-img-wrap {
@@ -261,13 +267,89 @@
       color: inherit;
     }
 
-    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card {
+    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card {
       transition: transform 0.1s ease, opacity 0.1s ease;
       cursor: pointer;
     }
-    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active {
+    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active, .visual-tile-card:active {
       transform: scale(0.97);
       opacity: 0.9;
+    }
+
+    /* नया कार्ड डिज़ाइन (श्रेणियां 2-कॉलम और फ़सलें 4-कॉलम) */
+    .cat-mini-search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .visual-card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .visual-card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .visual-tile-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .visual-tile-img-box {
+      width: 100%;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .visual-card-grid-4 .visual-tile-img-box {
+      height: 64px;
+      margin-bottom: 6px;
+    }
+
+    .visual-tile-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .visual-tile-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .visual-card-grid-4 .visual-tile-label {
+      font-size: 11.5px;
     }
 
     .app-header { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); color: white; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
@@ -935,7 +1017,7 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v13.5
+      CROP & SABZI DOCTOR • v13.6
     </div>
   </div>
 
@@ -1176,90 +1258,20 @@
 
   <!-- SCREEN: सभी किस्में - श्रेणियां -->
   <div id="screen-all-categories" class="screen">
-    <div class="variety-card" style="border-left:5px solid #16a34a; padding: 14px; margin-bottom: 12px;">
-      <h3 style="color:#1b5e20; font-size:16px; margin-bottom:4px;" id="catHeadTitle">🌱 सभी किस्में श्रेणियां</h3>
-      <p style="font-size:12.5px; color:#4b5563;" id="catSubTitle">फसल श्रेणी चुनें:</p>
-    </div>
-    <div id="categoriesContainer">
-      <div class="list-item" onclick="showCropsForCategory('सब्जियां')">
-        <div class="list-left"><span class="list-icon" id="allCatIcon_सब्जियां" data-fallback="🍅">🍅</span><span class="list-title" id="catItemVeg">सब्जियां</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showCropsForCategory('फल')">
-        <div class="list-left"><span class="list-icon" id="allCatIcon_फल" data-fallback="🍉">🍉</span><span class="list-title" id="catItemFruit">फल</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showCropsForCategory('फूल')">
-        <div class="list-left"><span class="list-icon" id="allCatIcon_फूल" data-fallback="🌼">🌼</span><span class="list-title" id="catItemFlower">फूल</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showCropsForCategory('अनाज')">
-        <div class="list-left"><span class="list-icon" id="allCatIcon_अनाज" data-fallback="🌾">🌾</span><span class="list-title" id="catItemGrain">अनाज</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showCropsForCategory('अन्य')">
-        <div class="list-left"><span class="list-icon" id="allCatIcon_अन्य" data-fallback="📦">📦</span><span class="list-title" id="catItemOther">अन्य</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-    </div>
+    <input type="search" id="allCatSearchInput" class="cat-mini-search" placeholder="🔍 किस्म या फसल खोजें..." oninput="handleCategoryScreenSearch(this.value, 'all')">
+    <div id="categoriesContainer"></div>
   </div>
 
   <!-- SCREEN: फसल सुरक्षा - श्रेणियां -->
   <div id="screen-protection-categories" class="screen">
-    <div class="variety-card" style="border-left:5px solid #b91c1c; padding: 14px; margin-bottom: 12px;">
-      <h3 style="color:#b91c1c; font-size:16px; margin-bottom:4px;" id="protCatHead">🛡️ फसल सुरक्षा</h3>
-    </div>
-    <div id="protectionCategoriesContainer">
-      <div class="list-item" onclick="showProtectionCropsListByCategory('सब्जियां')">
-        <div class="list-left"><span class="list-icon" id="protCatIcon_सब्जियां" data-fallback="🛡️">🛡️</span><span class="list-title" id="protCatLabel_सब्जियां">सब्जियां</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showProtectionCropsListByCategory('अनाज')">
-        <div class="list-left"><span class="list-icon" id="protCatIcon_अनाज" data-fallback="🛡️">🛡️</span><span class="list-title" id="protCatLabel_अनाज">अनाज</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showProtectionCropsListByCategory('फल')">
-        <div class="list-left"><span class="list-icon" id="protCatIcon_फल" data-fallback="🛡️">🛡️</span><span class="list-title" id="protCatLabel_फल">फल</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showProtectionCropsListByCategory('फूल')">
-        <div class="list-left"><span class="list-icon" id="protCatIcon_फूल" data-fallback="🛡️">🛡️</span><span class="list-title" id="protCatLabel_फूल">फूल</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showProtectionCropsListByCategory('अन्य')">
-        <div class="list-left"><span class="list-icon" id="protCatIcon_अन्य" data-fallback="🛡️">🛡️</span><span class="list-title" id="protCatLabel_अन्य">अन्य</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-    </div>
+    <input type="search" id="protCatSearchInput" class="cat-mini-search" placeholder="🔍 फसल या रोग खोजें..." oninput="handleCategoryScreenSearch(this.value, 'prot')">
+    <div id="protectionCategoriesContainer"></div>
   </div>
 
   <!-- SCREEN: स्प्रे शेड्यूल - श्रेणियां -->
   <div id="screen-schedule-categories" class="screen">
-    <div class="variety-card" style="border-left:5px solid #b45309; padding: 14px; margin-bottom: 12px;">
-      <h3 style="color:#b45309; font-size:16px; margin-bottom:4px;" id="schedCatHead">🗓️ स्प्रे शेड्यूल</h3>
-    </div>
-    <div id="scheduleCategoriesContainer">
-      <div class="list-item" onclick="showScheduleCropsListByCategory('सब्जियां')">
-        <div class="list-left"><span class="list-icon" id="schedCatIcon_सब्जियां" data-fallback="🗓️">🗓️</span><span class="list-title" id="schedCatLabel_सब्जियां">सब्जियां</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showScheduleCropsListByCategory('फल')">
-        <div class="list-left"><span class="list-icon" id="schedCatIcon_फल" data-fallback="🗓️">🗓️</span><span class="list-title" id="schedCatLabel_फल">फल</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showScheduleCropsListByCategory('फूल')">
-        <div class="list-left"><span class="list-icon" id="schedCatIcon_फूल" data-fallback="🗓️">🗓️</span><span class="list-title" id="schedCatLabel_फूल">फूल</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showScheduleCropsListByCategory('अनाज')">
-        <div class="list-left"><span class="list-icon" id="schedCatIcon_अनाज" data-fallback="🗓️">🗓️</span><span class="list-title" id="schedCatLabel_अनाज">अनाज</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-      <div class="list-item" onclick="showScheduleCropsListByCategory('अन्य')">
-        <div class="list-left"><span class="list-icon" id="schedCatIcon_अन्य" data-fallback="🗓️">🗓️</span><span class="list-title" id="schedCatLabel_अन्य">अन्य</span></div>
-        <span class="arrow">&gt;</span>
-      </div>
-    </div>
+    <input type="search" id="schedCatSearchInput" class="cat-mini-search" placeholder="🔍 फसल या शेड्यूल खोजें..." oninput="handleCategoryScreenSearch(this.value, 'sched')">
+    <div id="scheduleCategoriesContainer"></div>
   </div>
 
   <!-- SCREEN: AI डॉक्टर चैट -->
@@ -1547,6 +1559,7 @@
 
   <!-- SCREEN: श्रेणी की फसल सूची -->
   <div id="screen-crops" class="screen">
+    <input type="search" id="cropListSearchInput" class="cat-mini-search" placeholder="🔍 सब्जी या फसल खोजें..." oninput="filterVisibleCropTiles(this.value)">
     <div id="cropsContainer"></div>
   </div>
 
@@ -1606,7 +1619,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '13.5';
+    const APP_VERSION = '13.6';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
 
@@ -1654,8 +1667,8 @@
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAL07-rB5fhtMhiJsxVwLNeoULqGA8JZ60VHhhVYrzEYyyuzVvdUFI8JuFgNxVFcS63g/exec";
     const BASE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1F6RufBWk0pIaRutCf_Na7fqsc8y7bNgNyQjOkl3Gc7Y/gviz/tq?tqx=out:csv&sheet=';
-    const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v10';
-    const TR_CACHE_PREFIX = 'sheet_tr_v10_';
+    const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v11';
+    const TR_CACHE_PREFIX = 'sheet_tr_v11_';
     const MENU_BUTTON_KEYS = ['gCrops', 'gProt', 'gSched', 'gAtoz', 'gDisc', 'gAdv', 'gComp', 'gChem', 'gServ'];
     const CATEGORY_LIST_KEYS = ['सब्जियां', 'अनाज', 'फल', 'फूल', 'अन्य'];
 
@@ -2393,21 +2406,171 @@
       return `<span style="font-size:24px;">🏢</span>`;
     }
 
+    function buildTileVisualHtml(url, fallbackEmoji, labelText) {
+      const safeUrl = (url || '').trim();
+      const safeLabel = escapeHtml(labelText || '');
+      if (safeUrl.startsWith('http')) {
+        const escapedAttr = safeUrl.replace(/"/g, '&quot;');
+        const safeEmoji = escapeHtml(fallbackEmoji || '🌱');
+        return `
+          <img
+            src="${escapedAttr}"
+            alt="${safeLabel}"
+            loading="lazy"
+            onerror="this.outerHTML='<span style=&quot;font-size:32px;&quot;>${safeEmoji}</span>'">`;
+      }
+      return `<span style="font-size:32px;">${escapeHtml(fallbackEmoji || '🌱')}</span>`;
+    }
+
+    function renderCategoryGridInContainer(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.className = 'visual-card-grid-2';
+      container.innerHTML = items.map(item => {
+        const photoUrl = (categoryPhotoMap[item.catKey] || '').trim();
+        const clickAttr = item.onClickJs.replace(/"/g, '&quot;');
+        return `
+          <div class="visual-tile-card" onclick="${clickAttr}">
+            <div class="visual-tile-img-box">
+              ${buildTileVisualHtml(photoUrl, item.emoji, item.label)}
+            </div>
+            <div class="visual-tile-label">${escapeHtml(item.label)}</div>
+          </div>`;
+      }).join('');
+    }
+
     function renderCategoryListIcons() {
-      const prefixes = ['allCatIcon_', 'protCatIcon_', 'schedCatIcon_'];
-      CATEGORY_LIST_KEYS.forEach(catKey => {
-        const url = (categoryPhotoMap[catKey] || '').trim();
-        const safeUrl = url.replace(/"/g, '&quot;');
-        prefixes.forEach(prefix => {
-          const iconEl = document.getElementById(`${prefix}${catKey}`);
-          if (!iconEl) return;
-          const fallbackEmoji = iconEl.getAttribute('data-fallback') || '🌱';
-          if (url && url.startsWith('http')) {
-            iconEl.innerHTML = `<img src="${safeUrl}" alt="${escapeHtml(catKey)}" loading="lazy" onerror="this.remove()">`;
-          } else {
-            iconEl.innerHTML = fallbackEmoji;
-          }
+      const t = getT();
+      const catDefs = [
+        { key: 'सब्जियां', label: t.catItemVeg || 'सब्जियां', emoji: '🍅' },
+        { key: 'फल', label: t.catItemFruit || 'फल', emoji: '🍉' },
+        { key: 'फूल', label: t.catItemFlower || 'फूल', emoji: '🌼' },
+        { key: 'अनाज', label: t.catItemGrain || 'अनाज', emoji: '🌾' },
+        { key: 'अन्य', label: t.catItemOther || 'अन्य', emoji: '📦' }
+      ];
+
+      renderCategoryGridInContainer(
+        'categoriesContainer',
+        catDefs.map(c => ({
+          catKey: c.key,
+          label: c.label,
+          emoji: c.emoji,
+          onClickJs: `showCropsForCategory('${c.key}')`
+        }))
+      );
+
+      renderCategoryGridInContainer(
+        'protectionCategoriesContainer',
+        catDefs.map(c => ({
+          catKey: c.key,
+          label: getCachedTranslation(c.key, currentLang) || c.label,
+          emoji: '🛡️',
+          onClickJs: `showProtectionCropsListByCategory('${c.key}')`
+        }))
+      );
+
+      renderCategoryGridInContainer(
+        'scheduleCategoriesContainer',
+        catDefs.map(c => ({
+          catKey: c.key,
+          label: getCachedTranslation(c.key, currentLang) || c.label,
+          emoji: '🗓️',
+          onClickJs: `showScheduleCropsListByCategory('${c.key}')`
+        }))
+      );
+    }
+
+    function handleCategoryScreenSearch(query, mode) {
+      const q = cleanExtraIdTokens(query || '').toLowerCase();
+      if (!q) {
+        renderCategoryListIcons();
+        return;
+      }
+
+      if (mode === 'all') {
+        const matches = sheetRecords.filter(r =>
+          (r.crop || '').toLowerCase().includes(q) ||
+          (r.variety || '').toLowerCase().includes(q) ||
+          (r.company || '').toLowerCase().includes(q)
+        );
+        const container = document.getElementById('categoriesContainer');
+        if (!container) return;
+        const uniqueCrops = [...new Set(matches.map(m => m.crop).filter(Boolean))];
+        if (uniqueCrops.length === 0) {
+          container.className = '';
+          container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280;">-</div>`;
+          return;
+        }
+        container.className = 'visual-card-grid-4';
+        container.innerHTML = uniqueCrops.map(cropName => {
+          const imgUrl = getSheetCropPhotoUrl(cropName) || getMappedCropImageUrl(cropName) || '';
+          const safeCropJs = cropName.replace(/'/g, "\\'");
+          return `
+            <div class="visual-tile-card" onclick="filterByCrop('${safeCropJs}')">
+              <div class="visual-tile-img-box">${buildTileVisualHtml(imgUrl, getCropEmoji(cropName), cropName)}</div>
+              <div class="visual-tile-label">${escapeHtml(cropName)}</div>
+            </div>`;
+        }).join('');
+      } else if (mode === 'prot') {
+        const container = document.getElementById('protectionCategoriesContainer');
+        if (!container) return;
+        const found = [];
+        Object.keys(protectionRecords).forEach(cat => {
+          Object.keys(protectionRecords[cat] || {}).forEach(crop => {
+            const list = protectionRecords[cat][crop] || [];
+            if (crop.toLowerCase().includes(q) || list.some(d => (d.name || '').toLowerCase().includes(q))) {
+              found.push({ cat, crop });
+            }
+          });
         });
+        if (found.length === 0) {
+          container.className = '';
+          container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280;">-</div>`;
+          return;
+        }
+        container.className = 'visual-card-grid-4';
+        container.innerHTML = found.map(item => {
+          const imgUrl = getSheetCropPhotoUrl(item.crop) || getMappedCropImageUrl(item.crop) || '';
+          return `
+            <div class="visual-tile-card" onclick="showCropDiseasesList('${item.cat.replace(/'/g, "\\'")}', '${item.crop.replace(/'/g, "\\'")}')">
+              <div class="visual-tile-img-box">${buildTileVisualHtml(imgUrl, getCropEmoji(item.crop), item.crop)}</div>
+              <div class="visual-tile-label">${escapeHtml(item.crop)}</div>
+            </div>`;
+        }).join('');
+      } else if (mode === 'sched') {
+        const container = document.getElementById('scheduleCategoriesContainer');
+        if (!container) return;
+        const found = [];
+        Object.keys(scheduleRecords).forEach(cat => {
+          Object.keys(scheduleRecords[cat] || {}).forEach(crop => {
+            if (crop.toLowerCase().includes(q)) {
+              found.push({ cat, crop });
+            }
+          });
+        });
+        if (found.length === 0) {
+          container.className = '';
+          container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280;">-</div>`;
+          return;
+        }
+        container.className = 'visual-card-grid-4';
+        container.innerHTML = found.map(item => {
+          const imgUrl = getSheetCropPhotoUrl(item.crop) || getMappedCropImageUrl(item.crop) || '';
+          return `
+            <div class="visual-tile-card" onclick="openCropScheduleDetail('${item.cat.replace(/'/g, "\\'")}', '${item.crop.replace(/'/g, "\\'")}')">
+              <div class="visual-tile-img-box">${buildTileVisualHtml(imgUrl, getCropEmoji(item.crop), item.crop)}</div>
+              <div class="visual-tile-label">${escapeHtml(item.crop)}</div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function filterVisibleCropTiles(query) {
+      const q = cleanExtraIdTokens(query || '').toLowerCase();
+      const tiles = document.querySelectorAll('#cropsContainer .visual-tile-card');
+      tiles.forEach(tile => {
+        const label = (tile.getAttribute('data-crop-name') || tile.innerText || '').toLowerCase();
+        tile.style.display = (!q || label.includes(q)) ? 'flex' : 'none';
       });
     }
 
@@ -3035,26 +3198,7 @@
     }
 
     function translateStaticCategoryLabels() {
-      CATEGORY_LIST_KEYS.forEach(catKey => {
-        const labels = [
-          document.getElementById(`protCatLabel_${catKey}`),
-          document.getElementById(`schedCatLabel_${catKey}`)
-        ].filter(Boolean);
-
-        if (currentLang === 'hi') {
-          labels.forEach(el => { el.innerText = catKey; });
-          return;
-        }
-        const cached = getCachedTranslation(catKey, currentLang);
-        if (cached) {
-          labels.forEach(el => { el.innerText = cached; });
-        }
-        if (navigator.onLine) {
-          translateSheetText(catKey, currentLang).then(tr => {
-            labels.forEach(el => { el.innerText = tr; });
-          });
-        }
-      });
+      renderCategoryListIcons();
     }
 
     function writeTranslationsToDOM(t) {
@@ -3125,16 +3269,6 @@
       setText('txtLoginPolicyNote', t.txtLoginPolicyNote);
       setText('txtSkipLogin', t.txtSkipLogin);
       setText('txtNotifHead', t.txtNotifHead);
-
-      setText('catHeadTitle', t.catHeadTitle);
-      setText('catSubTitle', t.catSubTitle);
-      setText('catItemVeg', t.catItemVeg);
-      setText('catItemFruit', t.catItemFruit);
-      setText('catItemFlower', t.catItemFlower);
-      setText('catItemGrain', t.catItemGrain);
-      setText('catItemOther', t.catItemOther);
-      setText('protCatHead', t.protCatHead);
-      setText('schedCatHead', t.schedCatHead);
 
       setText('chatHeadTitle', t.chatHeadTitle);
       setText('chatSubHead', t.chatSubHead);
@@ -4709,12 +4843,18 @@
 
     function showAllCategoriesScreen() {
       const t = getT();
+      const sInp = document.getElementById('allCatSearchInput');
+      if (sInp) sInp.value = '';
       renderCategoryListIcons();
       openScreen('screen-all-categories', t.gCrops);
     }
 
     async function showCropsForCategory(categoryName, isRefresh = false) {
       currentActiveCategory = categoryName;
+      if (!isRefresh) {
+        const cSearch = document.getElementById('cropListSearchInput');
+        if (cSearch) cSearch.value = '';
+      }
       const filteredRecords = sheetRecords.filter(r => r.rawCategory.toLowerCase().includes(categoryName.toLowerCase()));
       const cropsSet = new Set();
       filteredRecords.forEach(r => {
@@ -4735,14 +4875,26 @@
         applyCachedStringsToObjectList(cropRows, ['displayCrop']);
       }
 
-      container.innerHTML = '';
       if (cropRows.length === 0) {
+        container.className = '';
         container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280;">-</div>`;
       } else {
-        cropRows.forEach(item => {
-          const displayHtml = resolveCropThumbHtml(item.origCrop);
-          container.innerHTML += `<div class="list-item" onclick="filterByCropAndCategory('${item.origCrop.replace(/'/g, "\\'")}', '${categoryName.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
-        });
+        container.className = 'visual-card-grid-4';
+        container.innerHTML = cropRows.map(item => {
+          const sheetUrl = getSheetCropPhotoUrl(item.origCrop);
+          const fallbackUrl = getMappedCropImageUrl(item.origCrop);
+          const chosenUrl = sheetUrl || fallbackUrl || '';
+          const safeOrigJs = item.origCrop.replace(/'/g, "\\'");
+          const safeCatJs = categoryName.replace(/'/g, "\\'");
+          const filterAttr = `${item.displayCrop} ${item.origCrop}`.replace(/"/g, '&quot;');
+          return `
+            <div class="visual-tile-card" data-crop-name="${filterAttr}" onclick="filterByCropAndCategory('${safeOrigJs}', '${safeCatJs}')">
+              <div class="visual-tile-img-box">
+                ${buildTileVisualHtml(chosenUrl, getCropEmoji(item.origCrop), item.displayCrop)}
+              </div>
+              <div class="visual-tile-label">${escapeHtml(item.displayCrop)}</div>
+            </div>`;
+        }).join('');
       }
 
       if (!isRefresh) {
@@ -4771,6 +4923,8 @@
 
     function showProtectionCategoriesScreen() {
       const t = getT();
+      const sInp = document.getElementById('protCatSearchInput');
+      if (sInp) sInp.value = '';
       renderCategoryListIcons();
       translateStaticCategoryLabels();
       openScreen('screen-protection-categories', t.gProt);
@@ -4792,14 +4946,21 @@
         applyCachedStringsToObjectList(cropRows, ['displayCrop']);
       }
 
-      container.innerHTML = '';
       if (cropRows.length === 0) {
+        container.className = '';
         container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280;">-</div>`;
       } else {
-        cropRows.forEach(item => {
-          const displayHtml = resolveCropThumbHtml(item.origCrop);
-          container.innerHTML += `<div class="list-item" onclick="showCropDiseasesList('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
-        });
+        container.className = 'visual-card-grid-4';
+        container.innerHTML = cropRows.map(item => {
+          const chosenUrl = getSheetCropPhotoUrl(item.origCrop) || getMappedCropImageUrl(item.origCrop) || '';
+          return `
+            <div class="visual-tile-card" onclick="showCropDiseasesList('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')">
+              <div class="visual-tile-img-box">
+                ${buildTileVisualHtml(chosenUrl, getCropEmoji(item.origCrop), item.displayCrop)}
+              </div>
+              <div class="visual-tile-label">${escapeHtml(item.displayCrop)}</div>
+            </div>`;
+        }).join('');
       }
 
       if (!isRefresh) {
@@ -4813,6 +4974,8 @@
 
     function showScheduleCategoriesScreen() {
       const t = getT();
+      const sInp = document.getElementById('schedCatSearchInput');
+      if (sInp) sInp.value = '';
       renderCategoryListIcons();
       translateStaticCategoryLabels();
       openScreen('screen-schedule-categories', t.gSched);
@@ -4834,14 +4997,21 @@
         applyCachedStringsToObjectList(cropRows, ['displayCrop']);
       }
 
-      container.innerHTML = '';
       if (cropRows.length === 0) {
+        container.className = '';
         container.innerHTML = `<div class="variety-card" style="text-align:center; color:#6b7280;">-</div>`;
       } else {
-        cropRows.forEach(item => {
-          const displayHtml = resolveCropThumbHtml(item.origCrop);
-          container.innerHTML += `<div class="list-item" onclick="openCropScheduleDetail('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
-        });
+        container.className = 'visual-card-grid-4';
+        container.innerHTML = cropRows.map(item => {
+          const chosenUrl = getSheetCropPhotoUrl(item.origCrop) || getMappedCropImageUrl(item.origCrop) || '';
+          return `
+            <div class="visual-tile-card" onclick="openCropScheduleDetail('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')">
+              <div class="visual-tile-img-box">
+                ${buildTileVisualHtml(chosenUrl, getCropEmoji(item.origCrop), item.displayCrop)}
+              </div>
+              <div class="visual-tile-label">${escapeHtml(item.displayCrop)}</div>
+            </div>`;
+        }).join('');
       }
 
       if (!isRefresh) {
@@ -5276,11 +5446,15 @@
       }
 
       headingEl.innerText = headerTitleText;
-      container.innerHTML = '';
-      cropRows.forEach(item => {
-        const displayHtml = resolveCropThumbHtml(item.origCrop);
-        container.innerHTML += `<div class="list-item" onclick="filterByCompanyAndCrop('${comp.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${displayHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
-      });
+      container.className = 'visual-card-grid-4';
+      container.innerHTML = cropRows.map(item => {
+        const chosenUrl = getSheetCropPhotoUrl(item.origCrop) || getMappedCropImageUrl(item.origCrop) || '';
+        return `
+          <div class="visual-tile-card" onclick="filterByCompanyAndCrop('${comp.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')">
+            <div class="visual-tile-img-box">${buildTileVisualHtml(chosenUrl, getCropEmoji(item.origCrop), item.displayCrop)}</div>
+            <div class="visual-tile-label">${escapeHtml(item.displayCrop)}</div>
+          </div>`;
+      }).join('');
 
       openScreen('screen-company-crops', headerTitleText);
     }
@@ -5695,11 +5869,15 @@
         applyCachedStringsToObjectList(cropRows, ['displayCrop']);
       }
 
-      container.innerHTML = '';
-      cropRows.forEach(item => {
-        const thumbHtml = resolveCropThumbHtml(item.rawCrop || item.origCrop);
-        container.innerHTML += `<div class="list-item" onclick="openAtoZDetail('${item.origCrop.replace(/'/g, "\\'")}')"><div class="list-left"><span class="list-icon">${thumbHtml}</span><span class="list-title">${escapeHtml(item.displayCrop)}</span></div><span class="arrow">&gt;</span></div>`;
-      });
+      container.className = 'visual-card-grid-4';
+      container.innerHTML = cropRows.map(item => {
+        const chosenUrl = getSheetCropPhotoUrl(item.rawCrop || item.origCrop) || getMappedCropImageUrl(item.rawCrop || item.origCrop) || '';
+        return `
+          <div class="visual-tile-card" onclick="openAtoZDetail('${item.origCrop.replace(/'/g, "\\'")}')">
+            <div class="visual-tile-img-box">${buildTileVisualHtml(chosenUrl, getCropEmoji(item.rawCrop || item.origCrop), item.displayCrop)}</div>
+            <div class="visual-tile-label">${escapeHtml(item.displayCrop)}</div>
+          </div>`;
+      }).join('');
 
       const t = getT();
       if (!isRefresh) {
@@ -6024,7 +6202,7 @@
       initAndShowCapacitorBannerAd();
 
       try {
-        for (let v = 1; v <= 9; v++) {
+        for (let v = 1; v <= 10; v++) {
           localStorage.removeItem(`crop_sabzi_offline_sheets_v${v}`);
         }
       } catch (e) {}
