@@ -93,6 +93,84 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* हमेशा चलती हुई ऊपर की सूचना पट्टी (Ticket alerts) */
+    .live-ticker-bar {
+      position: sticky;
+      top: 56px;
+      z-index: 995;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: linear-gradient(90deg, #14532d 0%, #166534 50%, #15803d 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(134, 239, 172, 0.45);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .live-ticker-badge {
+      flex-shrink: 0;
+      background: #facc15;
+      color: #14532d;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .live-ticker-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    .live-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      animation: tickerScrollLeft 26s linear infinite;
+      will-change: transform;
+    }
+
+    .live-ticker-bar.paused .live-ticker-track {
+      animation-play-state: paused;
+    }
+
+    .live-ticker-text {
+      display: inline-block;
+      padding-right: 48px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #f0fdf4;
+    }
+
+    @keyframes tickerScrollLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    body.dark-mode .live-ticker-bar {
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+      border-bottom-color: #334155;
+    }
+
+    body.dark-mode .live-ticker-badge {
+      background: #4ade80;
+      color: #052e16;
+    }
+
+    body.dark-mode .live-ticker-text {
+      color: #e2e8f0;
+    }
+
     .offline-banner {
       display: none;
       background: #fef3c7;
@@ -103,7 +181,7 @@
       font-weight: 700;
       text-align: center;
       position: sticky;
-      top: 56px;
+      top: 88px;
       z-index: 990;
     }
     .offline-banner.show { display: block; }
@@ -143,129 +221,36 @@
       border-color: #334155;
     }
 
-    body.dark-mode .visual-tile-label {
-      color: #f8fafc;
-    }
-
-    body.dark-mode .seed-grid-img-wrap {
-      background-color: #0f172a;
-    }
-
-    body.dark-mode .pest-alert-card {
-      background-color: #2a161d;
-      border-color: #7f1d1d;
-      border-left-color: #ef4444;
-    }
-
-    body.dark-mode .disease-cure-box {
-      background-color: #0f2e22;
-      border-left-color: #10b981;
-      color: #a7f3d0;
-    }
-
-    body.dark-mode .chem-tech {
-      background-color: #2d1b2e;
-      color: #f9a8d4;
-    }
-
-    body.dark-mode .chem-dose {
-      background-color: #0f2e22;
-      color: #6ee7b7;
-    }
-
-    body.dark-mode .badge-variety {
-      background-color: #143322;
-      border-color: #166534;
-      color: #86efac;
-    }
-
-    body.dark-mode .badge-company {
-      background-color: #172554;
-      border-color: #1e40af;
-      color: #93c5fd;
-    }
-
-    body.dark-mode .bookmark-btn {
-      background-color: #273548;
-      border-color: #475569;
-      color: #fbbf24;
-    }
-    body.dark-mode .bookmark-btn.saved {
-      background-color: #422006;
-      border-color: #b45309;
-      color: #fde047;
-    }
-
-    body.dark-mode .upload-opt-btn {
-      background-color: #273548;
-      border-color: #22c55e;
-    }
-
-    body.dark-mode .playstore-banner {
-      background: linear-gradient(135deg, #172554 0%, #1e2937 100%);
-      border-color: #1d4ed8;
-    }
-
-    body.dark-mode .weather-detail-stat {
-      background-color: #273548;
-      border-color: #334155;
-    }
-
-    body.dark-mode .mandi-table th {
-      background-color: #143322;
-      color: #86efac;
-      border-color: #334155;
-    }
-    body.dark-mode .mandi-table td {
-      border-color: #334155;
-      color: #f8fafc;
-    }
-    body.dark-mode .mandi-table tr:nth-child(even) {
-      background-color: #162030;
-    }
-
+    body.dark-mode .visual-tile-label { color: #f8fafc; }
+    body.dark-mode .seed-grid-img-wrap { background-color: #0f172a; }
+    body.dark-mode .pest-alert-card { background-color: #2a161d; border-color: #7f1d1d; border-left-color: #ef4444; }
+    body.dark-mode .disease-cure-box { background-color: #0f2e22; border-left-color: #10b981; color: #a7f3d0; }
+    body.dark-mode .chem-tech { background-color: #2d1b2e; color: #f9a8d4; }
+    body.dark-mode .chem-dose { background-color: #0f2e22; color: #6ee7b7; }
+    body.dark-mode .badge-variety { background-color: #143322; border-color: #166534; color: #86efac; }
+    body.dark-mode .badge-company { background-color: #172554; border-color: #1e40af; color: #93c5fd; }
+    body.dark-mode .bookmark-btn { background-color: #273548; border-color: #475569; color: #fbbf24; }
+    body.dark-mode .bookmark-btn.saved { background-color: #422006; border-color: #b45309; color: #fde047; }
+    body.dark-mode .upload-opt-btn { background-color: #273548; border-color: #22c55e; }
+    body.dark-mode .playstore-banner { background: linear-gradient(135deg, #172554 0%, #1e2937 100%); border-color: #1d4ed8; }
+    body.dark-mode .weather-detail-stat { background-color: #273548; border-color: #334155; }
+    body.dark-mode .mandi-table th { background-color: #143322; color: #86efac; border-color: #334155; }
+    body.dark-mode .mandi-table td { border-color: #334155; color: #f8fafc; }
+    body.dark-mode .mandi-table tr:nth-child(even) { background-color: #162030; }
     body.dark-mode .form-control,
     body.dark-mode select.form-control,
     body.dark-mode input.form-control,
-    body.dark-mode textarea.form-control {
-      background-color: #0f172a;
-      color: #f8fafc;
-      border-color: #475569;
-    }
-
-    body.dark-mode .discussion-comment-item {
-      background-color: #273548;
-      color: #f8fafc;
-    }
-
-    body.dark-mode .profile-card-widget {
-      background-color: #143322;
-      border-color: #166534;
-    }
-
-    body.dark-mode .drawer-item {
-      border-bottom-color: #334155;
-    }
-
-    body.dark-mode #aiChatMessagesContainer > div {
-      background-color: #273548;
-      color: #f8fafc;
-      border-color: #16a34a;
-    }
-    body.dark-mode #aiUserChatInput {
-      background-color: #1e2937;
-      color: #f8fafc;
-      border-color: #334155;
-    }
-    body.dark-mode #aiUserChatInput::placeholder {
-      color: #94a3b8;
-    }
+    body.dark-mode textarea.form-control { background-color: #0f172a; color: #f8fafc; border-color: #475569; }
+    body.dark-mode .discussion-comment-item { background-color: #273548; color: #f8fafc; }
+    body.dark-mode .profile-card-widget { background-color: #143322; border-color: #166534; }
+    body.dark-mode .drawer-item { border-bottom-color: #334155; }
+    body.dark-mode #aiChatMessagesContainer > div { background-color: #273548; color: #f8fafc; border-color: #16a34a; }
+    body.dark-mode #aiUserChatInput { background-color: #1e2937; color: #f8fafc; border-color: #334155; }
+    body.dark-mode #aiUserChatInput::placeholder { color: #94a3b8; }
 
     body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
     body.dark-mode p, body.dark-mode span, body.dark-mode label,
-    body.dark-mode b, body.dark-mode strong, body.dark-mode div {
-      color: inherit;
-    }
+    body.dark-mode b, body.dark-mode strong, body.dark-mode div { color: inherit; }
 
     button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card {
       transition: transform 0.1s ease, opacity 0.1s ease;
@@ -276,7 +261,6 @@
       opacity: 0.9;
     }
 
-    /* नया कार्ड डिज़ाइन (श्रेणियां 2-कॉलम और फ़सलें 4-कॉलम) */
     .cat-mini-search {
       width: 100%;
       padding: 11px 14px;
@@ -348,9 +332,7 @@
       word-break: break-word;
     }
 
-    .visual-card-grid-4 .visual-tile-label {
-      font-size: 11.5px;
-    }
+    .visual-card-grid-4 .visual-tile-label { font-size: 11.5px; }
 
     .app-header { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); color: white; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
     .back-btn { font-size: 20px; cursor: pointer; margin-right: 8px; display: none; }
@@ -393,156 +375,86 @@
     .screen { display: none; padding: 14px; max-width: 480px; margin: auto; }
     .screen.active { display: block; }
 
-    .seed-grid-2col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .seed-grid-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-      position: relative;
-      overflow: hidden;
-    }
-    .seed-discount-pill {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: #15803d;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      z-index: 2;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-    }
-    .seed-grid-img-wrap {
-      width: 100%;
-      height: 132px;
-      background: #f8fafc;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: 8px;
-      border: 1px solid #f1f5f9;
-    }
-    .seed-grid-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .seed-grid-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #111827;
-      line-height: 1.35;
-      margin-bottom: 3px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .seed-grid-company {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #4b5563;
-      margin-bottom: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .seed-grid-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .seed-grid-price-new {
-      font-size: 14px;
-      font-weight: 800;
-      color: #15803d;
-    }
-    .seed-grid-price-old {
-      font-size: 11.5px;
-      color: #6b7280;
-      text-decoration: line-through;
-    }
-    .seed-grid-buy-btn {
-      width: 100%;
-      background: #4d7c0f;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 0.2px;
-    }
+    .seed-grid-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .seed-grid-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 3px 10px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+    .seed-discount-pill { position: absolute; top: 8px; left: 8px; background: #15803d; color: #ffffff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+    .seed-grid-img-wrap { width: 100%; height: 132px; background: #f8fafc; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; border: 1px solid #f1f5f9; }
+    .seed-grid-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .seed-grid-title { font-size: 13px; font-weight: 800; color: #111827; line-height: 1.35; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .seed-grid-company { font-size: 11.5px; font-weight: 600; color: #4b5563; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seed-grid-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .seed-grid-price-new { font-size: 14px; font-weight: 800; color: #15803d; }
+    .seed-grid-price-old { font-size: 11.5px; color: #6b7280; text-decoration: line-through; }
+    .seed-grid-buy-btn { width: 100%; background: #4d7c0f; color: #ffffff; border: none; border-radius: 8px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; text-align: center; letter-spacing: 0.2px; }
 
-    .var-carousel-box {
-      margin-bottom: 14px;
+    .var-carousel-box { margin-bottom: 14px; }
+    .var-carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; -webkit-overflow-scrolling: touch; }
+    .var-carousel-track::-webkit-scrollbar { display: none; }
+    .var-carousel-slide { flex: 0 0 100%; width: 100%; height: 210px; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    .var-carousel-slide img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; cursor: pointer; }
+    .var-carousel-dots { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 8px; }
+    .var-carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; padding: 0; transition: transform 0.2s ease, background-color 0.2s ease; }
+    .var-carousel-dot.active { background: #15803d; transform: scale(1.25); }
+
+    /* MyJio जैसा Auto-Slide बैनर कैरोसेल (Rate Us के नीचे) */
+    .promo-banner-wrapper {
+      margin-bottom: 15px;
+      position: relative;
     }
-    .var-carousel-track {
+    .promo-banner-track {
       display: flex;
+      gap: 10px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
       -webkit-overflow-scrolling: touch;
+      border-radius: 16px;
     }
-    .var-carousel-track::-webkit-scrollbar {
+    .promo-banner-track::-webkit-scrollbar {
       display: none;
     }
-    .var-carousel-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 210px;
-      scroll-snap-align: start;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-    }
-    .var-carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 8px;
+    .promo-banner-slide {
+      flex: 0 0 88%;
+      width: 88%;
+      height: 155px;
+      scroll-snap-align: center;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #cbd5e1;
       cursor: pointer;
     }
-    .var-carousel-dots {
+    .promo-banner-slide:only-child {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+    .promo-banner-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .promo-banner-dots {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      margin-top: 8px;
+      gap: 6px;
+      margin-top: 9px;
     }
-    .var-carousel-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+    .promo-banner-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
       background: #cbd5e1;
       border: none;
       padding: 0;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      transition: width 0.25s ease, background-color 0.25s ease;
     }
-    .var-carousel-dot.active {
+    .promo-banner-dot.active {
+      width: 22px;
       background: #15803d;
-      transform: scale(1.25);
     }
 
     .stories-wrapper { display: flex; gap: 12px; overflow-x: auto; padding: 12px 4px; background: #ffffff; border-radius: 14px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); -webkit-overflow-scrolling: touch; }
@@ -598,10 +510,7 @@
       animation: pulseAiBox 2s infinite ease-in-out;
       cursor: pointer;
     }
-    body.dark-mode .ai-assistant-box {
-      background: linear-gradient(135deg, #1e2937 0%, #0f172a 100%);
-      border-color: #334155;
-    }
+    body.dark-mode .ai-assistant-box { background: linear-gradient(135deg, #1e2937 0%, #0f172a 100%); border-color: #334155; }
 
     @keyframes micListeningPulse {
       0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
@@ -621,33 +530,10 @@
     .menu-box h3 { position: relative; z-index: 2; font-size: 12px; font-weight: 700; line-height: 1.3; width: 100%; padding: 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
 
     .menu-box.has-full-photo { padding: 0; justify-content: flex-end; }
-    .menu-box .card-full-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      display: block;
-    }
-    body.dark-mode .menu-box .card-full-bg {
-      filter: brightness(0.82);
-    }
-    .menu-box .card-bottom-gradient {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      padding: 20px 6px 8px;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.45) 62%, rgba(15, 23, 42, 0) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .menu-box.has-full-photo h3 {
-      color: #ffffff !important;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-      padding: 0 2px;
-    }
+    .menu-box .card-full-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; display: block; }
+    body.dark-mode .menu-box .card-full-bg { filter: brightness(0.82); }
+    .menu-box .card-bottom-gradient { position: relative; z-index: 1; width: 100%; padding: 20px 6px 8px; background: linear-gradient(to top, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.45) 62%, rgba(15, 23, 42, 0) 100%); display: flex; align-items: center; justify-content: center; }
+    .menu-box.has-full-photo h3 { color: #ffffff !important; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75); padding: 0 2px; }
 
     .card-crops { background: #ecfdf5; border-color: #6ee7b7; } .card-crops h3 { color: #047857; }
     .card-protection { background: #fff5f5; border-color: #fca5a5; } .card-protection h3 { color: #b91c1c; }
@@ -964,6 +850,17 @@
     </div>
   </div>
 
+  <!-- हमेशा चलती हुई ऊपर की सूचना पट्टी (Ticket alerts) -->
+  <div class="live-ticker-bar" id="liveTickerBar" title="पढ़ने के लिए छूकर रोकें">
+    <span class="live-ticker-badge" id="liveTickerBadge">📢 सूचना</span>
+    <div class="live-ticker-viewport">
+      <div class="live-ticker-track" id="liveTickerTrack">
+        <span class="live-ticker-text" id="liveTickerTextA">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • ताज़ा मंडी भाव, मौसम और बीज जानकारी के लिए ऐप देखते रहें</span>
+        <span class="live-ticker-text" id="liveTickerTextB" aria-hidden="true">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • ताज़ा मंडी भाव, मौसम और बीज जानकारी के लिए ऐप देखते रहें</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ऑफलाइन सूचना बैनर -->
   <div class="offline-banner" id="offlineBanner">📴 ऑफ़लाइन मोड: सेव्ड भाषा और डेटा चल रहा है</div>
 
@@ -1185,6 +1082,12 @@
         <p style="font-size:12px; color:#334155; margin-top:2px;" id="txtPlaySub">हमें प्ले स्टोर पर रेट करें और ऐप शेयर करें।</p>
       </div>
       <a href="https://play.google.com/store/apps" target="_blank" style="background:#2563eb; color:white; padding:8px 14px; border-radius:8px; font-size:12px; font-weight:bold; text-decoration:none;" id="txtRateBtn">रेट करें</a>
+    </div>
+
+    <!-- Auto-Slide Promo Banner Carousel (Rate Us के नीचे) -->
+    <div class="promo-banner-wrapper" id="promoBannerWrapper">
+      <div class="promo-banner-track" id="promoBannerTrack"></div>
+      <div class="promo-banner-dots" id="promoBannerDots"></div>
     </div>
 
     <div style="margin-bottom: 15px;">
@@ -1670,7 +1573,6 @@
     const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v11';
     const TR_CACHE_PREFIX = 'sheet_tr_v11_';
     const MENU_BUTTON_KEYS = ['gCrops', 'gProt', 'gSched', 'gAtoz', 'gDisc', 'gAdv', 'gComp', 'gChem', 'gServ'];
-    const CATEGORY_LIST_KEYS = ['सब्जियां', 'अनाज', 'फल', 'फूल', 'अन्य'];
 
     const navHistory = [{ id: 'screen-home', title: 'CROP & SABZI DOCTOR' }];
     let sheetRecords = [];
@@ -1678,6 +1580,7 @@
     let buttonPhotoMap = {};
     let categoryPhotoMap = {};
     let companyPhotoMap = {};
+    let bannerRecords = [];
     let scheduleRecords = {};
     let protectionRecords = {};
     let chemicalsRecords = [];
@@ -1710,6 +1613,11 @@
     let isLoadingSheets = false;
     let storyTimerId = null;
 
+    let promoBannerIndex = 0;
+    let promoBannerTimer = null;
+    let promoBannerPaused = false;
+    let tickerPauseTimeout = null;
+
     let currentActiveCategory = null;
     let currentActiveProtectionCat = null;
     let currentActiveProtectionCrop = null;
@@ -1727,53 +1635,6 @@
       'फूल': 'Flowers',
       'अनाज': 'Grains',
       'अन्य': 'Other',
-      'टमाटर': 'Tomato',
-      'मिर्च': 'Chili',
-      'शिमला मिर्च': 'Capsicum',
-      'तोरई': 'Ridge Gourd',
-      'गिलकी': 'Sponge Gourd',
-      'टिंडा': 'Tinda',
-      'खीरा': 'Cucumber',
-      'लौकी': 'Bottle Gourd',
-      'करेला': 'Bitter Gourd',
-      'कद्दू': 'Pumpkin',
-      'भिंडी': 'Ladyfinger / Okra',
-      'बैंगन': 'Brinjal',
-      'फूलगोभी': 'Cauliflower',
-      'पत्तागोभी': 'Cabbage',
-      'तरबूज': 'Watermelon',
-      'खरबूजा': 'Muskmelon',
-      'आलू': 'Potato',
-      'प्याज': 'Onion',
-      'गाजर': 'Carrot',
-      'मूली': 'Radish',
-      'मटर': 'Pea',
-      'स्वीट कॉर्न / मक्का': 'Sweet Corn / Maize',
-      'गेहूँ': 'Wheat',
-      'धान': 'Paddy',
-      'सरसों': 'Mustard',
-      'चना': 'Chickpea',
-      'सोयाबीन': 'Soybean',
-      'गन्ना': 'Sugarcane',
-      'जीरा': 'Cumin',
-      'गैंदा': 'Marigold',
-      'गुलाब': 'Rose',
-      'गुलदाउदी': 'Chrysanthemum',
-      'रजनीगंधा': 'Tuberose',
-      'आम': 'Mango',
-      'अमरूद': 'Guava',
-      'पपीता': 'Papaya',
-      'अनार': 'Pomegranate',
-      'केला': 'Banana',
-      'मिट्टी': 'Soil',
-      'बुवाई': 'Sowing',
-      'बीज दर': 'Seed Rate',
-      'खाद व उर्वरक': 'Fertilizer',
-      'खरपतवार प्रबंधन': 'Weed Management',
-      'सिंचाई': 'Irrigation',
-      'फसल सुरक्षा': 'Crop Protection',
-      'तुड़ाई / कटाई': 'Harvesting',
-      'भंडारण व मंडी': 'Storage & Mandi',
       'साफ़ आसमान': 'Clear Sky',
       'आंशिक बादल': 'Partly Cloudy',
       'कोहरा / धुंध': 'Fog / Mist',
@@ -1858,6 +1719,194 @@
         .replace(/'/g, '&#39;');
     }
 
+    function escapeJsArg(str) {
+      return JSON.stringify(String(str || '')).replace(/"/g, '&quot;');
+    }
+
+    function syncBannerOffset() {
+      const header = document.getElementById('mainAppHeader');
+      const ticker = document.getElementById('liveTickerBar');
+      const offline = document.getElementById('offlineBanner');
+
+      const headerH = header ? header.offsetHeight : 56;
+      if (ticker) {
+        ticker.style.top = `${headerH}px`;
+      }
+      const tickerH = ticker ? ticker.offsetHeight : 32;
+      if (offline) {
+        offline.style.top = `${headerH + tickerH}px`;
+      }
+    }
+
+    function pauseTickerTemporarily(ms = 4000) {
+      const bar = document.getElementById('liveTickerBar');
+      if (!bar) return;
+      bar.classList.add('paused');
+      clearTimeout(tickerPauseTimeout);
+      tickerPauseTimeout = setTimeout(() => {
+        bar.classList.remove('paused');
+      }, ms);
+    }
+
+    function initTickerInteractions() {
+      const bar = document.getElementById('liveTickerBar');
+      if (!bar) return;
+      bar.addEventListener('touchstart', () => pauseTickerTemporarily(6000), { passive: true });
+      bar.addEventListener('mousedown', () => pauseTickerTemporarily(6000));
+      bar.addEventListener('click', () => {
+        bar.classList.toggle('paused');
+      });
+    }
+
+    function updateTopTickerMessage(customMessage = '') {
+      const textA = document.getElementById('liveTickerTextA');
+      const textB = document.getElementById('liveTickerTextB');
+      const track = document.getElementById('liveTickerTrack');
+      if (!textA || !textB || !track) return;
+
+      let msg = cleanExtraIdTokens(customMessage || '');
+      if (!msg && Array.isArray(notificationsList) && notificationsList.length > 0) {
+        msg = notificationsList
+          .map(n => {
+            const title = cleanExtraIdTokens(n.title || '');
+            const desc = cleanExtraIdTokens(n.desc || '');
+            return title && desc ? `${title}: ${desc}` : (title || desc);
+          })
+          .filter(Boolean)
+          .join('   •   ');
+      }
+
+      if (!msg) {
+        msg = '🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • फसल रोग जांच, स्प्रे शेड्यूल और बीज ऑर्डर की सुविधा उपलब्ध है';
+      }
+
+      const drawTicker = (finalMsg) => {
+        const cleanFinal = cleanExtraIdTokens(finalMsg);
+        textA.innerText = cleanFinal;
+        textB.innerText = cleanFinal;
+
+        const charLen = cleanFinal.length;
+        const durationSec = Math.max(18, Math.min(55, Math.round(charLen * 0.28)));
+        track.style.animationDuration = `${durationSec}s`;
+        syncBannerOffset();
+      };
+
+      drawTicker(msg);
+
+      if (currentLang !== 'hi' && navigator.onLine) {
+        translateSheetText(msg, currentLang).then(tr => {
+          if (tr) drawTicker(tr);
+        });
+      }
+    }
+
+    function parseBannersCSV(text) {
+      if (!text) return [];
+      return parseCSV(text)
+        .map((cols, idx) => ({
+          idx,
+          image: (cols[0] || '').trim(),
+          link: (cols[1] || '').trim()
+        }))
+        .filter(b => b.image.startsWith('http'));
+    }
+
+    function renderPromoBanners() {
+      const track = document.getElementById('promoBannerTrack');
+      const dotsWrap = document.getElementById('promoBannerDots');
+      if (!track || !dotsWrap) return;
+
+      const list = bannerRecords.length > 0
+        ? bannerRecords
+        : [
+            { image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800', link: '' },
+            { image: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=800', link: '' },
+            { image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800', link: '' }
+          ];
+
+      track.innerHTML = list.map((b, i) => {
+        const safeImg = b.image.replace(/"/g, '&quot;');
+        const clickJs = b.link && b.link.startsWith('http')
+          ? `window.open(${escapeJsArg(b.link)}, '_blank')`
+          : `openImageModal(${escapeJsArg(b.image)})`;
+        return `
+          <div class="promo-banner-slide" data-slide-idx="${i}" onclick="${clickJs}">
+            <img src="${safeImg}" alt="Banner ${i + 1}" loading="lazy">
+          </div>`;
+      }).join('');
+
+      dotsWrap.innerHTML = list.length > 1
+        ? list.map((_, i) => `
+            <button type="button" class="promo-banner-dot ${i === 0 ? 'active' : ''}" onclick="goToPromoBanner(${i})"></button>
+          `).join('')
+        : '';
+
+      promoBannerIndex = 0;
+      setupPromoBannerControls(list.length);
+      startPromoBannerAutoSlide(list.length);
+    }
+
+    function updatePromoBannerDots(activeIdx) {
+      const dotsWrap = document.getElementById('promoBannerDots');
+      if (!dotsWrap) return;
+      dotsWrap.querySelectorAll('.promo-banner-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === activeIdx);
+      });
+    }
+
+    function goToPromoBanner(idx) {
+      const track = document.getElementById('promoBannerTrack');
+      if (!track) return;
+      const slides = track.querySelectorAll('.promo-banner-slide');
+      if (!slides.length) return;
+      promoBannerIndex = (idx + slides.length) % slides.length;
+      const targetSlide = slides[promoBannerIndex];
+      const offsetLeft = targetSlide.offsetLeft - (track.clientWidth - targetSlide.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(0, offsetLeft), behavior: 'smooth' });
+      updatePromoBannerDots(promoBannerIndex);
+    }
+
+    function startPromoBannerAutoSlide(totalSlides) {
+      clearInterval(promoBannerTimer);
+      if (totalSlides <= 1) return;
+      promoBannerTimer = setInterval(() => {
+        if (!promoBannerPaused) {
+          goToPromoBanner(promoBannerIndex + 1);
+        }
+      }, 3500);
+    }
+
+    function setupPromoBannerControls(totalSlides) {
+      const track = document.getElementById('promoBannerTrack');
+      if (!track) return;
+
+      track.ontouchstart = () => { promoBannerPaused = true; };
+      track.ontouchend = () => {
+        setTimeout(() => { promoBannerPaused = false; }, 1200);
+      };
+      track.onmousedown = () => { promoBannerPaused = true; };
+      track.onmouseup = () => { promoBannerPaused = false; };
+      track.onmouseleave = () => { promoBannerPaused = false; };
+
+      track.onscroll = () => {
+        const slides = track.querySelectorAll('.promo-banner-slide');
+        if (!slides.length) return;
+        const centerX = track.scrollLeft + track.clientWidth / 2;
+        let closestIdx = 0;
+        let minDist = Infinity;
+        slides.forEach((sl, idx) => {
+          const slCenter = sl.offsetLeft + sl.clientWidth / 2;
+          const dist = Math.abs(centerX - slCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = idx;
+          }
+        });
+        promoBannerIndex = closestIdx;
+        updatePromoBannerDots(closestIdx);
+      };
+    }
+
     function buildPhotoCarouselHtml(photos, carouselId) {
       if (!Array.isArray(photos) || photos.length === 0) return '';
       const validPhotos = photos.filter(u => typeof u === 'string' && u.trim().startsWith('http'));
@@ -1865,12 +1914,11 @@
 
       if (validPhotos.length === 1) {
         const safeSingle = validPhotos[0].trim().replace(/"/g, '&quot;');
-        const safeSingleJs = validPhotos[0].trim().replace(/'/g, "\\'");
         return `
           <div class="var-carousel-box">
             <div class="var-carousel-track">
               <div class="var-carousel-slide">
-                <img src="${safeSingle}" alt="Photo" onclick="openImageModal('${safeSingleJs}')" onerror="this.remove()">
+                <img src="${safeSingle}" alt="Photo" onclick="openImageModal(${escapeJsArg(validPhotos[0].trim())})" onerror="this.remove()">
               </div>
             </div>
           </div>`;
@@ -1878,23 +1926,22 @@
 
       const slidesHtml = validPhotos.map((u) => {
         const safeUrl = u.trim().replace(/"/g, '&quot;');
-        const safeJs = u.trim().replace(/'/g, "\\'");
         return `
           <div class="var-carousel-slide">
-            <img src="${safeUrl}" alt="Photo" onclick="openImageModal('${safeJs}')" onerror="this.remove()">
+            <img src="${safeUrl}" alt="Photo" onclick="openImageModal(${escapeJsArg(u.trim())})" onerror="this.remove()">
           </div>`;
       }).join('');
 
       const dotsHtml = validPhotos.map((_, dIdx) => `
-        <button type="button" class="var-carousel-dot ${dIdx === 0 ? 'active' : ''}" data-dot-idx="${dIdx}" aria-label="Photo ${dIdx + 1}" onclick="scrollCarouselToSlide('${carouselId}', ${dIdx})"></button>
+        <button type="button" class="var-carousel-dot ${dIdx === 0 ? 'active' : ''}" data-dot-idx="${dIdx}" aria-label="Photo ${dIdx + 1}" onclick="scrollCarouselToSlide(${escapeJsArg(carouselId)}, ${dIdx})"></button>
       `).join('');
 
       return `
         <div class="var-carousel-box">
-          <div class="var-carousel-track" id="${carouselId}" onscroll="syncCarouselDots('${carouselId}')">
+          <div class="var-carousel-track" id="${escapeHtml(carouselId)}" onscroll="syncCarouselDots(${escapeJsArg(carouselId)})">
             ${slidesHtml}
           </div>
-          <div class="var-carousel-dots" id="${carouselId}_dots">${dotsHtml}</div>
+          <div class="var-carousel-dots" id="${escapeHtml(carouselId)}_dots">${dotsHtml}</div>
         </div>`;
     }
 
@@ -1943,14 +1990,6 @@
       toastTimeoutId = setTimeout(() => {
         el.classList.remove('show');
       }, 3200);
-    }
-
-    function syncBannerOffset() {
-      const header = document.getElementById('mainAppHeader');
-      const banner = document.getElementById('offlineBanner');
-      if (header && banner) {
-        banner.style.top = `${header.offsetHeight}px`;
-      }
     }
 
     function openOnboardingLocationModal(forceOpen = false) {
@@ -2455,7 +2494,7 @@
           catKey: c.key,
           label: c.label,
           emoji: c.emoji,
-          onClickJs: `showCropsForCategory('${c.key}')`
+          onClickJs: `showCropsForCategory(${JSON.stringify(c.key)})`
         }))
       );
 
@@ -2465,7 +2504,7 @@
           catKey: c.key,
           label: getCachedTranslation(c.key, currentLang) || c.label,
           emoji: '🛡️',
-          onClickJs: `showProtectionCropsListByCategory('${c.key}')`
+          onClickJs: `showProtectionCropsListByCategory(${JSON.stringify(c.key)})`
         }))
       );
 
@@ -2475,7 +2514,7 @@
           catKey: c.key,
           label: getCachedTranslation(c.key, currentLang) || c.label,
           emoji: '🗓️',
-          onClickJs: `showScheduleCropsListByCategory('${c.key}')`
+          onClickJs: `showScheduleCropsListByCategory(${JSON.stringify(c.key)})`
         }))
       );
     }
@@ -2504,9 +2543,8 @@
         container.className = 'visual-card-grid-4';
         container.innerHTML = uniqueCrops.map(cropName => {
           const imgUrl = getSheetCropPhotoUrl(cropName) || getMappedCropImageUrl(cropName) || '';
-          const safeCropJs = cropName.replace(/'/g, "\\'");
           return `
-            <div class="visual-tile-card" onclick="filterByCrop('${safeCropJs}')">
+            <div class="visual-tile-card" onclick="filterByCrop(${escapeJsArg(cropName)})">
               <div class="visual-tile-img-box">${buildTileVisualHtml(imgUrl, getCropEmoji(cropName), cropName)}</div>
               <div class="visual-tile-label">${escapeHtml(cropName)}</div>
             </div>`;
@@ -2532,7 +2570,7 @@
         container.innerHTML = found.map(item => {
           const imgUrl = getSheetCropPhotoUrl(item.crop) || getMappedCropImageUrl(item.crop) || '';
           return `
-            <div class="visual-tile-card" onclick="showCropDiseasesList('${item.cat.replace(/'/g, "\\'")}', '${item.crop.replace(/'/g, "\\'")}')">
+            <div class="visual-tile-card" onclick="showCropDiseasesList(${escapeJsArg(item.cat)}, ${escapeJsArg(item.crop)})">
               <div class="visual-tile-img-box">${buildTileVisualHtml(imgUrl, getCropEmoji(item.crop), item.crop)}</div>
               <div class="visual-tile-label">${escapeHtml(item.crop)}</div>
             </div>`;
@@ -2557,7 +2595,7 @@
         container.innerHTML = found.map(item => {
           const imgUrl = getSheetCropPhotoUrl(item.crop) || getMappedCropImageUrl(item.crop) || '';
           return `
-            <div class="visual-tile-card" onclick="openCropScheduleDetail('${item.cat.replace(/'/g, "\\'")}', '${item.crop.replace(/'/g, "\\'")}')">
+            <div class="visual-tile-card" onclick="openCropScheduleDetail(${escapeJsArg(item.cat)}, ${escapeJsArg(item.crop)})">
               <div class="visual-tile-img-box">${buildTileVisualHtml(imgUrl, getCropEmoji(item.crop), item.crop)}</div>
               <div class="visual-tile-label">${escapeHtml(item.crop)}</div>
             </div>`;
@@ -2759,7 +2797,7 @@
       try {
         const payload = {
           savedAt: Date.now(),
-          sheetRecords, cropPhotoSheetMap, buttonPhotoMap, categoryPhotoMap, companyPhotoMap, scheduleRecords, protectionRecords,
+          sheetRecords, cropPhotoSheetMap, buttonPhotoMap, categoryPhotoMap, companyPhotoMap, bannerRecords, scheduleRecords, protectionRecords,
           chemicalsRecords, chemicalsRecordsByLang,
           alertsRecords, tipsRecords, aiReportsRecords, dailyStories,
           videoRecords, atozGuideRecords, privacyData, notificationsList,
@@ -2781,6 +2819,7 @@
         buttonPhotoMap = data.buttonPhotoMap && typeof data.buttonPhotoMap === 'object' ? data.buttonPhotoMap : {};
         categoryPhotoMap = data.categoryPhotoMap && typeof data.categoryPhotoMap === 'object' ? data.categoryPhotoMap : {};
         companyPhotoMap = data.companyPhotoMap && typeof data.companyPhotoMap === 'object' ? data.companyPhotoMap : {};
+        bannerRecords = Array.isArray(data.bannerRecords) ? data.bannerRecords : [];
         scheduleRecords = data.scheduleRecords && typeof data.scheduleRecords === 'object' ? data.scheduleRecords : {};
         protectionRecords = data.protectionRecords && typeof data.protectionRecords === 'object' ? data.protectionRecords : {};
         chemicalsRecordsByLang = data.chemicalsRecordsByLang && typeof data.chemicalsRecordsByLang === 'object' ? data.chemicalsRecordsByLang : {};
@@ -2805,8 +2844,10 @@
         renderCategoryListIcons();
         renderPrivacyUI();
         renderNotificationsUI();
+        updateTopTickerMessage();
         populateCalculatorCropsFromSheets();
         renderStoriesBar();
+        renderPromoBanners();
         renderDynamicVideos();
         return true;
       } catch (e) {
@@ -2999,20 +3040,24 @@
       if (pendingTranslations[cacheKey]) return await pendingTranslations[cacheKey];
 
       pendingTranslations[cacheKey] = (async () => {
-        const pieces = splitTextForTranslation(clean);
-        if (pieces.length === 1) {
-          return await translateSingleChunk(pieces[0], targetLang);
+        try {
+          const pieces = splitTextForTranslation(clean);
+          if (pieces.length === 1) {
+            return await translateSingleChunk(pieces[0], targetLang);
+          }
+          const translatedPieces = [];
+          for (const piece of pieces) {
+            translatedPieces.push(await translateSingleChunk(piece, targetLang));
+          }
+          const joined = cleanExtraIdTokens(translatedPieces.join(' '));
+          if (joined) {
+            setSafeTrCache(cacheKey, joined);
+            return joined;
+          }
+          return clean;
+        } finally {
+          delete pendingTranslations[cacheKey];
         }
-        const translatedPieces = [];
-        for (const piece of pieces) {
-          translatedPieces.push(await translateSingleChunk(piece, targetLang));
-        }
-        const joined = cleanExtraIdTokens(translatedPieces.join(' '));
-        if (joined) {
-          setSafeTrCache(cacheKey, joined);
-          return joined;
-        }
-        return clean;
       })();
 
       return await pendingTranslations[cacheKey];
@@ -3144,7 +3189,10 @@
       runBackgroundTranslation(aiReportsRecords, ['title', 'desc'], onRefresh);
       runBackgroundTranslation(dailyStories, ['title', 'desc'], renderStoriesBar);
       runBackgroundTranslation(videoRecords, ['title'], renderDynamicVideos);
-      runBackgroundTranslation(notificationsList, ['title', 'desc'], renderNotificationsUI);
+      runBackgroundTranslation(notificationsList, ['title', 'desc'], () => {
+        renderNotificationsUI();
+        updateTopTickerMessage();
+      });
 
       const atozArr = Object.keys(atozGuideRecords).map(k => ({ key: k, ...atozGuideRecords[k] }));
       if (atozArr.length > 0) {
@@ -3321,6 +3369,7 @@
 
       const searchInput = document.getElementById('homeSearch');
       if (searchInput && t.searchPlaceholder) searchInput.placeholder = cleanExtraIdTokens(t.searchPlaceholder);
+      updateTopTickerMessage();
       updateOfflineBanner();
       updateProfileUI();
     }
@@ -3856,19 +3905,6 @@
       return '';
     }
 
-    function resolveCropThumbHtml(cropName) {
-      const safeName = escapeHtml(cropName || '');
-      const emoji = getCropEmoji(cropName);
-      const sheetUrl = getSheetCropPhotoUrl(cropName);
-      const fallbackUrl = getMappedCropImageUrl(cropName);
-      const chosenUrl = sheetUrl || fallbackUrl;
-
-      if (chosenUrl) {
-        return `<img src="${chosenUrl.trim()}" alt="${safeName}" loading="lazy" onerror="this.remove()">`;
-      }
-      return `<span style="font-size:24px;">${emoji}</span>`;
-    }
-
     function showLoader() { document.getElementById('appLoader').style.display = 'flex'; }
     function hideLoader() { document.getElementById('appLoader').style.display = 'none'; }
 
@@ -4083,7 +4119,7 @@
     function parseProtectionCSV(text, categoryName) {
       if (!text) return [];
       const list = [];
-      parseCSV(text).forEach((cols, idx) => {
+      parseCSV(text).forEach((cols) => {
         const rawCrop = (cols[0] || '').trim();
         const rawDisease = (cols[1] || '').trim();
         if (!rawCrop) return;
@@ -4271,12 +4307,14 @@
 
     function renderNotificationsUI() {
       const notifContainer = document.getElementById('notificationListContent');
-      if (!notificationsList.length) return;
-      notifContainer.innerHTML = notificationsList.map(n => `
-        <div class="schedule-step" style="border-left:4px solid #16a34a; margin-bottom:10px;">
-          <b>🌾 ${escapeHtml(n.title)}</b>
-          <p style="margin-top:4px;">${escapeHtml(n.desc)}</p>
-        </div>`).join('');
+      if (notifContainer && notificationsList.length > 0) {
+        notifContainer.innerHTML = notificationsList.map(n => `
+          <div class="schedule-step" style="border-left:4px solid #16a34a; margin-bottom:10px;">
+            <b>🌾 ${escapeHtml(n.title)}</b>
+            <p style="margin-top:4px;">${escapeHtml(n.desc)}</p>
+          </div>`).join('');
+      }
+      updateTopTickerMessage();
     }
 
     async function loadAllSheetsData(forceRefresh = false) {
@@ -4292,7 +4330,7 @@
       showLoader();
       try {
         const [
-          csvSheet1, csvCropPhotos, csvButtonPhotos, csvCategoryPhotos, csvCompanyPhotos, csvPriv, csvNotif,
+          csvSheet1, csvCropPhotos, csvButtonPhotos, csvCategoryPhotos, csvCompanyPhotos, csvBanners, csvPriv, csvTicketAlerts, csvNotif,
           csvSchedSabzi, csvSchedAnaaj, csvSchedPhal, csvSchedPhool, csvSchedOther,
           csvProtSabzi, csvProtAnaaj, csvProtPhal, csvProtPhool, csvProtOther,
           csvAtoZ, csvStories, csvVideos,
@@ -4303,7 +4341,9 @@
           fetchRawCSV('ButtonPhotos'),
           fetchRawCSV('CategoryPhotos'),
           fetchRawCSV('CompanyPhotos'),
+          fetchRawCSV('Banners'),
           fetchRawCSV('Privacy'),
+          fetchRawCSV('Ticket alerts'),
           fetchRawCSV('Notifications'),
           fetchFirstAvailableCSV(['Schedule', 'Sabzi']),
           fetchFirstAvailableCSV(['Anaaj', 'Cereal crop schedule', 'Cereal crops']),
@@ -4349,6 +4389,12 @@
           companyPhotoMap = parsedCompanyPhotos;
         }
 
+        const parsedBanners = parseBannersCSV(csvBanners);
+        if (parsedBanners.length > 0) {
+          bannerRecords = parsedBanners;
+        }
+        renderPromoBanners();
+
         const parsedVarieties = parseVarietiesCSV(csvSheet1);
         if (parsedVarieties.length > 0) sheetRecords = parsedVarieties;
 
@@ -4371,13 +4417,16 @@
           }
         }
 
-        if (csvNotif) {
-          const parsedNotifs = parseCSV(csvNotif).slice(1).filter(c => c[0]).map(c => ({
+        const rawTickerCsv = csvTicketAlerts || csvNotif;
+        if (rawTickerCsv) {
+          const parsedNotifs = parseCSV(rawTickerCsv).slice(1).filter(c => c[0]).map(c => ({
             title: cleanExtraIdTokens(c[0]),
             desc: cleanExtraIdTokens(c[1] || '')
           }));
           if (parsedNotifs.length > 0) notificationsList = parsedNotifs;
           renderNotificationsUI();
+        } else {
+          updateTopTickerMessage();
         }
 
         const schedRows = [
@@ -4524,10 +4573,9 @@
         vids = [{ title: "YouTube", thumbnail: "https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400", videoUrl: "https://www.youtube.com/@NMGKISAN" }];
       }
       vids.forEach(v => {
-        const safeUrlJs = String(v.videoUrl || '').replace(/'/g, "\\'");
         const safeThumb = String(v.thumbnail || '').replace(/"/g, '&quot;');
         container.innerHTML += `
-          <div class="video-card-item" onclick="playVideoInsideCard(this, '${safeUrlJs}')">
+          <div class="video-card-item" onclick="playVideoInsideCard(this, ${escapeJsArg(v.videoUrl || '')})">
             <div class="video-thumb-box">
               <img src="${safeThumb}" onerror="this.src='https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400'">
               <div class="video-play-icon">▶</div>
@@ -4728,7 +4776,7 @@
       }
     }
 
-    function openScreen(screenId, title, isBackStep = false) {
+    function openScreen(screenId, title) {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       const targetScreen = document.getElementById(screenId);
@@ -4736,7 +4784,7 @@
       document.getElementById('headerTitle').innerText = cleanExtraIdTokens(title || 'CROP & SABZI DOCTOR');
       document.getElementById('headerBack').style.display = screenId !== 'screen-home' ? 'inline-block' : 'none';
 
-      if (!isBackStep && screenId !== 'screen-home') {
+      if (screenId !== 'screen-home') {
         const topItem = navHistory[navHistory.length - 1];
         if (!topItem || topItem.id !== screenId) {
           navHistory.push({ id: screenId, title: cleanExtraIdTokens(title || 'CROP & SABZI DOCTOR') });
@@ -4884,11 +4932,9 @@
           const sheetUrl = getSheetCropPhotoUrl(item.origCrop);
           const fallbackUrl = getMappedCropImageUrl(item.origCrop);
           const chosenUrl = sheetUrl || fallbackUrl || '';
-          const safeOrigJs = item.origCrop.replace(/'/g, "\\'");
-          const safeCatJs = categoryName.replace(/'/g, "\\'");
           const filterAttr = `${item.displayCrop} ${item.origCrop}`.replace(/"/g, '&quot;');
           return `
-            <div class="visual-tile-card" data-crop-name="${filterAttr}" onclick="filterByCropAndCategory('${safeOrigJs}', '${safeCatJs}')">
+            <div class="visual-tile-card" data-crop-name="${filterAttr}" onclick="filterByCropAndCategory(${escapeJsArg(item.origCrop)}, ${escapeJsArg(categoryName)})">
               <div class="visual-tile-img-box">
                 ${buildTileVisualHtml(chosenUrl, getCropEmoji(item.origCrop), item.displayCrop)}
               </div>
@@ -4954,7 +5000,7 @@
         container.innerHTML = cropRows.map(item => {
           const chosenUrl = getSheetCropPhotoUrl(item.origCrop) || getMappedCropImageUrl(item.origCrop) || '';
           return `
-            <div class="visual-tile-card" onclick="showCropDiseasesList('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')">
+            <div class="visual-tile-card" onclick="showCropDiseasesList(${escapeJsArg(categoryName)}, ${escapeJsArg(item.origCrop)})">
               <div class="visual-tile-img-box">
                 ${buildTileVisualHtml(chosenUrl, getCropEmoji(item.origCrop), item.displayCrop)}
               </div>
@@ -5005,7 +5051,7 @@
         container.innerHTML = cropRows.map(item => {
           const chosenUrl = getSheetCropPhotoUrl(item.origCrop) || getMappedCropImageUrl(item.origCrop) || '';
           return `
-            <div class="visual-tile-card" onclick="openCropScheduleDetail('${categoryName.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')">
+            <div class="visual-tile-card" onclick="openCropScheduleDetail(${escapeJsArg(categoryName)}, ${escapeJsArg(item.origCrop)})">
               <div class="visual-tile-img-box">
                 ${buildTileVisualHtml(chosenUrl, getCropEmoji(item.origCrop), item.displayCrop)}
               </div>
@@ -5064,7 +5110,7 @@
               <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(v.weight || '-')}</span></div>
               <div class="var-info-row">⏱️ <b>${escapeHtml(t.lblMaturity)}:</b> <span>${escapeHtml(v.maturity || '-')}</span></div>
               <div class="var-info-row">🛡️ <b>${escapeHtml(t.lblDisease)}:</b> <span>${escapeHtml(v.resistance || '-')}</span></div>
-              <button class="btn-action" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; margin-top:10px;" onclick="toggleBookmark('${v.variety.replace(/'/g, "\\'")}', this); showFavoritesScreen();">❌ ${escapeHtml(t.lblRemove)}</button>
+              <button class="btn-action" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; margin-top:10px;" onclick="toggleBookmark(${escapeJsArg(v.variety)}, this); showFavoritesScreen();">❌ ${escapeHtml(t.lblRemove)}</button>
             </div>`;
         });
       }
@@ -5274,7 +5320,7 @@
 
           <div style="display:flex; gap:8px; margin-top:14px;">
             <button type="button" class="btn-action btn-wa" style="flex:2;" onclick="openSeedOrderModal(${idx})">🛒 ${escapeHtml(t.lblBuySeed)}</button>
-            <button type="button" class="btn-action bookmark-btn ${savedClass}" style="flex:1;" onclick="toggleBookmark('${origItem.variety.replace(/'/g, "\\'")}', this)">${escapeHtml(saveBtnText)}</button>
+            <button type="button" class="btn-action bookmark-btn ${savedClass}" style="flex:1;" onclick="toggleBookmark(${escapeJsArg(origItem.variety)}, this)">${escapeHtml(saveBtnText)}</button>
           </div>
         </div>
         ${moreVarietiesHtml}`;
@@ -5334,7 +5380,7 @@
           const cleanSymptoms = escapeHtml(d.symptoms);
           const cleanCure = escapeHtml(d.cure);
           const p = (d.photo && d.photo.trim().startsWith('http'))
-            ? `<img src="${d.photo.trim().replace(/"/g, '&quot;')}" class="disease-photo" onclick="openImageModal('${d.photo.trim().replace(/'/g, "\\'")}')" alt="${cleanName}" onerror="this.remove()">`
+            ? `<img src="${d.photo.trim().replace(/"/g, '&quot;')}" class="disease-photo" onclick="openImageModal(${escapeJsArg(d.photo.trim())})" alt="${cleanName}" onerror="this.remove()">`
             : '';
           const iconEmoji = getCropEmoji(crop);
 
@@ -5381,7 +5427,7 @@
         container.innerHTML = `<div class="variety-card" style="text-align:center;">-</div>`;
       } else {
         steps.forEach(s => {
-          const p = (s.photo && s.photo.trim().startsWith('http')) ? `<img src="${s.photo.trim().replace(/"/g, '&quot;')}" style="max-height:140px; width:100%; object-fit:contain; border-radius:8px; margin-top:6px;" onclick="openImageModal('${s.photo.trim().replace(/'/g, "\\'")}')" onerror="this.remove()">` : '';
+          const p = (s.photo && s.photo.trim().startsWith('http')) ? `<img src="${s.photo.trim().replace(/"/g, '&quot;')}" style="max-height:140px; width:100%; object-fit:contain; border-radius:8px; margin-top:6px;" onclick="openImageModal(${escapeJsArg(s.photo.trim())})" onerror="this.remove()">` : '';
           container.innerHTML += `<div class="schedule-step"><b>⏱️ ${escapeHtml(t.lblTime)}: ${escapeHtml(s.time)}</b><p>🧪 <b>${escapeHtml(t.lblMed)}:</b> ${escapeHtml(s.med)}</p><p>🎯 <b>${escapeHtml(t.lblPurpose)}:</b> ${escapeHtml(s.purpose)}</p>${p}</div>`;
         });
       }
@@ -5409,7 +5455,7 @@
       container.innerHTML = '';
       compRows.forEach(item => {
         container.innerHTML += `
-          <div class="list-item" onclick="selectCompany('${item.origComp.replace(/'/g, "\\'")}')">
+          <div class="list-item" onclick="selectCompany(${escapeJsArg(item.origComp)})">
             <div class="list-left">
               <span class="list-icon" style="width:auto; min-width:42px; height:auto; min-height:38px;">${resolveCompanyThumbHtml(item.origComp)}</span>
               <span class="list-title">${escapeHtml(item.displayComp)}</span>
@@ -5450,7 +5496,7 @@
       container.innerHTML = cropRows.map(item => {
         const chosenUrl = getSheetCropPhotoUrl(item.origCrop) || getMappedCropImageUrl(item.origCrop) || '';
         return `
-          <div class="visual-tile-card" onclick="filterByCompanyAndCrop('${comp.replace(/'/g, "\\'")}', '${item.origCrop.replace(/'/g, "\\'")}')">
+          <div class="visual-tile-card" onclick="filterByCompanyAndCrop(${escapeJsArg(comp)}, ${escapeJsArg(item.origCrop)})">
             <div class="visual-tile-img-box">${buildTileVisualHtml(chosenUrl, getCropEmoji(item.origCrop), item.displayCrop)}</div>
             <div class="visual-tile-label">${escapeHtml(item.displayCrop)}</div>
           </div>`;
@@ -5475,7 +5521,7 @@
       'कीटनाशक': ['कीटनाशक', 'insecticide', 'कीटकनाशक', 'કીટનાશક', 'ਕੀਟਨਾਸ਼ਕ', 'কীটনাশক', 'పురుగుమందు', 'பூச்சிக்கொல்லி'],
       'फफूंदनाशक': ['फफूंदनाशक', 'फफूँदनाशक', 'fungicide', 'बुरशीनाशक', 'ફૂગનાશક', 'ਉੱਲੀਨਾਸ਼ਕ', 'ছত্রাকনাশক', 'శిలీంధ్రనాశక', 'பூஞ்சாணக்கொல்லி'],
       'खरपतवारनाशक': ['खरपतवारनाशक', 'herbicide', 'weedicide', 'तणनाशक', 'નીંદણનાશક', 'ਨਦੀਨਨਾਸ਼ਕ', 'আগাছানাশক', 'కలుపుమందు', 'களைக்கொல்லி'],
-      'टॉनिक': ['टॉनिक', 'tonic', 'plant growth', 'pgr', 'टॉनिक', 'ટોનિક', 'ਟੌনਿਕ', 'টনিক', 'టానిక్', 'டானிக்']
+      'टॉनिक': ['टॉनिक', 'tonic', 'plant growth', 'pgr', 'ટોનિક', 'ਟੌਨਿਕ', 'টনিক', 'టానిక్', 'டானிக்']
     };
 
     function matchesChemicalCategory(itemType, baseCat) {
@@ -5523,7 +5569,7 @@
       }
       list.forEach(c => {
         const cleanName = escapeHtml(c.name);
-        const p = (c.photo && c.photo.trim().startsWith('http')) ? `<div class="chem-img-side"><img src="${c.photo.trim().replace(/"/g, '&quot;')}" onclick="openImageModal('${c.photo.trim().replace(/'/g, "\\'")}')" alt="${cleanName}" onerror="this.remove()"></div>` : '';
+        const p = (c.photo && c.photo.trim().startsWith('http')) ? `<div class="chem-img-side"><img src="${c.photo.trim().replace(/"/g, '&quot;')}" onclick="openImageModal(${escapeJsArg(c.photo.trim())})" alt="${cleanName}" onerror="this.remove()"></div>` : '';
         container.innerHTML += `
           <div class="chem-card">
             <div class="chem-title">🧪 ${cleanName} (${escapeHtml(c.type)})</div>
@@ -5630,7 +5676,6 @@
       openScreen('screen-privacy', t.privacyTitle);
     }
 
-    function contactAdvisor() { openAdvisorFormScreen(); }
     function shareAppWithFriends() { window.open(`https://wa.me/?text=${encodeURIComponent('CROP & SABZI DOCTOR: ' + window.location.href)}`, '_blank'); }
 
     function appLogout() {
@@ -5873,7 +5918,7 @@
       container.innerHTML = cropRows.map(item => {
         const chosenUrl = getSheetCropPhotoUrl(item.rawCrop || item.origCrop) || getMappedCropImageUrl(item.rawCrop || item.origCrop) || '';
         return `
-          <div class="visual-tile-card" onclick="openAtoZDetail('${item.origCrop.replace(/'/g, "\\'")}')">
+          <div class="visual-tile-card" onclick="openAtoZDetail(${escapeJsArg(item.origCrop)})">
             <div class="visual-tile-img-box">${buildTileVisualHtml(chosenUrl, getCropEmoji(item.rawCrop || item.origCrop), item.displayCrop)}</div>
             <div class="visual-tile-label">${escapeHtml(item.displayCrop)}</div>
           </div>`;
@@ -5901,7 +5946,7 @@
       const cleanTitle = escapeHtml(d.titleText);
       const cropImgUrl = getSheetCropPhotoUrl(d.rawCrop || crop) || getMappedCropImageUrl(d.rawCrop || crop) || '';
       const heroImgHtml = cropImgUrl
-        ? `<div style="margin-bottom:12px; text-align:center;"><img src="${cropImgUrl.replace(/"/g, '&quot;')}" alt="${cleanTitle}" style="width:100%; max-height:190px; object-fit:contain; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0; padding:6px; cursor:pointer;" onclick="openImageModal('${cropImgUrl.replace(/'/g, "\\'")}')" onerror="this.remove()"></div>`
+        ? `<div style="margin-bottom:12px; text-align:center;"><img src="${cropImgUrl.replace(/"/g, '&quot;')}" alt="${cleanTitle}" style="width:100%; max-height:190px; object-fit:contain; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0; padding:6px; cursor:pointer;" onclick="openImageModal(${escapeJsArg(cropImgUrl)})" onerror="this.remove()"></div>`
         : '';
 
       container.innerHTML = `
@@ -5962,7 +6007,7 @@
         const timestamp = escapeHtml(p.timestamp || p.date || '');
 
         const imgHtml = photoUrl
-          ? `<div style="margin-top:8px; text-align:center;"><img src="${photoUrl.replace(/"/g, '&quot;')}" style="max-height:220px; width:100%; object-fit:contain; border-radius:8px; border:1px solid #e5e7eb; cursor:pointer;" onclick="openImageModal('${photoUrl.replace(/'/g, "\\'")}')" onerror="this.remove()"></div>`
+          ? `<div style="margin-top:8px; text-align:center;"><img src="${photoUrl.replace(/"/g, '&quot;')}" style="max-height:220px; width:100%; object-fit:contain; border-radius:8px; border:1px solid #e5e7eb; cursor:pointer;" onclick="openImageModal(${escapeJsArg(photoUrl)})" onerror="this.remove()"></div>`
           : '';
 
         const replies = Array.isArray(p.replies) ? p.replies : (Array.isArray(p.comments) ? p.comments : []);
@@ -5978,7 +6023,7 @@
         commentsHtml += `
           <div style="display:flex; gap:6px; margin-top:8px;">
             <input type="text" id="commentInput_${escapeHtml(postId)}" class="form-control" placeholder="कमेंट लिखें..." style="padding:6px 10px; font-size:13px;">
-            <button type="button" class="btn-action btn-wa" style="padding:6px 12px; font-size:12px; width:auto;" onclick="addCommentToPost('${postId.replace(/'/g, "\\'")}')">➤</button>
+            <button type="button" class="btn-action btn-wa" style="padding:6px 12px; font-size:12px; width:auto;" onclick="addCommentToPost(${escapeJsArg(postId)})">➤</button>
           </div>
         </div>`;
 
@@ -6200,6 +6245,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initAndShowCapacitorBannerAd();
+      initTickerInteractions();
 
       try {
         for (let v = 1; v <= 10; v++) {
@@ -6227,11 +6273,13 @@
       loadOfflineSheetsSnapshot();
       renderGridButtonPhotos();
       renderCategoryListIcons();
+      updateTopTickerMessage();
       updateOfflineBanner();
       detectUserLocation();
       updateProfileUI();
       fetchLiveWeather();
       calculateCropSchedule();
+      renderPromoBanners();
 
       const savedLang = localStorage.getItem('app_lang');
       if (!savedLang || !ALLOWED_LANGUAGES.includes(savedLang)) {
