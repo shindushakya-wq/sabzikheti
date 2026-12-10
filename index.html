@@ -289,40 +289,42 @@
       margin-bottom: 14px;
     }
 
+    /* All Brands 3-कॉलम ग्रिड (कम लंबाई और स्पष्ट लोगो) */
     .brand-grid-3col {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
     .brand-grid-card {
       background: #ffffff;
       border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      padding: 12px 8px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      padding: 8px 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 112px;
+      min-height: 92px;
     }
 
     .brand-grid-logo-box {
       width: 100%;
-      height: 46px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
       overflow: hidden;
+      padding: 2px;
     }
 
     .brand-grid-logo-box img {
       max-width: 100%;
-      max-height: 44px;
+      max-height: 48px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -330,10 +332,10 @@
     }
 
     .brand-grid-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #1f2937;
-      line-height: 1.25;
+      line-height: 1.2;
       word-break: break-word;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -860,13 +862,13 @@
     </div>
   </div>
 
-  <!-- लॉगिन स्क्रीन मोडल -->
+  <!-- लॉगिन स्क्रीन मोडल (Gmail + नाम, मोबाइल, राज्य, जिला) -->
   <div class="login-modal-overlay" id="loginScreenModal">
-    <div class="login-card">
-      <div style="text-align:center; margin-bottom:16px;">
-        <span style="font-size:40px;">🌾</span>
-        <h3 style="color:#1b5e20; margin-top:6px; font-size:18px;">CROP & SABZI DOCTOR</h3>
-        <p style="font-size:12px; color:#6b7280; margin-top:4px;" id="txtLoginSub">कृषि सहायता ऐप में आपका स्वागत है</p>
+    <div class="login-card" style="max-width: 385px;">
+      <div style="text-align:center; margin-bottom:14px;">
+        <span style="font-size:38px;">🌾</span>
+        <h3 style="color:#1b5e20; margin-top:4px; font-size:18px;">CROP & SABZI DOCTOR</h3>
+        <p style="font-size:12px; color:#6b7280; margin-top:3px;" id="txtLoginSub">कृषि सहायता ऐप में आपका स्वागत है</p>
       </div>
 
       <div style="margin-bottom:12px;">
@@ -874,12 +876,36 @@
           <span>G</span>
           <span>Gmail से लॉगिन करें (Google)</span>
         </button>
-        <p style="font-size:11px; color:#6b7280; text-align:center; margin-top:8px;" id="txtLoginPolicyNote">
-          लॉगिन वैकल्पिक है; केवल प्रोफ़ाइल पहचान के लिए Google Sign-In उपयोग होता है।
+        <p style="font-size:11px; color:#6b7280; text-align:center; margin-top:6px;" id="txtLoginPolicyNote">
+          Gmail चुनें और नीचे अपनी जानकारी भरकर सेव करें।
         </p>
       </div>
 
-      <div style="text-align:center; margin-top:14px; border-top:1px solid #f3f4f6; padding-top:12px;">
+      <div class="form-group">
+        <label for="loginFarmerName">👤 किसान का नाम:</label>
+        <input type="text" id="loginFarmerName" class="form-control" placeholder="अपना नाम लिखें">
+      </div>
+
+      <div class="form-group">
+        <label for="loginFarmerPhone">📞 मोबाइल नंबर:</label>
+        <input type="tel" id="loginFarmerPhone" class="form-control" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+      </div>
+
+      <div class="form-group">
+        <label for="loginFarmerState">🗺️ राज्य (State):</label>
+        <input type="text" id="loginFarmerState" class="form-control" placeholder="उदा. राजस्थान">
+      </div>
+
+      <div class="form-group">
+        <label for="loginFarmerDistrict">🏙️ जिला (District):</label>
+        <input type="text" id="loginFarmerDistrict" class="form-control" placeholder="उदा. श्रीगंगानगर">
+      </div>
+
+      <button type="button" class="btn-action btn-wa" style="background:#1b5e20; margin-top:6px;" onclick="saveLoginFarmerDetails()">
+        ✅ लॉगिन व जानकारी सेव करें
+      </button>
+
+      <div style="text-align:center; margin-top:12px; border-top:1px solid #f3f4f6; padding-top:10px;">
         <button type="button" onclick="skipLogin()" style="background:none; border:none; color:#6b7280; font-size:13px; font-weight:bold; cursor:pointer; text-decoration:underline;" id="txtSkipLogin">
           ⏩ लॉगिन छोड़ें (Skip) और आगे बढ़ें
         </button>
@@ -2746,7 +2772,7 @@
         chatThinking: "⏳ जवाब तैयार हो रहा है...", chatErr: "त्रुटि", chatNetErrHead: "नेटवर्क", chatNetErrDesc: "कनेक्शन समस्या",
         aiDocTitle: "AI डॉक्टर", loadingText: "🌾 डेटा लोड हो रहा है...",
         txtLoginSub: "कृषि सहायता ऐप में आपका स्वागत है", txtGmailBtn: "Gmail से लॉगिन करें (Google)",
-        txtLoginPolicyNote: "लॉगिन वैकल्पिक है; केवल प्रोफ़ाइल पहचान के लिए Google Sign-In उपयोग होता है।",
+        txtLoginPolicyNote: "Gmail चुनें और नीचे अपनी जानकारी भरकर सेव करें।",
         txtSkipLogin: "⏩ लॉगिन छोड़ें (Skip) और आगे बढ़ें",
         txtNotifHead: "🔔 ताज़ा अपडेट व सूचनाएं", catHeadTitle: "🌱 सभी किस्में श्रेणियां", catSubTitle: "फसल श्रेणी चुनें:",
         catItemVeg: "सब्जियां", catItemFruit: "फल", catItemFlower: "फूल", catItemGrain: "अनाज", catItemOther: "अन्य",
@@ -2799,7 +2825,7 @@
         chatThinking: "⏳ Generating reply...", chatErr: "Error", chatNetErrHead: "Network", chatNetErrDesc: "Connection issue",
         aiDocTitle: "AI Doctor", loadingText: "🌾 Loading data...",
         txtLoginSub: "Welcome to the Agri Support App", txtGmailBtn: "Sign in with Gmail (Google)",
-        txtLoginPolicyNote: "Login is optional; Google Sign-In is used only for profile identification.",
+        txtLoginPolicyNote: "Choose Gmail and fill your details below to save.",
         txtSkipLogin: "⏩ Skip Login and Continue",
         txtNotifHead: "🔔 Latest Updates & Alerts", catHeadTitle: "🌱 All Variety Categories", catSubTitle: "Select crop category:",
         catItemVeg: "Vegetables", catItemFruit: "Fruits", catItemFlower: "Flowers", catItemGrain: "Grains", catItemOther: "Other",
@@ -3481,6 +3507,7 @@
       hideLoader();
 
       if (!localStorage.getItem('is_logged_in')) {
+        populateLoginFormFromStorage();
         document.getElementById('loginScreenModal').classList.add('active');
       } else {
         openOnboardingLocationModal(false);
@@ -5493,7 +5520,19 @@
     }
 
     async function showCompaniesList(isRefresh = false) {
-      const compRows = [...new Set(sheetRecords.map(r => r.company))].filter(Boolean).sort().map(c => ({
+      const seenLower = new Set();
+      const uniqueComps = [];
+      sheetRecords.forEach(r => {
+        const clean = cleanExtraIdTokens(r.company || '');
+        if (!clean) return;
+        const low = clean.toLowerCase();
+        if (!seenLower.has(low)) {
+          seenLower.add(low);
+          uniqueComps.push(clean);
+        }
+      });
+
+      const compRows = uniqueComps.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' })).map(c => ({
         origComp: c,
         displayComp: cleanExtraIdTokens(c)
       }));
@@ -5513,8 +5552,8 @@
         const cleanName = cleanExtraIdTokens(item.origComp || '');
         const logoUrl = companyPhotoMap[cleanName] || companyPhotoMap[cleanName.toLowerCase()] || '';
         const logoHtml = (logoUrl && logoUrl.startsWith('http'))
-          ? `<img src="${logoUrl.trim().replace(/"/g, '&quot;')}" alt="${escapeHtml(item.displayComp)}" loading="lazy" onerror="this.outerHTML='<span style=&quot;font-size:28px;&quot;>🏢</span>'">`
-          : `<span style="font-size:28px;">🏢</span>`;
+          ? `<img src="${logoUrl.trim().replace(/"/g, '&quot;')}" alt="${escapeHtml(item.displayComp)}" loading="lazy" onerror="this.outerHTML='<span style=&quot;font-size:26px;&quot;>🏢</span>'">`
+          : `<span style="font-size:26px;">🏢</span>`;
 
         container.innerHTML += `
           <div class="brand-grid-card" onclick="selectCompany(${escapeJsArg(item.origComp)})">
@@ -5530,8 +5569,9 @@
     }
 
     async function selectCompany(comp) {
+      const lowComp = (comp || '').trim().toLowerCase();
       const cropsSet = new Set();
-      sheetRecords.filter(r => r.company === comp).forEach(r => {
+      sheetRecords.filter(r => (r.company || '').trim().toLowerCase() === lowComp).forEach(r => {
         if (r.crop && r.crop.toLowerCase() !== 'crop') {
           cropsSet.add(r.crop);
         }
@@ -5565,7 +5605,8 @@
     }
 
     function filterByCompanyAndCrop(comp, crop) {
-      showVarietiesListForCrop(sheetRecords.filter(r => r.company === comp && r.crop === crop), `${comp} - ${crop}`);
+      const lowComp = (comp || '').trim().toLowerCase();
+      showVarietiesListForCrop(sheetRecords.filter(r => (r.company || '').trim().toLowerCase() === lowComp && r.crop === crop), `${comp} - ${crop}`);
     }
 
     async function showChemicalsScreen() {
@@ -5746,6 +5787,7 @@
       updateProfileUI();
       showToast('लॉगआउट हो गया है');
       if (navigator.onLine) {
+        populateLoginFormFromStorage();
         document.getElementById('loginScreenModal').classList.add('active');
       }
     }
@@ -5796,6 +5838,18 @@
       }
     }
 
+    function populateLoginFormFromStorage(fallbackName = '') {
+      const nameEl = document.getElementById('loginFarmerName');
+      const phoneEl = document.getElementById('loginFarmerPhone');
+      const stateEl = document.getElementById('loginFarmerState');
+      const distEl = document.getElementById('loginFarmerDistrict');
+
+      if (nameEl) nameEl.value = cleanExtraIdTokens(localStorage.getItem('farmer_name') || fallbackName || '');
+      if (phoneEl) phoneEl.value = cleanExtraIdTokens(localStorage.getItem('farmer_phone') || '');
+      if (stateEl) stateEl.value = cleanExtraIdTokens(localStorage.getItem('farmer_state_name') || '');
+      if (distEl) distEl.value = cleanExtraIdTokens(localStorage.getItem('farmer_district_name') || '');
+    }
+
     async function signInWithGmailFirebase() {
       if (!navigator.onLine) {
         showToast('Gmail लॉगिन के लिए इंटरनेट आवश्यक है');
@@ -5820,15 +5874,64 @@
           if (email) localStorage.setItem('farmer_email', email);
           localStorage.setItem('is_logged_in', 'true');
 
+          populateLoginFormFromStorage(displayName);
           updateProfileUI();
-          syncFarmerDataToGoogleSheet(displayName, localStorage.getItem('farmer_phone') || '', userCurrentCity, localStorage.getItem('farmer_crops') || '');
-          document.getElementById('loginScreenModal').classList.remove('active');
-          openOnboardingLocationModal(false);
-          showToast('Gmail से लॉगिन सफल हुआ');
+          showToast('Gmail जुड़ गया—कृपया मोबाइल, राज्य व जिला भरकर सेव करें');
         }
       } catch (err) {
         showToast(err && err.message ? err.message : 'Gmail लॉगिन रद्द या असफल रहा');
       }
+    }
+
+    function saveLoginFarmerDetails() {
+      const name = cleanExtraIdTokens((document.getElementById('loginFarmerName')?.value || '').trim());
+      const phone = cleanExtraIdTokens((document.getElementById('loginFarmerPhone')?.value || '').trim());
+      const stateName = cleanExtraIdTokens((document.getElementById('loginFarmerState')?.value || '').trim());
+      const districtName = cleanExtraIdTokens((document.getElementById('loginFarmerDistrict')?.value || '').trim());
+
+      if (!name) {
+        showToast('कृपया किसान का नाम लिखें');
+        document.getElementById('loginFarmerName')?.focus();
+        return;
+      }
+      if (!/^\d{10}$/.test(phone)) {
+        showToast('कृपया 10 अंकों का सही मोबाइल नंबर लिखें');
+        document.getElementById('loginFarmerPhone')?.focus();
+        return;
+      }
+      if (!stateName) {
+        showToast('कृपया राज्य लिखें');
+        document.getElementById('loginFarmerState')?.focus();
+        return;
+      }
+      if (!districtName) {
+        showToast('कृपया जिला लिखें');
+        document.getElementById('loginFarmerDistrict')?.focus();
+        return;
+      }
+
+      const cityName = cleanExtraIdTokens(localStorage.getItem('farmer_city_name') || '');
+      const pinCode = cleanExtraIdTokens(localStorage.getItem('farmer_pincode') || '');
+      const locationSummary = [districtName, stateName].filter(Boolean).join(', ');
+      const fullAddress = `${[cityName, districtName, stateName].filter(Boolean).join(', ')}${pinCode ? ' - ' + pinCode : ''}`;
+
+      localStorage.setItem('farmer_name', name);
+      localStorage.setItem('farmer_phone', phone);
+      localStorage.setItem('farmer_state_name', stateName);
+      localStorage.setItem('farmer_district_name', districtName);
+      localStorage.setItem('farmer_state', locationSummary);
+      localStorage.setItem('farmer_address', fullAddress || locationSummary);
+      localStorage.setItem('farmer_location_completed', 'true');
+      localStorage.setItem('is_logged_in', 'true');
+
+      userCurrentCity = districtName || stateName;
+      cachedMandiData = null;
+
+      syncFarmerDataToGoogleSheet(name, phone, locationSummary, localStorage.getItem('farmer_crops') || '');
+      updateProfileUI();
+      fetchLiveWeather();
+      document.getElementById('loginScreenModal').classList.remove('active');
+      showToast('जानकारी सेव हो गई है');
     }
 
     function skipLogin() {
@@ -6349,6 +6452,7 @@
         applyLanguageUI();
         refreshQuickCropPills();
         if (!localStorage.getItem('is_logged_in') && navigator.onLine) {
+          populateLoginFormFromStorage();
           document.getElementById('loginScreenModal').classList.add('active');
         } else {
           openOnboardingLocationModal(false);
