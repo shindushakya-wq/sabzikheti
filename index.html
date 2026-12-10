@@ -67,11 +67,11 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: #f0fdf4; color: #1f2937; padding-bottom: 90px; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+    body { background-color: #f0fdf4; color: #1f2937; padding-bottom: 135px; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
 
     .app-toast {
       position: fixed;
-      bottom: 135px;
+      bottom: 180px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #111827;
@@ -215,13 +215,15 @@
     body.dark-mode .seed-order-summary,
     body.dark-mode .seed-grid-card,
     body.dark-mode .visual-tile-card,
+    body.dark-mode .brand-grid-card,
     body.dark-mode .cat-mini-search {
       background-color: #1e2937;
       color: #f8fafc;
       border-color: #334155;
     }
 
-    body.dark-mode .visual-tile-label { color: #f8fafc; }
+    body.dark-mode .visual-tile-label,
+    body.dark-mode .brand-grid-title { color: #f8fafc; }
     body.dark-mode .seed-grid-img-wrap { background-color: #0f172a; }
     body.dark-mode .pest-alert-card { background-color: #2a161d; border-color: #7f1d1d; border-left-color: #ef4444; }
     body.dark-mode .disease-cure-box { background-color: #0f2e22; border-left-color: #10b981; color: #a7f3d0; }
@@ -252,11 +254,11 @@
     body.dark-mode p, body.dark-mode span, body.dark-mode label,
     body.dark-mode b, body.dark-mode strong, body.dark-mode div { color: inherit; }
 
-    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card {
+    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card, .brand-grid-card {
       transition: transform 0.1s ease, opacity 0.1s ease;
       cursor: pointer;
     }
-    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active, .visual-tile-card:active {
+    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active, .visual-tile-card:active, .brand-grid-card:active {
       transform: scale(0.97);
       opacity: 0.9;
     }
@@ -285,6 +287,58 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 14px;
+    }
+
+    .brand-grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-grid-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 12px 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 112px;
+    }
+
+    .brand-grid-logo-box {
+      width: 100%;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .brand-grid-logo-box img {
+      max-width: 100%;
+      max-height: 44px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-grid-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.25;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .visual-tile-card {
@@ -563,7 +617,7 @@
       100% { transform: scale(1); box-shadow: 0 4px 14px rgba(5, 150, 105, 0.45); }
     }
 
-    .fab-solution { position: fixed; right: 16px; bottom: 75px; background: #059669; color: white; border: none; border-radius: 30px; padding: 12px 18px; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; z-index: 1001; animation: pulseFab 2s infinite ease-in-out; }
+    .fab-solution { position: fixed; right: 16px; bottom: 128px; background: #059669; color: white; border: none; border-radius: 30px; padding: 12px 18px; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; z-index: 1001; animation: pulseFab 2s infinite ease-in-out; }
 
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
     .modal-overlay.active { display: flex; }
@@ -1501,9 +1555,9 @@
     <div id="cropDiseasesContainer"></div>
   </div>
 
-  <!-- SCREEN: All Brands सूची -->
+  <!-- SCREEN: All Brands सूची (3-कॉलम ग्रिड) -->
   <div id="screen-companies" class="screen">
-    <div id="companiesContainer"></div>
+    <div id="companiesContainer" class="brand-grid-3col"></div>
   </div>
 
   <!-- SCREEN: चयनित कंपनी की फसलें -->
@@ -1526,21 +1580,25 @@
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
 
+    let admobInitializedOnce = false;
     let bannerAdShownOnce = false;
     async function initAndShowCapacitorBannerAd() {
-      if (bannerAdShownOnce) return;
       try {
         const cap = window.Capacitor;
         const admob = cap && cap.Plugins && cap.Plugins.AdMob;
         if (!cap || !cap.isNativePlatform || !cap.isNativePlatform() || !admob) {
           return;
         }
-        await admob.initialize({});
+        if (!admobInitializedOnce) {
+          await admob.initialize({});
+          admobInitializedOnce = true;
+        }
+        if (bannerAdShownOnce) return;
         await admob.showBanner({
           adId: ADMOB_BANNER_UNIT_ID,
           adSize: "ADAPTIVE_BANNER",
           position: "BOTTOM_CENTER",
-          margin: 68,
+          margin: 72,
           isTesting: false
         });
         bannerAdShownOnce = true;
@@ -1573,6 +1631,12 @@
     const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v11';
     const TR_CACHE_PREFIX = 'sheet_tr_v11_';
     const MENU_BUTTON_KEYS = ['gCrops', 'gProt', 'gSched', 'gAtoz', 'gDisc', 'gAdv', 'gComp', 'gChem', 'gServ'];
+
+    const FALLBACK_PROMO_BANNERS = [
+      { image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800', link: '' },
+      { image: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=800', link: '' },
+      { image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800', link: '' }
+    ];
 
     const navHistory = [{ id: 'screen-home', title: 'CROP & SABZI DOCTOR' }];
     let sheetRecords = [];
@@ -1816,22 +1880,19 @@
       const dotsWrap = document.getElementById('promoBannerDots');
       if (!track || !dotsWrap) return;
 
-      const list = bannerRecords.length > 0
+      const list = (Array.isArray(bannerRecords) && bannerRecords.length > 0)
         ? bannerRecords
-        : [
-            { image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800', link: '' },
-            { image: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=800', link: '' },
-            { image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800', link: '' }
-          ];
+        : FALLBACK_PROMO_BANNERS;
 
       track.innerHTML = list.map((b, i) => {
-        const safeImg = b.image.replace(/"/g, '&quot;');
+        const safeImg = (b.image || '').trim().replace(/"/g, '&quot;');
+        const fallbackImg = FALLBACK_PROMO_BANNERS[i % FALLBACK_PROMO_BANNERS.length].image.replace(/"/g, '&quot;');
         const clickJs = b.link && b.link.startsWith('http')
           ? `window.open(${escapeJsArg(b.link)}, '_blank')`
           : `openImageModal(${escapeJsArg(b.image)})`;
         return `
           <div class="promo-banner-slide" data-slide-idx="${i}" onclick="${clickJs}">
-            <img src="${safeImg}" alt="Banner ${i + 1}" loading="lazy">
+            <img src="${safeImg}" alt="Banner ${i + 1}" loading="lazy" onerror="if(this.dataset.fbDone){this.closest('.promo-banner-slide').style.display='none';}else{this.dataset.fbDone='1';this.src='${fallbackImg}';}">
           </div>`;
       }).join('');
 
@@ -2433,16 +2494,6 @@
         map[low] = url;
       });
       return map;
-    }
-
-    function resolveCompanyThumbHtml(compName) {
-      const cleanName = cleanExtraIdTokens(compName || '');
-      const url = companyPhotoMap[cleanName] || companyPhotoMap[cleanName.toLowerCase()] || '';
-      if (url && url.startsWith('http')) {
-        const safeUrl = url.replace(/"/g, '&quot;');
-        return `<img src="${safeUrl}" alt="${escapeHtml(cleanName)}" loading="lazy" style="max-width:84px; max-height:44px; width:auto; height:auto; object-fit:contain; background:#ffffff; border-radius:6px; border:1px solid #d1d5db; padding:3px; display:block;" onerror="this.remove()">`;
-      }
-      return `<span style="font-size:24px;">🏢</span>`;
     }
 
     function buildTileVisualHtml(url, fallbackEmoji, labelText) {
@@ -5442,7 +5493,10 @@
     }
 
     async function showCompaniesList(isRefresh = false) {
-      const compRows = [...new Set(sheetRecords.map(r => r.company))].sort().map(c => ({ origComp: c, displayComp: cleanExtraIdTokens(c) }));
+      const compRows = [...new Set(sheetRecords.map(r => r.company))].filter(Boolean).sort().map(c => ({
+        origComp: c,
+        displayComp: cleanExtraIdTokens(c)
+      }));
       const container = document.getElementById('companiesContainer');
 
       if (currentLang !== 'hi' && navigator.onLine) {
@@ -5452,15 +5506,20 @@
         applyCachedStringsToObjectList(compRows, ['displayComp']);
       }
 
+      container.className = 'brand-grid-3col';
       container.innerHTML = '';
+
       compRows.forEach(item => {
+        const cleanName = cleanExtraIdTokens(item.origComp || '');
+        const logoUrl = companyPhotoMap[cleanName] || companyPhotoMap[cleanName.toLowerCase()] || '';
+        const logoHtml = (logoUrl && logoUrl.startsWith('http'))
+          ? `<img src="${logoUrl.trim().replace(/"/g, '&quot;')}" alt="${escapeHtml(item.displayComp)}" loading="lazy" onerror="this.outerHTML='<span style=&quot;font-size:28px;&quot;>🏢</span>'">`
+          : `<span style="font-size:28px;">🏢</span>`;
+
         container.innerHTML += `
-          <div class="list-item" onclick="selectCompany(${escapeJsArg(item.origComp)})">
-            <div class="list-left">
-              <span class="list-icon" style="width:auto; min-width:42px; height:auto; min-height:38px;">${resolveCompanyThumbHtml(item.origComp)}</span>
-              <span class="list-title">${escapeHtml(item.displayComp)}</span>
-            </div>
-            <span class="arrow">&gt;</span>
+          <div class="brand-grid-card" onclick="selectCompany(${escapeJsArg(item.origComp)})">
+            <div class="brand-grid-logo-box">${logoHtml}</div>
+            <div class="brand-grid-title">${escapeHtml(item.displayComp)}</div>
           </div>`;
       });
 
