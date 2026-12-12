@@ -950,8 +950,8 @@
     <span class="live-ticker-badge" id="liveTickerBadge">📢 सूचना</span>
     <div class="live-ticker-viewport">
       <div class="live-ticker-track" id="liveTickerTrack">
-        <span class="live-ticker-text" id="liveTickerTextA">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • ताज़ा मंडी भाव, मौसम और बीज जानकारी के लिए ऐप देखते रहें</span>
-        <span class="live-ticker-text" id="liveTickerTextB" aria-hidden="true">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • ताज़ा मंडी भाव, मौसम और बीज जानकारी के लिए ऐप देखते रहें</span>
+        <span class="live-ticker-text" id="liveTickerTextA">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें</span>
+        <span class="live-ticker-text" id="liveTickerTextB" aria-hidden="true">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें</span>
       </div>
     </div>
   </div>
@@ -967,7 +967,7 @@
         <button class="modal-close" onclick="closeNotificationModal()">✕</button>
       </div>
       <div id="notificationListContent">
-        <div class="schedule-step" style="text-align:center; color:#6b7280;">⏳</div>
+        <div class="schedule-step" style="text-align:center; color:#6b7280;">कोई नई नोटिफिकेशन सूचना उपलब्ध नहीं है।</div>
       </div>
     </div>
   </div>
@@ -1009,7 +1009,7 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v13.8
+      CROP & SABZI DOCTOR • v13.9
     </div>
   </div>
 
@@ -1617,9 +1617,10 @@
   </div>
 
   <script>
-    const APP_VERSION = '13.8';
+    const APP_VERSION = '13.9';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
+    const SEEN_NOTIFICATIONS_KEY = 'seen_bell_notifications_sig_v1';
 
     let admobInitializedOnce = false;
     let bannerAdShownOnce = false;
@@ -1669,8 +1670,8 @@
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAL07-rB5fhtMhiJsxVwLNeoULqGA8JZ60VHhhVYrzEYyyuzVvdUFI8JuFgNxVFcS63g/exec";
     const BASE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1F6RufBWk0pIaRutCf_Na7fqsc8y7bNgNyQjOkl3Gc7Y/gviz/tq?tqx=out:csv&sheet=';
-    const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v13';
-    const TR_CACHE_PREFIX = 'sheet_tr_v13_';
+    const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v14';
+    const TR_CACHE_PREFIX = 'sheet_tr_v14_';
     const MENU_BUTTON_KEYS = ['gCrops', 'gProt', 'gSched', 'gAtoz', 'gDisc', 'gAdv', 'gComp', 'gChem', 'gServ'];
 
     const FALLBACK_PROMO_BANNERS = [
@@ -1864,6 +1865,19 @@
       });
     }
 
+    function isAlertPlaceholderText(t, d) {
+      const combined = `${t || ''} ${d || ''}`.toLowerCase().trim();
+      if (!combined) return true;
+      return (
+        combined.includes('सूचना का शीर्षक') ||
+        combined.includes('सूचना की पूरी जानकारी') ||
+        combined.includes('(शीर्षक)') ||
+        combined.includes('(विवरण / चलती सूचना)') ||
+        combined.includes('a (title') ||
+        combined.includes('b (description')
+      );
+    }
+
     function parseAlertRowsFromCSV(csvText) {
       if (!csvText) return [];
       const rows = parseCSV(csvText);
@@ -1881,12 +1895,18 @@
         ) {
           return;
         }
+        if (isAlertPlaceholderText(c0, c1)) return;
         list.push({
           title: c0 || 'सूचना',
           desc: c1 || ''
         });
       });
       return list;
+    }
+
+    function getNotificationsSignature(list) {
+      if (!Array.isArray(list) || list.length === 0) return '';
+      return list.map(n => `${cleanExtraIdTokens(n.title || '')}::${cleanExtraIdTokens(n.desc || '')}`).join('||');
     }
 
     /* ऊपर चलने वाली सूचना पट्टी — केवल Ticket alerts शीट से */
@@ -1932,15 +1952,20 @@
       }
     }
 
-    /* घंटी नोटिफिकेशन बैज — केवल Notifications शीट की सूचनाओं की संख्या व लाल रंग */
+    /* घंटी नोटिफिकेशन बैज — केवल नई / अनदेखी Notifications की संख्या व लाल रंग */
     function syncBellBadgeCount() {
       const badge = document.getElementById('notifBadge');
       const wrapper = document.getElementById('bellWrapper');
       if (!badge) return;
 
-      const count = Array.isArray(notificationsList) ? notificationsList.length : 0;
-      if (count > 0) {
-        badge.innerText = String(count);
+      const list = Array.isArray(notificationsList) ? notificationsList : [];
+      const currentSig = getNotificationsSignature(list);
+      const seenSig = localStorage.getItem(SEEN_NOTIFICATIONS_KEY) || '';
+      const isAlreadySeen = !!currentSig && currentSig === seenSig;
+      const unreadCount = isAlreadySeen ? 0 : list.length;
+
+      if (unreadCount > 0) {
+        badge.innerText = String(unreadCount);
         badge.style.display = 'flex';
         badge.style.backgroundColor = '#dc2626';
         badge.style.color = '#ffffff';
@@ -2989,8 +3014,12 @@
         videoRecords = Array.isArray(data.videoRecords) ? data.videoRecords : [];
         atozGuideRecords = data.atozGuideRecords && typeof data.atozGuideRecords === 'object' ? data.atozGuideRecords : {};
         privacyData = data.privacyData && Array.isArray(data.privacyData.items) ? data.privacyData : { items: [] };
-        tickerAlertsList = Array.isArray(data.tickerAlertsList) ? data.tickerAlertsList : [];
-        notificationsList = Array.isArray(data.notificationsList) ? data.notificationsList : [];
+        tickerAlertsList = Array.isArray(data.tickerAlertsList)
+          ? data.tickerAlertsList.filter(n => !isAlertPlaceholderText(n.title, n.desc))
+          : [];
+        notificationsList = Array.isArray(data.notificationsList)
+          ? data.notificationsList.filter(n => !isAlertPlaceholderText(n.title, n.desc))
+          : [];
         allSchedRowsGlobal = Array.isArray(data.allSchedRowsGlobal) ? data.allSchedRowsGlobal : [];
         allProtRowsGlobal = Array.isArray(data.allProtRowsGlobal) ? data.allProtRowsGlobal : [];
 
@@ -6458,6 +6487,12 @@
     function closeImageModal() { document.getElementById('imagePreviewModal').classList.remove('active'); }
 
     function openNotificationModal() {
+      const currentSig = getNotificationsSignature(notificationsList);
+      if (currentSig) {
+        try {
+          localStorage.setItem(SEEN_NOTIFICATIONS_KEY, currentSig);
+        } catch (e) {}
+      }
       renderNotificationsUI();
       document.getElementById('notificationModal').classList.add('active');
     }
@@ -6508,7 +6543,7 @@
       initTickerInteractions();
 
       try {
-        for (let v = 1; v <= 12; v++) {
+        for (let v = 1; v <= 13; v++) {
           localStorage.removeItem(`crop_sabzi_offline_sheets_v${v}`);
         }
       } catch (e) {}
