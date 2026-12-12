@@ -216,7 +216,8 @@
     body.dark-mode .seed-grid-card,
     body.dark-mode .visual-tile-card,
     body.dark-mode .brand-grid-card,
-    body.dark-mode .cat-mini-search {
+    body.dark-mode .cat-mini-search,
+    body.dark-mode .product-detail-card {
       background-color: #1e2937;
       color: #f8fafc;
       border-color: #334155;
@@ -224,7 +225,8 @@
 
     body.dark-mode .visual-tile-label,
     body.dark-mode .brand-grid-title { color: #f8fafc; }
-    body.dark-mode .seed-grid-img-wrap { background-color: #0f172a; }
+    body.dark-mode .seed-grid-img-wrap,
+    body.dark-mode .product-hero-stage { background-color: #0f172a; }
     body.dark-mode .pest-alert-card { background-color: #2a161d; border-color: #7f1d1d; border-left-color: #ef4444; }
     body.dark-mode .disease-cure-box { background-color: #0f2e22; border-left-color: #10b981; color: #a7f3d0; }
     body.dark-mode .chem-tech { background-color: #2d1b2e; color: #f9a8d4; }
@@ -289,7 +291,6 @@
       margin-bottom: 14px;
     }
 
-    /* All Brands 3-कॉलम ग्रिड (कम लंबाई और स्पष्ट लोगो) */
     .brand-grid-3col {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -390,6 +391,87 @@
 
     .visual-card-grid-4 .visual-tile-label { font-size: 11.5px; }
 
+    /* पहली फोटो जैसा प्रोडक्ट विवरण कार्ड (छूट, बचत, माप/वजन) */
+    .product-detail-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .product-hero-stage {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .product-discount-corner-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .product-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #2f855a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .product-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .product-price-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .product-price-final {
+      font-size: 20px;
+      font-weight: 900;
+      color: #111827;
+    }
+    .product-price-mrp {
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b7280;
+      text-decoration: line-through;
+    }
+    .product-savings-line {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #15803d;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .product-measure-line {
+      margin-top: 6px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #111827;
+    }
+
     .app-header { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); color: white; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
     .back-btn { font-size: 20px; cursor: pointer; margin-right: 8px; display: none; }
     .header-title { font-size: 14px; font-weight: bold; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
@@ -433,7 +515,7 @@
 
     .seed-grid-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .seed-grid-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 3px 10px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
-    .seed-discount-pill { position: absolute; top: 8px; left: 8px; background: #15803d; color: #ffffff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+    .seed-discount-pill { position: absolute; top: 8px; left: 8px; background: #ea580c; color: #ffffff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
     .seed-grid-img-wrap { width: 100%; height: 132px; background: #f8fafc; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; border: 1px solid #f1f5f9; }
     .seed-grid-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .seed-grid-title { font-size: 13px; font-weight: 800; color: #111827; line-height: 1.35; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -443,10 +525,10 @@
     .seed-grid-price-old { font-size: 11.5px; color: #6b7280; text-decoration: line-through; }
     .seed-grid-buy-btn { width: 100%; background: #4d7c0f; color: #ffffff; border: none; border-radius: 8px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; text-align: center; letter-spacing: 0.2px; }
 
-    .var-carousel-box { margin-bottom: 14px; }
-    .var-carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; -webkit-overflow-scrolling: touch; }
+    .var-carousel-box { margin-bottom: 8px; }
+    .var-carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff; -webkit-overflow-scrolling: touch; }
     .var-carousel-track::-webkit-scrollbar { display: none; }
-    .var-carousel-slide { flex: 0 0 100%; width: 100%; height: 210px; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    .var-carousel-slide { flex: 0 0 100%; width: 100%; height: 220px; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 8px; }
     .var-carousel-slide img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; cursor: pointer; }
     .var-carousel-dots { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 8px; }
     .var-carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; padding: 0; transition: transform 0.2s ease, background-color 0.2s ease; }
@@ -935,8 +1017,8 @@
     <span class="live-ticker-badge" id="liveTickerBadge">📢 सूचना</span>
     <div class="live-ticker-viewport">
       <div class="live-ticker-track" id="liveTickerTrack">
-        <span class="live-ticker-text" id="liveTickerTextA">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • ताज़ा मंडी भाव, मौसम और बीज जानकारी के लिए ऐप देखते रहें</span>
-        <span class="live-ticker-text" id="liveTickerTextB" aria-hidden="true">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • ताज़ा मंडी भाव, मौसम और बीज जानकारी के लिए ऐप देखते रहें</span>
+        <span class="live-ticker-text" id="liveTickerTextA">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • फसल रोग जांच, स्प्रे शेड्यूल और बीज ऑर्डर की सुविधा उपलब्ध है</span>
+        <span class="live-ticker-text" id="liveTickerTextB" aria-hidden="true">🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • फसल रोग जांच, स्प्रे शेड्यूल और बीज ऑर्डर की सुविधा उपलब्ध है</span>
       </div>
     </div>
   </div>
@@ -944,7 +1026,7 @@
   <!-- ऑफलाइन सूचना बैनर -->
   <div class="offline-banner" id="offlineBanner">📴 ऑफ़लाइन मोड: सेव्ड भाषा और डेटा चल रहा है</div>
 
-  <!-- नोटिफिकेशन मोडल -->
+  <!-- घंटी (🔔) नोटिफिकेशन मोडल (Notifications शीट से अलग जानकारी) -->
   <div class="modal-overlay" id="notificationModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -1683,6 +1765,7 @@
     let atozGuideRecords = {};
     let privacyData = { items: [] };
     let notificationsList = [];
+    let tickerAlertsList = [];
     let allSchedRowsGlobal = [];
     let allProtRowsGlobal = [];
 
@@ -1848,6 +1931,7 @@
       });
     }
 
+    /* ऊपर की सूचना पट्टी केवल Ticket alerts शीट से अलग संदेश दिखाएगी */
     function updateTopTickerMessage(customMessage = '') {
       const textA = document.getElementById('liveTickerTextA');
       const textB = document.getElementById('liveTickerTextB');
@@ -1855,8 +1939,8 @@
       if (!textA || !textB || !track) return;
 
       let msg = cleanExtraIdTokens(customMessage || '');
-      if (!msg && Array.isArray(notificationsList) && notificationsList.length > 0) {
-        msg = notificationsList
+      if (!msg && Array.isArray(tickerAlertsList) && tickerAlertsList.length > 0) {
+        msg = tickerAlertsList
           .map(n => {
             const title = cleanExtraIdTokens(n.title || '');
             const desc = cleanExtraIdTokens(n.desc || '');
@@ -1867,7 +1951,7 @@
       }
 
       if (!msg) {
-        msg = '🌾 CROP & SABZI DOCTOR में आपका स्वागत है • सुबह या शाम के समय ही स्प्रे करें • फसल रोग जांच, स्प्रे शेड्यूल और बीज ऑर्डर की सुविधा उपलब्ध है';
+        msg = '🌾 सुबह या शाम के समय ही स्प्रे करें • तेज़ धूप या हवा में छिड़काव न करें • ताज़ा कृषि सलाह के लिए ऐप देखते रहें';
       }
 
       const drawTicker = (finalMsg) => {
@@ -2195,15 +2279,15 @@
         const flatMatch = cleanDiscStr.match(/(?:₹|rs\.?|off|छूट)?\s*(\d+(?:\.\d+)?)/i);
         if (cleanDiscStr.includes('%') && pctMatch) {
           discountPercent = parseFloat(pctMatch[1]);
-          discountLabel = `${discountPercent}% OFF`;
+          discountLabel = `${discountPercent}% छूट`;
         } else if (/छूट|off|₹|rs/i.test(cleanDiscStr) && flatMatch) {
           discountFlat = parseFloat(flatMatch[1]);
           discountLabel = cleanDiscStr.includes('छूट') || cleanDiscStr.toLowerCase().includes('off')
             ? cleanDiscStr
-            : `₹${discountFlat} OFF`;
+            : `₹${discountFlat} छूट`;
         } else if (flatMatch) {
           discountPercent = parseFloat(flatMatch[1]);
-          discountLabel = `${discountPercent}% OFF`;
+          discountLabel = `${discountPercent}% छूट`;
         } else {
           discountLabel = cleanDiscStr;
         }
@@ -2218,10 +2302,15 @@
         }
       }
 
+      const savingsAmount = (unitPrice > 0 && finalUnitPrice < unitPrice)
+        ? Math.max(0, Math.round(unitPrice - finalUnitPrice))
+        : 0;
+
       return {
         rawPrice: cleanPriceStr,
         unitPrice,
         finalUnitPrice,
+        savingsAmount,
         hasDiscount: unitPrice > 0 && finalUnitPrice < unitPrice && !!discountLabel,
         discountLabel,
         displayPriceText: unitPrice > 0 ? `₹${unitPrice}` : (cleanPriceStr || 'WhatsApp पर पूछें'),
@@ -2278,8 +2367,9 @@
       box.innerHTML = `
         <div><b>🏢 कंपनी:</b> ${escapeHtml(v.company || '-')}</div>
         <div><b>${getCropEmoji(v.crop)} किस्म:</b> ${escapeHtml(v.variety || '-')} (${escapeHtml(v.crop || '-')})</div>
-        <div><b>📦 पैकेट साइज:</b> ${escapeHtml(v.packSize || 'मानक पैकेट')}</div>
-        <div><b>💰 रेट:</b> ${pInfo.hasDiscount ? `<s style="color:#6b7280;">${escapeHtml(pInfo.displayPriceText)}</s> <b>${escapeHtml(pInfo.displayFinalPriceText)}</b> <span class="badge-discount">${escapeHtml(pInfo.discountLabel)}</span>` : `<b>${escapeHtml(pInfo.displayPriceText)}</b>`}</div>
+        <div><b>📦 माप / पैकेट साइज:</b> ${escapeHtml(v.packSize || 'मानक पैकेट')}</div>
+        <div><b>💰 मूल्य:</b> ${pInfo.hasDiscount ? `<b>${escapeHtml(pInfo.displayFinalPriceText)}</b> <s style="color:#6b7280;">${escapeHtml(pInfo.displayPriceText)}</s> <span class="badge-discount">${escapeHtml(pInfo.discountLabel)}</span>` : `<b>${escapeHtml(pInfo.displayPriceText)}</b>`}</div>
+        ${pInfo.savingsAmount > 0 ? `<div style="color:#15803d; font-weight:700;">🏷️ बचत मूल्य: ₹${pInfo.savingsAmount * qty}</div>` : ''}
         <div style="margin-top:4px; padding-top:4px; border-top:1px dashed #86efac;">${totalHtml}</div>
       `;
     }
@@ -2318,7 +2408,7 @@
       const totalAmount = pInfo.unitPrice > 0 ? (pInfo.finalUnitPrice * qty) : 0;
       const totalLine = pInfo.unitPrice > 0
         ? `💵 *कुल राशि:* ₹${totalAmount}`
-        : `💵 *रेट:* WhatsApp पर पूछें`;
+        : `💵 *मूल्य:* WhatsApp पर पूछें`;
 
       const paymentDetailStr = utrNo
         ? `${selectedSeedPaymentMode} | UTR: ${utrNo}`
@@ -2362,7 +2452,7 @@
         `🆔 *Order ID:* ${orderId}`,
         `🏢 *कंपनी:* ${cleanExtraIdTokens(v.company || '-')}`,
         `🌱 *फसल व किस्म:* ${cleanExtraIdTokens(v.crop || '-')} - ${cleanExtraIdTokens(v.variety || '-')}`,
-        `📦 *पैकेट साइज:* ${cleanExtraIdTokens(v.packSize || 'मानक पैकेट')}`,
+        `📦 *माप / पैकेट साइज:* ${cleanExtraIdTokens(v.packSize || 'मानक पैकेट')}`,
         `🔢 *संख्या:* ${qty} पैकेट`,
         totalLine,
         `💳 *पेमेंट मोड:* ${paymentDetailStr}`,
@@ -2797,11 +2887,12 @@
         lblLocState: "राज्य (State):", lblLocDistrict: "जिला (District):",
         lblLocCity: "शहर / गांव (City / Town):", lblLocPin: "पिनकोड (Pin Code):",
         btnSaveLocModal: "✅ स्थान सेव करें और आगे बढ़ें",
-        lblRate: "रेट", lblAskWhatsApp: "WhatsApp पर पूछें", lblCompany: "कंपनी", lblCrop: "फसल",
-        lblSegment: "सेगमेंट", lblPackSize: "पैकेट साइज", lblFeatures: "विशेषताएं", lblWeight: "वजन",
-        lblMaturity: "पकने का समय", lblDisease: "रोग", lblBuySeed: "खरीदे बीज", lblSaved: "सेव हुआ",
-        lblRemove: "हटाएं", lblNoFav: "कोई पसंदीदा किस्म सेव नहीं है", lblSymptoms: "लक्षण", lblCure: "उपचार",
-        lblTime: "समय", lblMed: "दवा", lblPurpose: "उद्देश्य", lblTech: "तकनीक", lblUse: "उपयोग", lblDose: "खुराक"
+        lblRate: "मूल्य", lblSavings: "बचत मूल्य", lblMeasure: "माप", lblAskWhatsApp: "WhatsApp पर पूछें",
+        lblCompany: "कंपनी", lblCrop: "फसल", lblSegment: "सेगमेंट", lblPackSize: "माप / पैकेट",
+        lblFeatures: "विशेषताएं", lblWeight: "वजन", lblMaturity: "पकने का समय", lblDisease: "रोग",
+        lblBuySeed: "खरीदे बीज", lblSaved: "सेव हुआ", lblRemove: "हटाएं", lblNoFav: "कोई पसंदीदा किस्म सेव नहीं है",
+        lblSymptoms: "लक्षण", lblCure: "उपचार", lblTime: "समय", lblMed: "दवा", lblPurpose: "उद्देश्य",
+        lblTech: "तकनीक", lblUse: "उपयोग", lblDose: "खुराक"
       },
       en: {
         headerTitle: "CROP & SABZI DOCTOR", welcomeMsg: "Ram-Ram, Farmer Brother!", txtChangeProf: "✏️ Edit Profile",
@@ -2850,11 +2941,12 @@
         lblLocState: "State:", lblLocDistrict: "District:",
         lblLocCity: "City / Village:", lblLocPin: "Pin Code:",
         btnSaveLocModal: "✅ Save Location & Continue",
-        lblRate: "Rate", lblAskWhatsApp: "Ask on WhatsApp", lblCompany: "Company", lblCrop: "Crop",
-        lblSegment: "Segment", lblPackSize: "Pack Size", lblFeatures: "Features", lblWeight: "Weight",
-        lblMaturity: "Maturity", lblDisease: "Disease", lblBuySeed: "Buy Seeds", lblSaved: "Saved",
-        lblRemove: "Remove", lblNoFav: "No favorite varieties saved", lblSymptoms: "Symptoms", lblCure: "Cure",
-        lblTime: "Time", lblMed: "Medicine", lblPurpose: "Purpose", lblTech: "Technical", lblUse: "Usage", lblDose: "Dosage"
+        lblRate: "Price", lblSavings: "Savings", lblMeasure: "Measure", lblAskWhatsApp: "Ask on WhatsApp",
+        lblCompany: "Company", lblCrop: "Crop", lblSegment: "Segment", lblPackSize: "Pack Size",
+        lblFeatures: "Features", lblWeight: "Weight", lblMaturity: "Maturity", lblDisease: "Disease",
+        lblBuySeed: "Buy Seeds", lblSaved: "Saved", lblRemove: "Remove", lblNoFav: "No favorite varieties saved",
+        lblSymptoms: "Symptoms", lblCure: "Cure", lblTime: "Time", lblMed: "Medicine", lblPurpose: "Purpose",
+        lblTech: "Technical", lblUse: "Usage", lblDose: "Dosage"
       }
     };
 
@@ -2877,7 +2969,7 @@
           sheetRecords, cropPhotoSheetMap, buttonPhotoMap, categoryPhotoMap, companyPhotoMap, bannerRecords, scheduleRecords, protectionRecords,
           chemicalsRecords, chemicalsRecordsByLang,
           alertsRecords, tipsRecords, aiReportsRecords, dailyStories,
-          videoRecords, atozGuideRecords, privacyData, notificationsList,
+          videoRecords, atozGuideRecords, privacyData, notificationsList, tickerAlertsList,
           allSchedRowsGlobal, allProtRowsGlobal
         };
         localStorage.setItem(OFFLINE_SHEETS_CACHE_KEY, JSON.stringify(payload));
@@ -2911,6 +3003,7 @@
         atozGuideRecords = data.atozGuideRecords && typeof data.atozGuideRecords === 'object' ? data.atozGuideRecords : {};
         privacyData = data.privacyData && Array.isArray(data.privacyData.items) ? data.privacyData : { items: [] };
         notificationsList = Array.isArray(data.notificationsList) ? data.notificationsList : [];
+        tickerAlertsList = Array.isArray(data.tickerAlertsList) ? data.tickerAlertsList : [];
         allSchedRowsGlobal = Array.isArray(data.allSchedRowsGlobal) ? data.allSchedRowsGlobal : [];
         allProtRowsGlobal = Array.isArray(data.allProtRowsGlobal) ? data.allProtRowsGlobal : [];
 
@@ -3266,10 +3359,8 @@
       runBackgroundTranslation(aiReportsRecords, ['title', 'desc'], onRefresh);
       runBackgroundTranslation(dailyStories, ['title', 'desc'], renderStoriesBar);
       runBackgroundTranslation(videoRecords, ['title'], renderDynamicVideos);
-      runBackgroundTranslation(notificationsList, ['title', 'desc'], () => {
-        renderNotificationsUI();
-        updateTopTickerMessage();
-      });
+      runBackgroundTranslation(notificationsList, ['title', 'desc'], renderNotificationsUI);
+      runBackgroundTranslation(tickerAlertsList, ['title', 'desc'], updateTopTickerMessage);
 
       const atozArr = Object.keys(atozGuideRecords).map(k => ({ key: k, ...atozGuideRecords[k] }));
       if (atozArr.length > 0) {
@@ -4383,16 +4474,22 @@
       }
     }
 
+    /* घंटी (🔔) नोटिफिकेशन केवल Notifications शीट से अलग जानकारी दिखाएगा */
     function renderNotificationsUI() {
       const notifContainer = document.getElementById('notificationListContent');
-      if (notifContainer && notificationsList.length > 0) {
-        notifContainer.innerHTML = notificationsList.map(n => `
-          <div class="schedule-step" style="border-left:4px solid #16a34a; margin-bottom:10px;">
-            <b>🌾 ${escapeHtml(n.title)}</b>
-            <p style="margin-top:4px;">${escapeHtml(n.desc)}</p>
-          </div>`).join('');
-      }
-      updateTopTickerMessage();
+      if (!notifContainer) return;
+      const list = Array.isArray(notificationsList) && notificationsList.length > 0
+        ? notificationsList
+        : [{
+            title: 'ऐप अपडेट व सूचनाएं',
+            desc: 'Notifications शीट में नई सूचना जोड़ने पर यहाँ घंटी आइकन में दिखाई देगी।'
+          }];
+
+      notifContainer.innerHTML = list.map(n => `
+        <div class="schedule-step" style="border-left:4px solid #16a34a; margin-bottom:10px;">
+          <b>🔔 ${escapeHtml(n.title)}</b>
+          <p style="margin-top:4px;">${escapeHtml(n.desc)}</p>
+        </div>`).join('');
     }
 
     async function loadAllSheetsData(forceRefresh = false) {
@@ -4495,17 +4592,25 @@
           }
         }
 
-        const rawTickerCsv = csvTicketAlerts || csvNotif;
-        if (rawTickerCsv) {
-          const parsedNotifs = parseCSV(rawTickerCsv).slice(1).filter(c => c[0]).map(c => ({
+        /* घंटी (🔔) के लिए केवल Notifications शीट */
+        if (csvNotif) {
+          const parsedNotifs = parseCSV(csvNotif).slice(1).filter(c => c[0]).map(c => ({
             title: cleanExtraIdTokens(c[0]),
             desc: cleanExtraIdTokens(c[1] || '')
           }));
           if (parsedNotifs.length > 0) notificationsList = parsedNotifs;
-          renderNotificationsUI();
-        } else {
-          updateTopTickerMessage();
         }
+        renderNotificationsUI();
+
+        /* ऊपर की चलती सूचना पट्टी के लिए केवल Ticket alerts शीट */
+        if (csvTicketAlerts) {
+          const parsedTickets = parseCSV(csvTicketAlerts).slice(1).filter(c => c[0]).map(c => ({
+            title: cleanExtraIdTokens(c[0]),
+            desc: cleanExtraIdTokens(c[1] || '')
+          }));
+          if (parsedTickets.length > 0) tickerAlertsList = parsedTickets;
+        }
+        updateTopTickerMessage();
 
         const schedRows = [
           ...parseScheduleCSV(csvSchedSabzi, 'सब्जियां'),
@@ -5167,7 +5272,7 @@
         list.forEach((v, fIdx) => {
           const pInfo = parsePriceAndDiscount(v.price, v.discount);
           const rateVal = pInfo.unitPrice > 0
-            ? (pInfo.hasDiscount ? `<s style="color:#6b7280;">₹${pInfo.unitPrice}</s> <b>₹${pInfo.finalUnitPrice}</b>` : `<b>₹${pInfo.unitPrice}</b>`)
+            ? (pInfo.hasDiscount ? `<b>₹${pInfo.finalUnitPrice}</b> <s style="color:#6b7280;">₹${pInfo.unitPrice}</s>` : `<b>₹${pInfo.unitPrice}</b>`)
             : `<b>${escapeHtml(v.price || t.lblAskWhatsApp)}</b>`;
           const carouselHtml = buildPhotoCarouselHtml(v.photos, `favCarousel_${fIdx}`);
           container.innerHTML += `
@@ -5184,6 +5289,7 @@
               <div class="var-info-row">🌱 <b>${escapeHtml(t.lblSegment)}:</b> <span>${escapeHtml(v.segment || '-')}</span></div>
               <div class="var-info-row">📦 <b>${escapeHtml(t.lblPackSize)}:</b> <span>${escapeHtml(v.packSize || '-')}</span></div>
               <div class="var-info-row">💰 <b>${escapeHtml(t.lblRate)}:</b> <span>${rateVal}</span></div>
+              ${pInfo.savingsAmount > 0 ? `<div class="var-info-row" style="color:#15803d; font-weight:700;">🏷️ <b>${escapeHtml(t.lblSavings)}:</b> <span>₹${pInfo.savingsAmount}</span></div>` : ''}
               <div class="var-info-row">⭐ <b>${escapeHtml(t.lblFeatures)}:</b> <span>${escapeHtml(v.features || '-')}</span></div>
               <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(v.weight || '-')}</span></div>
               <div class="var-info-row">⏱️ <b>${escapeHtml(t.lblMaturity)}:</b> <span>${escapeHtml(v.maturity || '-')}</span></div>
@@ -5310,12 +5416,29 @@
       const pInfo = parsePriceAndDiscount(v.price, v.discount);
 
       const carouselHtml = buildPhotoCarouselHtml(v.photos, `varDetailCarousel_${idx}`);
+      const cornerDiscountHtml = pInfo.hasDiscount
+        ? `<span class="product-discount-corner-badge">${escapeHtml(pInfo.discountLabel)}</span>`
+        : '';
 
-      const rateDisplay = pInfo.unitPrice > 0
-        ? (pInfo.hasDiscount
-            ? `<s style="color:#6b7280; font-size:12.5px; margin-left:4px;">₹${pInfo.unitPrice}</s> <b style="color:#15803d; font-size:15px;">₹${pInfo.finalUnitPrice}</b>`
-            : `<b style="color:#15803d; font-size:15px; margin-left:4px;">₹${pInfo.unitPrice}</b>`)
-        : `<b style="color:#15803d; font-size:14px; margin-left:4px;">${escapeHtml(v.price || t.lblAskWhatsApp)}</b>`;
+      const priceBlockHtml = pInfo.unitPrice > 0
+        ? `<div class="product-price-line">
+             <span class="product-price-label">${escapeHtml(t.lblRate)}</span>
+             <span class="product-price-final">${escapeHtml(pInfo.displayFinalPriceText)}</span>
+             ${pInfo.hasDiscount ? `<span class="product-price-mrp">${escapeHtml(pInfo.displayPriceText)}</span>` : ''}
+           </div>`
+        : `<div class="product-price-line">
+             <span class="product-price-label">${escapeHtml(t.lblRate)}</span>
+             <span class="product-price-final" style="font-size:15px;">${escapeHtml(v.price || t.lblAskWhatsApp)}</span>
+           </div>`;
+
+      const savingsBlockHtml = pInfo.savingsAmount > 0
+        ? `<div class="product-savings-line">🏷️ <span>${escapeHtml(t.lblSavings)} ₹ ${pInfo.savingsAmount}</span></div>`
+        : '';
+
+      const measureText = v.packSize || v.weight || '';
+      const measureBlockHtml = measureText
+        ? `<div class="product-measure-line">${escapeHtml(t.lblMeasure)} <span>${escapeHtml(measureText)}</span></div>`
+        : '';
 
       let moreVarietiesHtml = '';
       if (fallbackRaw.length > 0) {
@@ -5369,32 +5492,31 @@
       const detailTitleText = cleanExtraIdTokens(v.variety || v.crop || 'वैरायटी विवरण');
 
       document.getElementById('varietyDetailContainer').innerHTML = `
-        <div class="variety-card">
-          ${carouselHtml}
-          <div class="var-header-row">
-            <span class="badge-variety">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)}</span>
-            <span class="badge-company">${escapeHtml(v.company)}</span>
-            ${pInfo.hasDiscount ? `<span class="badge-discount">${escapeHtml(pInfo.discountLabel)}</span>` : ''}
+        <div class="product-detail-card">
+          <div class="product-hero-stage">
+            ${cornerDiscountHtml}
+            ${carouselHtml}
           </div>
-          <div class="var-title">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)} (${escapeHtml(v.crop)})</div>
 
-          <div class="price-highlight-box">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
             <div>
-              <span style="font-size:12px; color:#374151;">💰 <b>${escapeHtml(t.lblRate)}:</b></span>
-              ${rateDisplay}
-              ${v.packSize ? `<span style="font-size:11.5px; color:#4b5563; margin-left:6px;">(${escapeHtml(v.packSize)})</span>` : ''}
+              <div style="font-size:18px; font-weight:800; color:#111827; line-height:1.3;">${escapeHtml(v.variety || '-')} (${escapeHtml(v.crop || '-')})</div>
+              <div style="font-size:12px; font-weight:700; color:#6b7280; margin-top:3px; text-transform:uppercase;">${escapeHtml(v.company || '-')}</div>
             </div>
-            ${pInfo.hasDiscount ? `<span class="badge-discount">🏷️ ${escapeHtml(pInfo.discountLabel)}</span>` : ''}
+            <span class="product-rating-pill">4.6 ★</span>
           </div>
 
-          <div class="var-info-row">🏢 <b>${escapeHtml(t.lblCompany)}:</b> <span>${escapeHtml(v.company || '-')}</span></div>
-          <div class="var-info-row">🌾 <b>${escapeHtml(t.lblCrop)}:</b> <span>${escapeHtml(v.crop || '-')}</span></div>
-          <div class="var-info-row">🌱 <b>${escapeHtml(t.lblSegment)}:</b> <span>${escapeHtml(v.segment || '-')}</span></div>
-          <div class="var-info-row">📦 <b>${escapeHtml(t.lblPackSize)}:</b> <span>${escapeHtml(v.packSize || '-')}</span></div>
-          <div class="var-info-row">⭐ <b>${escapeHtml(t.lblFeatures)}:</b> <span>${escapeHtml(v.features || '-')}</span></div>
-          <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(v.weight || '-')}</span></div>
-          <div class="var-info-row">⏱️ <b>${escapeHtml(t.lblMaturity)}:</b> <span>${escapeHtml(v.maturity || '-')}</span></div>
-          <div class="var-info-row">🛡️ <b>${escapeHtml(t.lblDisease)}:</b> <span>${escapeHtml(v.resistance || '-')}</span></div>
+          ${priceBlockHtml}
+          ${savingsBlockHtml}
+          ${measureBlockHtml}
+
+          <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #e5e7eb;">
+            <div class="var-info-row">🌱 <b>${escapeHtml(t.lblSegment)}:</b> <span>${escapeHtml(v.segment || '-')}</span></div>
+            <div class="var-info-row">⭐ <b>${escapeHtml(t.lblFeatures)}:</b> <span>${escapeHtml(v.features || '-')}</span></div>
+            <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(v.weight || '-')}</span></div>
+            <div class="var-info-row">⏱️ <b>${escapeHtml(t.lblMaturity)}:</b> <span>${escapeHtml(v.maturity || '-')}</span></div>
+            <div class="var-info-row">🛡️ <b>${escapeHtml(t.lblDisease)}:</b> <span>${escapeHtml(v.resistance || '-')}</span></div>
+          </div>
 
           <div style="display:flex; gap:8px; margin-top:14px;">
             <button type="button" class="btn-action btn-wa" style="flex:2;" onclick="openSeedOrderModal(${idx})">🛒 ${escapeHtml(t.lblBuySeed)}</button>
