@@ -93,7 +93,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* हमेशा चलती हुई ऊपर की सूचना पट्टी (Ticket alerts) */
     .live-ticker-bar {
       position: sticky;
       top: 56px;
@@ -391,7 +390,6 @@
 
     .visual-card-grid-4 .visual-tile-label { font-size: 11.5px; }
 
-    /* पहली फोटो जैसा प्रोडक्ट विवरण कार्ड (छूट, बचत, माप/वजन) */
     .product-detail-card {
       background: #ffffff;
       border-radius: 16px;
@@ -534,7 +532,6 @@
     .var-carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; padding: 0; transition: transform 0.2s ease, background-color 0.2s ease; }
     .var-carousel-dot.active { background: #15803d; transform: scale(1.25); }
 
-    /* MyJio जैसा Auto-Slide बैनर कैरोसेल (Rate Us के नीचे) */
     .promo-banner-wrapper {
       margin-bottom: 15px;
       position: relative;
@@ -1012,7 +1009,7 @@
     </div>
   </div>
 
-  <!-- हमेशा चलती हुई ऊपर की सूचना पट्टी (Ticket alerts) -->
+  <!-- हमेशा चलती हुई ऊपर की सूचना पट्टी -->
   <div class="live-ticker-bar" id="liveTickerBar" title="पढ़ने के लिए छूकर रोकें">
     <span class="live-ticker-badge" id="liveTickerBadge">📢 सूचना</span>
     <div class="live-ticker-viewport">
@@ -1026,7 +1023,7 @@
   <!-- ऑफलाइन सूचना बैनर -->
   <div class="offline-banner" id="offlineBanner">📴 ऑफ़लाइन मोड: सेव्ड भाषा और डेटा चल रहा है</div>
 
-  <!-- घंटी (🔔) नोटिफिकेशन मोडल (Notifications शीट से अलग जानकारी) -->
+  <!-- घंटी (🔔) नोटिफिकेशन मोडल -->
   <div class="modal-overlay" id="notificationModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -1076,7 +1073,7 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v13.6
+      CROP & SABZI DOCTOR • v13.8
     </div>
   </div>
 
@@ -1143,9 +1140,14 @@
     <div class="story-caption-box" id="storyCaptionText"></div>
   </div>
 
+  <!-- इमेज प्रीव्यू मोडल -->
+  <div class="image-preview-modal" id="imagePreviewModal" onclick="closeImageModal()">
+    <button type="button" class="image-preview-close" onclick="event.stopPropagation(); closeImageModal()">✕</button>
+    <img id="fullScreenPreviewImg" class="image-preview-content" src="" alt="Preview" onclick="event.stopPropagation()">
+  </div>
+
   <!-- SCREEN 1: होम स्क्रीन -->
   <div id="screen-home" class="screen active">
-
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div style="font-size:13px; font-weight:bold; color:#1b5e20;" id="welcomeMsg">
         राम-राम, किसान भाई!
@@ -1246,7 +1248,6 @@
       <a href="https://play.google.com/store/apps" target="_blank" style="background:#2563eb; color:white; padding:8px 14px; border-radius:8px; font-size:12px; font-weight:bold; text-decoration:none;" id="txtRateBtn">रेट करें</a>
     </div>
 
-    <!-- Auto-Slide Promo Banner Carousel (Rate Us के नीचे) -->
     <div class="promo-banner-wrapper" id="promoBannerWrapper">
       <div class="promo-banner-track" id="promoBannerTrack"></div>
       <div class="promo-banner-dots" id="promoBannerDots"></div>
@@ -1367,7 +1368,7 @@
   <!-- SCREEN: फसल की A से Z पूरी जानकारी -->
   <div id="screen-atoz-detail" class="screen"><div id="atozDetailContainer"></div></div>
 
-  <!-- SCREEN: किसान चर्चा (KisanCharcha + Drive फोटो) -->
+  <!-- SCREEN: किसान चर्चा -->
   <div id="screen-farmer-discussion" class="screen">
     <div class="variety-card" style="border-left:5px solid #0284c7; padding: 16px; margin-bottom: 14px;">
       <div class="form-group"><input type="text" id="discussionAuthor" class="form-control" placeholder="किसान का नाम"></div>
@@ -1378,7 +1379,7 @@
     <div id="discussionPostsContainer"></div>
   </div>
 
-  <!-- SCREEN: बीज ऑर्डर ट्रैकिंग (SeedOrders) -->
+  <!-- SCREEN: बीज ऑर्डर ट्रैकिंग -->
   <div id="screen-track-order" class="screen">
     <div class="variety-card" style="border-left:5px solid #16a34a; padding:16px; margin-bottom:14px;">
       <h3 style="color:#1b5e20; font-size:16px; margin-bottom:6px;">📦 अपना बीज ऑर्डर ट्रैक करें</h3>
@@ -1628,7 +1629,7 @@
     <div id="cropsContainer"></div>
   </div>
 
-  <!-- SCREEN: चयनित फसल की किस्में सूची (2-कॉलम ग्रिड) -->
+  <!-- SCREEN: चयनित फसल की किस्में सूची -->
   <div id="screen-seeds" class="screen">
     <div id="varietiesContainer" class="seed-grid-2col"></div>
   </div>
@@ -1663,7 +1664,7 @@
     <div id="cropDiseasesContainer"></div>
   </div>
 
-  <!-- SCREEN: All Brands सूची (3-कॉलम ग्रिड) -->
+  <!-- SCREEN: All Brands सूची -->
   <div id="screen-companies" class="screen">
     <div id="companiesContainer" class="brand-grid-3col"></div>
   </div>
@@ -1675,16 +1676,16 @@
   </div>
 
   <!-- बॉटम नेविगेशन -->
-  <div class="bottom-nav">
-    <div class="nav-tab active" onclick="openScreen('screen-home', 'CROP & SABZI DOCTOR')"><span>🏠</span><span id="navHome">होम</span></div>
-    <div class="nav-tab" onclick="showAllCategoriesScreen()"><span>🌱</span><span id="navCrops">किस्में</span></div>
-    <div class="nav-tab" onclick="showScheduleCategoriesScreen()"><span>🗓️</span><span id="navSched">शेड्यूल</span></div>
-    <div class="nav-tab" onclick="showProtectionCategoriesScreen()"><span>🛡️</span><span id="navProt">सुरक्षा</span></div>
-    <div class="nav-tab" onclick="openAdvisorFormScreen()"><span>💬</span><span id="navHelp">सलाहकार</span></div>
+  <div class="bottom-nav" id="bottomNavBar">
+    <div class="nav-tab active" data-nav-screen="screen-home" onclick="openScreen('screen-home', 'CROP & SABZI DOCTOR')"><span>🏠</span><span id="navHome">होम</span></div>
+    <div class="nav-tab" data-nav-screen="screen-all-categories" onclick="showAllCategoriesScreen()"><span>🌱</span><span id="navCrops">किस्में</span></div>
+    <div class="nav-tab" data-nav-screen="screen-schedule-categories" onclick="showScheduleCategoriesScreen()"><span>🗓️</span><span id="navSched">शेड्यूल</span></div>
+    <div class="nav-tab" data-nav-screen="screen-protection-categories" onclick="showProtectionCategoriesScreen()"><span>🛡️</span><span id="navProt">सुरक्षा</span></div>
+    <div class="nav-tab" data-nav-screen="screen-advisor-form" onclick="openAdvisorFormScreen()"><span>💬</span><span id="navHelp">सलाहकार</span></div>
   </div>
 
   <script>
-    const APP_VERSION = '13.6';
+    const APP_VERSION = '13.8';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
 
@@ -1896,6 +1897,19 @@
       return JSON.stringify(String(str || '')).replace(/"/g, '&quot;');
     }
 
+    function syncBottomNavActive(screenId) {
+      const tabs = document.querySelectorAll('#bottomNavBar .nav-tab');
+      if (!tabs.length) return;
+      tabs.forEach(tab => {
+        const mapped = tab.getAttribute('data-nav-screen');
+        const isMatch = mapped === screenId ||
+          (mapped === 'screen-all-categories' && ['screen-crops', 'screen-seeds', 'screen-variety-detail', 'screen-companies', 'screen-company-crops'].includes(screenId)) ||
+          (mapped === 'screen-schedule-categories' && ['screen-schedule-crops', 'screen-crop-schedule'].includes(screenId)) ||
+          (mapped === 'screen-protection-categories' && ['screen-protection-crops', 'screen-crop-diseases'].includes(screenId));
+        tab.classList.toggle('active', isMatch);
+      });
+    }
+
     function syncBannerOffset() {
       const header = document.getElementById('mainAppHeader');
       const ticker = document.getElementById('liveTickerBar');
@@ -1931,7 +1945,6 @@
       });
     }
 
-    /* ऊपर की सूचना पट्टी केवल Ticket alerts शीट से अलग संदेश दिखाएगी */
     function updateTopTickerMessage(customMessage = '') {
       const textA = document.getElementById('liveTickerTextA');
       const textB = document.getElementById('liveTickerTextB');
@@ -1994,17 +2007,35 @@
         ? bannerRecords
         : FALLBACK_PROMO_BANNERS;
 
-      track.innerHTML = list.map((b, i) => {
+      track.innerHTML = '';
+      list.forEach((b, i) => {
         const safeImg = (b.image || '').trim().replace(/"/g, '&quot;');
         const fallbackImg = FALLBACK_PROMO_BANNERS[i % FALLBACK_PROMO_BANNERS.length].image.replace(/"/g, '&quot;');
         const clickJs = b.link && b.link.startsWith('http')
           ? `window.open(${escapeJsArg(b.link)}, '_blank')`
           : `openImageModal(${escapeJsArg(b.image)})`;
-        return `
-          <div class="promo-banner-slide" data-slide-idx="${i}" onclick="${clickJs}">
-            <img src="${safeImg}" alt="Banner ${i + 1}" loading="lazy" onerror="if(this.dataset.fbDone){this.closest('.promo-banner-slide').style.display='none';}else{this.dataset.fbDone='1';this.src='${fallbackImg}';}">
-          </div>`;
-      }).join('');
+
+        const slideDiv = document.createElement('div');
+        slideDiv.className = 'promo-banner-slide';
+        slideDiv.setAttribute('data-slide-idx', String(i));
+        slideDiv.setAttribute('onclick', clickJs);
+
+        const imgEl = document.createElement('img');
+        imgEl.src = safeImg;
+        imgEl.alt = `Banner ${i + 1}`;
+        imgEl.loading = 'lazy';
+        imgEl.onerror = function () {
+          if (this.dataset.fbDone) {
+            slideDiv.style.display = 'none';
+          } else {
+            this.dataset.fbDone = '1';
+            this.src = fallbackImg;
+          }
+        };
+
+        slideDiv.appendChild(imgEl);
+        track.appendChild(slideDiv);
+      });
 
       dotsWrap.innerHTML = list.length > 1
         ? list.map((_, i) => `
@@ -2013,6 +2044,7 @@
         : '';
 
       promoBannerIndex = 0;
+      track.scrollLeft = 0;
       setupPromoBannerControls(list.length);
       startPromoBannerAutoSlide(list.length);
     }
@@ -2028,20 +2060,21 @@
     function goToPromoBanner(idx) {
       const track = document.getElementById('promoBannerTrack');
       if (!track) return;
-      const slides = track.querySelectorAll('.promo-banner-slide');
+      const slides = Array.from(track.querySelectorAll('.promo-banner-slide')).filter(s => s.style.display !== 'none');
       if (!slides.length) return;
-      promoBannerIndex = (idx + slides.length) % slides.length;
+      promoBannerIndex = ((idx % slides.length) + slides.length) % slides.length;
       const targetSlide = slides[promoBannerIndex];
-      const offsetLeft = targetSlide.offsetLeft - (track.clientWidth - targetSlide.clientWidth) / 2;
+      const offsetLeft = targetSlide.offsetLeft - track.offsetLeft - (track.clientWidth - targetSlide.clientWidth) / 2;
       track.scrollTo({ left: Math.max(0, offsetLeft), behavior: 'smooth' });
       updatePromoBannerDots(promoBannerIndex);
     }
 
     function startPromoBannerAutoSlide(totalSlides) {
       clearInterval(promoBannerTimer);
+      promoBannerTimer = null;
       if (totalSlides <= 1) return;
       promoBannerTimer = setInterval(() => {
-        if (!promoBannerPaused) {
+        if (!promoBannerPaused && document.visibilityState === 'visible') {
           goToPromoBanner(promoBannerIndex + 1);
         }
       }, 3500);
@@ -2060,13 +2093,13 @@
       track.onmouseleave = () => { promoBannerPaused = false; };
 
       track.onscroll = () => {
-        const slides = track.querySelectorAll('.promo-banner-slide');
+        const slides = Array.from(track.querySelectorAll('.promo-banner-slide')).filter(s => s.style.display !== 'none');
         if (!slides.length) return;
         const centerX = track.scrollLeft + track.clientWidth / 2;
         let closestIdx = 0;
         let minDist = Infinity;
         slides.forEach((sl, idx) => {
-          const slCenter = sl.offsetLeft + sl.clientWidth / 2;
+          const slCenter = (sl.offsetLeft - track.offsetLeft) + sl.clientWidth / 2;
           const dist = Math.abs(centerX - slCenter);
           if (dist < minDist) {
             minDist = dist;
@@ -2367,7 +2400,7 @@
       box.innerHTML = `
         <div><b>🏢 कंपनी:</b> ${escapeHtml(v.company || '-')}</div>
         <div><b>${getCropEmoji(v.crop)} किस्म:</b> ${escapeHtml(v.variety || '-')} (${escapeHtml(v.crop || '-')})</div>
-        <div><b>📦 माप / पैकेट साइज:</b> ${escapeHtml(v.packSize || 'मानक पैकेट')}</div>
+        <div><b>📦 पैकेट वजन:</b> ${escapeHtml(v.packSize || '-')}</div>
         <div><b>💰 मूल्य:</b> ${pInfo.hasDiscount ? `<b>${escapeHtml(pInfo.displayFinalPriceText)}</b> <s style="color:#6b7280;">${escapeHtml(pInfo.displayPriceText)}</s> <span class="badge-discount">${escapeHtml(pInfo.discountLabel)}</span>` : `<b>${escapeHtml(pInfo.displayPriceText)}</b>`}</div>
         ${pInfo.savingsAmount > 0 ? `<div style="color:#15803d; font-weight:700;">🏷️ बचत मूल्य: ₹${pInfo.savingsAmount * qty}</div>` : ''}
         <div style="margin-top:4px; padding-top:4px; border-top:1px dashed #86efac;">${totalHtml}</div>
@@ -2414,7 +2447,7 @@
         ? `${selectedSeedPaymentMode} | UTR: ${utrNo}`
         : selectedSeedPaymentMode;
 
-      const itemsSummary = `${cleanExtraIdTokens(v.company || '-')} - ${cleanExtraIdTokens(v.crop || '-')} (${cleanExtraIdTokens(v.variety || '-')}) | ${cleanExtraIdTokens(v.packSize || 'मानक')} x ${qty} पैकेट | ${paymentDetailStr}`;
+      const itemsSummary = `${cleanExtraIdTokens(v.company || '-')} - ${cleanExtraIdTokens(v.crop || '-')} (${cleanExtraIdTokens(v.variety || '-')}) | पैकेट वजन: ${cleanExtraIdTokens(v.packSize || '-')} x ${qty} पैकेट | ${paymentDetailStr}`;
 
       const btn = document.getElementById('btnConfirmSeedOrder');
       const prevBtnText = btn ? btn.innerText : '';
@@ -2452,7 +2485,7 @@
         `🆔 *Order ID:* ${orderId}`,
         `🏢 *कंपनी:* ${cleanExtraIdTokens(v.company || '-')}`,
         `🌱 *फसल व किस्म:* ${cleanExtraIdTokens(v.crop || '-')} - ${cleanExtraIdTokens(v.variety || '-')}`,
-        `📦 *माप / पैकेट साइज:* ${cleanExtraIdTokens(v.packSize || 'मानक पैकेट')}`,
+        `📦 *पैकेट वजन:* ${cleanExtraIdTokens(v.packSize || '-')}`,
         `🔢 *संख्या:* ${qty} पैकेट`,
         totalLine,
         `💳 *पेमेंट मोड:* ${paymentDetailStr}`,
@@ -2615,17 +2648,17 @@
     function buildTileVisualHtml(url, fallbackEmoji, labelText) {
       const safeUrl = (url || '').trim();
       const safeLabel = escapeHtml(labelText || '');
+      const safeEmoji = escapeHtml(fallbackEmoji || '🌱');
       if (safeUrl.startsWith('http')) {
         const escapedAttr = safeUrl.replace(/"/g, '&quot;');
-        const safeEmoji = escapeHtml(fallbackEmoji || '🌱');
         return `
           <img
             src="${escapedAttr}"
             alt="${safeLabel}"
             loading="lazy"
-            onerror="this.outerHTML='<span style=&quot;font-size:32px;&quot;>${safeEmoji}</span>'">`;
+            onerror="const sp=document.createElement('span');sp.style.fontSize='32px';sp.textContent=${escapeJsArg(fallbackEmoji || '🌱')};this.replaceWith(sp);">`;
       }
-      return `<span style="font-size:32px;">${escapeHtml(fallbackEmoji || '🌱')}</span>`;
+      return `<span style="font-size:32px;">${safeEmoji}</span>`;
     }
 
     function renderCategoryGridInContainer(containerId, items) {
@@ -2887,9 +2920,9 @@
         lblLocState: "राज्य (State):", lblLocDistrict: "जिला (District):",
         lblLocCity: "शहर / गांव (City / Town):", lblLocPin: "पिनकोड (Pin Code):",
         btnSaveLocModal: "✅ स्थान सेव करें और आगे बढ़ें",
-        lblRate: "मूल्य", lblSavings: "बचत मूल्य", lblMeasure: "माप", lblAskWhatsApp: "WhatsApp पर पूछें",
-        lblCompany: "कंपनी", lblCrop: "फसल", lblSegment: "सेगमेंट", lblPackSize: "माप / पैकेट",
-        lblFeatures: "विशेषताएं", lblWeight: "वजन", lblMaturity: "पकने का समय", lblDisease: "रोग",
+        lblRate: "मूल्य", lblSavings: "बचत मूल्य", lblMeasure: "पैकेट वजन", lblAskWhatsApp: "WhatsApp पर पूछें",
+        lblCompany: "कंपनी", lblCrop: "फसल", lblSegment: "सेगमेंट", lblPackSize: "पैकेट वजन",
+        lblFeatures: "विशेषताएं", lblWeight: "पैकेट वजन", lblMaturity: "पकने का समय", lblDisease: "रोग",
         lblBuySeed: "खरीदे बीज", lblSaved: "सेव हुआ", lblRemove: "हटाएं", lblNoFav: "कोई पसंदीदा किस्म सेव नहीं है",
         lblSymptoms: "लक्षण", lblCure: "उपचार", lblTime: "समय", lblMed: "दवा", lblPurpose: "उद्देश्य",
         lblTech: "तकनीक", lblUse: "उपयोग", lblDose: "खुराक"
@@ -2941,9 +2974,9 @@
         lblLocState: "State:", lblLocDistrict: "District:",
         lblLocCity: "City / Village:", lblLocPin: "Pin Code:",
         btnSaveLocModal: "✅ Save Location & Continue",
-        lblRate: "Price", lblSavings: "Savings", lblMeasure: "Measure", lblAskWhatsApp: "Ask on WhatsApp",
-        lblCompany: "Company", lblCrop: "Crop", lblSegment: "Segment", lblPackSize: "Pack Size",
-        lblFeatures: "Features", lblWeight: "Weight", lblMaturity: "Maturity", lblDisease: "Disease",
+        lblRate: "Price", lblSavings: "Savings", lblMeasure: "Packet Weight", lblAskWhatsApp: "Ask on WhatsApp",
+        lblCompany: "Company", lblCrop: "Crop", lblSegment: "Segment", lblPackSize: "Packet Weight",
+        lblFeatures: "Features", lblWeight: "Packet Weight", lblMaturity: "Maturity", lblDisease: "Disease",
         lblBuySeed: "Buy Seeds", lblSaved: "Saved", lblRemove: "Remove", lblNoFav: "No favorite varieties saved",
         lblSymptoms: "Symptoms", lblCure: "Cure", lblTime: "Time", lblMed: "Medicine", lblPurpose: "Purpose",
         lblTech: "Technical", lblUse: "Usage", lblDose: "Dosage"
@@ -4474,7 +4507,6 @@
       }
     }
 
-    /* घंटी (🔔) नोटिफिकेशन केवल Notifications शीट से अलग जानकारी दिखाएगा */
     function renderNotificationsUI() {
       const notifContainer = document.getElementById('notificationListContent');
       if (!notifContainer) return;
@@ -4592,7 +4624,6 @@
           }
         }
 
-        /* घंटी (🔔) के लिए केवल Notifications शीट */
         if (csvNotif) {
           const parsedNotifs = parseCSV(csvNotif).slice(1).filter(c => c[0]).map(c => ({
             title: cleanExtraIdTokens(c[0]),
@@ -4602,7 +4633,6 @@
         }
         renderNotificationsUI();
 
-        /* ऊपर की चलती सूचना पट्टी के लिए केवल Ticket alerts शीट */
         if (csvTicketAlerts) {
           const parsedTickets = parseCSV(csvTicketAlerts).slice(1).filter(c => c[0]).map(c => ({
             title: cleanExtraIdTokens(c[0]),
@@ -4966,12 +4996,15 @@
       if (targetScreen) targetScreen.classList.add('active');
       document.getElementById('headerTitle').innerText = cleanExtraIdTokens(title || 'CROP & SABZI DOCTOR');
       document.getElementById('headerBack').style.display = screenId !== 'screen-home' ? 'inline-block' : 'none';
+      syncBottomNavActive(screenId);
 
       if (screenId !== 'screen-home') {
         const topItem = navHistory[navHistory.length - 1];
         if (!topItem || topItem.id !== screenId) {
           navHistory.push({ id: screenId, title: cleanExtraIdTokens(title || 'CROP & SABZI DOCTOR') });
         }
+      } else {
+        navHistory.splice(1);
       }
       window.scrollTo(0, 0);
       syncBannerOffset();
@@ -4989,6 +5022,7 @@
       if (prevEl) prevEl.classList.add('active');
       document.getElementById('headerTitle').innerText = cleanExtraIdTokens(prev.title || 'CROP & SABZI DOCTOR');
       document.getElementById('headerBack').style.display = prev.id !== 'screen-home' ? 'inline-block' : 'none';
+      syncBottomNavActive(prev.id);
       window.scrollTo(0, 0);
       syncBannerOffset();
     }
@@ -5275,6 +5309,7 @@
             ? (pInfo.hasDiscount ? `<b>₹${pInfo.finalUnitPrice}</b> <s style="color:#6b7280;">₹${pInfo.unitPrice}</s>` : `<b>₹${pInfo.unitPrice}</b>`)
             : `<b>${escapeHtml(v.price || t.lblAskWhatsApp)}</b>`;
           const carouselHtml = buildPhotoCarouselHtml(v.photos, `favCarousel_${fIdx}`);
+          const pktWeight = v.packSize || '-';
           container.innerHTML += `
             <div class="variety-card">
               ${carouselHtml}
@@ -5287,11 +5322,11 @@
               <div class="var-info-row">🏢 <b>${escapeHtml(t.lblCompany)}:</b> <span>${escapeHtml(v.company || '-')}</span></div>
               <div class="var-info-row">🌾 <b>${escapeHtml(t.lblCrop)}:</b> <span>${escapeHtml(v.crop || '-')}</span></div>
               <div class="var-info-row">🌱 <b>${escapeHtml(t.lblSegment)}:</b> <span>${escapeHtml(v.segment || '-')}</span></div>
-              <div class="var-info-row">📦 <b>${escapeHtml(t.lblPackSize)}:</b> <span>${escapeHtml(v.packSize || '-')}</span></div>
+              <div class="var-info-row">📦 <b>${escapeHtml(t.lblPackSize)}:</b> <span>${escapeHtml(pktWeight)}</span></div>
               <div class="var-info-row">💰 <b>${escapeHtml(t.lblRate)}:</b> <span>${rateVal}</span></div>
               ${pInfo.savingsAmount > 0 ? `<div class="var-info-row" style="color:#15803d; font-weight:700;">🏷️ <b>${escapeHtml(t.lblSavings)}:</b> <span>₹${pInfo.savingsAmount}</span></div>` : ''}
               <div class="var-info-row">⭐ <b>${escapeHtml(t.lblFeatures)}:</b> <span>${escapeHtml(v.features || '-')}</span></div>
-              <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(v.weight || '-')}</span></div>
+              <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(pktWeight)}</span></div>
               <div class="var-info-row">⏱️ <b>${escapeHtml(t.lblMaturity)}:</b> <span>${escapeHtml(v.maturity || '-')}</span></div>
               <div class="var-info-row">🛡️ <b>${escapeHtml(t.lblDisease)}:</b> <span>${escapeHtml(v.resistance || '-')}</span></div>
               <button class="btn-action" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; margin-top:10px;" onclick="toggleBookmark(${escapeJsArg(v.variety)}, this); showFavoritesScreen();">❌ ${escapeHtml(t.lblRemove)}</button>
@@ -5435,9 +5470,10 @@
         ? `<div class="product-savings-line">🏷️ <span>${escapeHtml(t.lblSavings)} ₹ ${pInfo.savingsAmount}</span></div>`
         : '';
 
-      const measureText = v.packSize || v.weight || '';
-      const measureBlockHtml = measureText
-        ? `<div class="product-measure-line">${escapeHtml(t.lblMeasure)} <span>${escapeHtml(measureText)}</span></div>`
+      /* पैकेट का वजन (packSize) प्राथमिकता से दिखाएं */
+      const packetWeightText = cleanExtraIdTokens(v.packSize || '');
+      const measureBlockHtml = packetWeightText
+        ? `<div class="product-measure-line">${escapeHtml(t.lblMeasure)} <span>${escapeHtml(packetWeightText)}</span></div>`
         : '';
 
       let moreVarietiesHtml = '';
@@ -5490,6 +5526,7 @@
       }
 
       const detailTitleText = cleanExtraIdTokens(v.variety || v.crop || 'वैरायटी विवरण');
+      const displayPacketWeight = packetWeightText || '-';
 
       document.getElementById('varietyDetailContainer').innerHTML = `
         <div class="product-detail-card">
@@ -5513,7 +5550,7 @@
           <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #e5e7eb;">
             <div class="var-info-row">🌱 <b>${escapeHtml(t.lblSegment)}:</b> <span>${escapeHtml(v.segment || '-')}</span></div>
             <div class="var-info-row">⭐ <b>${escapeHtml(t.lblFeatures)}:</b> <span>${escapeHtml(v.features || '-')}</span></div>
-            <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(v.weight || '-')}</span></div>
+            <div class="var-info-row">⚖️ <b>${escapeHtml(t.lblWeight)}:</b> <span>${escapeHtml(displayPacketWeight)}</span></div>
             <div class="var-info-row">⏱️ <b>${escapeHtml(t.lblMaturity)}:</b> <span>${escapeHtml(v.maturity || '-')}</span></div>
             <div class="var-info-row">🛡️ <b>${escapeHtml(t.lblDisease)}:</b> <span>${escapeHtml(v.resistance || '-')}</span></div>
           </div>
@@ -5674,7 +5711,7 @@
         const cleanName = cleanExtraIdTokens(item.origComp || '');
         const logoUrl = companyPhotoMap[cleanName] || companyPhotoMap[cleanName.toLowerCase()] || '';
         const logoHtml = (logoUrl && logoUrl.startsWith('http'))
-          ? `<img src="${logoUrl.trim().replace(/"/g, '&quot;')}" alt="${escapeHtml(item.displayComp)}" loading="lazy" onerror="this.outerHTML='<span style=&quot;font-size:26px;&quot;>🏢</span>'">`
+          ? `<img src="${logoUrl.trim().replace(/"/g, '&quot;')}" alt="${escapeHtml(item.displayComp)}" loading="lazy" onerror="const sp=document.createElement('span');sp.style.fontSize='26px';sp.textContent='🏢';this.replaceWith(sp);">`
           : `<span style="font-size:26px;">🏢</span>`;
 
         container.innerHTML += `
@@ -6593,12 +6630,5 @@
       });
     }
   </script>
-
-  <!-- इमेज प्रीव्यू मोडल -->
-  <div class="image-preview-modal" id="imagePreviewModal" onclick="closeImageModal()">
-    <button class="image-preview-close" onclick="closeImageModal()">✕</button>
-    <img id="fullScreenPreviewImg" class="image-preview-content" src="" alt="Preview">
-  </div>
-
 </body>
 </html>
