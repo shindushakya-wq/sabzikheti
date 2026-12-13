@@ -66,12 +66,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    html, body { max-width: 100%; overflow-x: hidden; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: #f0fdf4; color: #1f2937; padding-bottom: 135px; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+    body { background-color: #f0fdf4; color: #1f2937; padding-bottom: 145px; transition: background 0.3s, color 0.3s; }
 
     .app-toast {
       position: fixed;
-      bottom: 180px;
+      bottom: 185px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #111827;
@@ -93,7 +94,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* हमेशा चलती हुई ऊपर की सूचना पट्टी (Ticket alerts) */
     .live-ticker-bar {
       position: sticky;
       top: 56px;
@@ -250,15 +250,33 @@
     body.dark-mode #aiUserChatInput { background-color: #1e2937; color: #f8fafc; border-color: #334155; }
     body.dark-mode #aiUserChatInput::placeholder { color: #94a3b8; }
 
+    body.dark-mode .modal-header h3 { color: #86efac !important; }
+    body.dark-mode .modal-close,
+    body.dark-mode .drawer-close { color: #f8fafc !important; }
+    body.dark-mode .detail-price-label,
+    body.dark-mode .detail-pack-line,
+    body.dark-mode .var-info-row,
+    body.dark-mode .var-info-row b,
+    body.dark-mode .var-title,
+    body.dark-mode .seed-grid-title { color: #f8fafc !important; }
+    body.dark-mode .seed-grid-company { color: #cbd5e1 !important; }
+    body.dark-mode .detail-pack-pill { background-color: #1e3a8a; color: #bfdbfe; border-color: #3b82f6; }
+    body.dark-mode .promo-banner-slide { background-color: #1e2937; border-color: #334155; }
+    body.dark-mode .ai-assistant-box h4 { color: #86efac !important; }
+    body.dark-mode .ai-assistant-box p { color: #cbd5e1 !important; }
+    body.dark-mode .seed-order-summary { background-color: #143322; border-color: #166534; color: #f0fdf4; }
+    body.dark-mode .payment-mode-btn { background-color: #0f172a; color: #e2e8f0; border-color: #475569; }
+    body.dark-mode .payment-mode-btn.active { background-color: #14532d; color: #bbf7d0; border-color: #22c55e; }
+
     body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
     body.dark-mode p, body.dark-mode span, body.dark-mode label,
     body.dark-mode b, body.dark-mode strong, body.dark-mode div { color: inherit; }
 
-    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card, .brand-grid-card {
+    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .scroll-top-btn, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card, .brand-grid-card {
       transition: transform 0.1s ease, opacity 0.1s ease;
       cursor: pointer;
     }
-    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active, .visual-tile-card:active, .brand-grid-card:active {
+    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .scroll-top-btn:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active, .visual-tile-card:active, .brand-grid-card:active {
       transform: scale(0.97);
       opacity: 0.9;
     }
@@ -289,7 +307,6 @@
       margin-bottom: 14px;
     }
 
-    /* All Brands 3-कॉलम ग्रिड (कम लंबाई और स्पष्ट लोगो) */
     .brand-grid-3col {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -447,7 +464,6 @@
     .seed-grid-pack-row { font-size: 11px; font-weight: 700; color: #374151; margin-bottom: 7px; }
     .seed-grid-buy-btn { width: 100%; background: #4d7c0f; color: #ffffff; border: none; border-radius: 8px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; text-align: center; letter-spacing: 0.2px; }
 
-    /* वैरायटी विवरण कार्ड में बचत व पैकेट वजन बॉक्स */
     .detail-price-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin: 10px 0 12px; }
     body.dark-mode .detail-price-card { background: #162030; border-color: #334155; }
     .detail-price-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -468,7 +484,6 @@
     .var-carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; padding: 0; transition: transform 0.2s ease, background-color 0.2s ease; }
     .var-carousel-dot.active { background: #15803d; transform: scale(1.25); }
 
-    /* MyJio जैसा Auto-Slide बैनर कैरोसेल (Rate Us के नीचे) */
     .promo-banner-wrapper {
       margin-bottom: 15px;
       position: relative;
@@ -629,6 +644,41 @@
     .link-yt { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
     .link-fb { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
 
+    .farm-footer-scene {
+      margin-top: 14px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 55%, #86efac 100%);
+      border: 1.5px solid #86efac;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      padding: 12px 10px 8px;
+    }
+
+    .farm-footer-caption {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #14532d;
+      margin-bottom: 6px;
+    }
+
+    .farm-footer-svg {
+      width: 100%;
+      height: 150px;
+      display: block;
+    }
+
+    body.dark-mode .farm-footer-scene {
+      background: linear-gradient(180deg, #143322 0%, #0f291e 100%);
+      border-color: #166534;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    body.dark-mode .farm-footer-caption {
+      color: #86efac;
+    }
+
     @keyframes pulseFab {
       0% { transform: scale(1); box-shadow: 0 4px 14px rgba(5, 150, 105, 0.45); }
       50% { transform: scale(1.06); box-shadow: 0 6px 20px rgba(5, 150, 105, 0.7); }
@@ -636,6 +686,42 @@
     }
 
     .fab-solution { position: fixed; right: 16px; bottom: 128px; background: #059669; color: white; border: none; border-radius: 30px; padding: 12px 18px; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; z-index: 1001; animation: pulseFab 2s infinite ease-in-out; }
+
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 184px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1b5e20;
+      color: #ffffff;
+      border: 2px solid #86efac;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1002;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    body.dark-mode .scroll-top-btn {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #bbf7d0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    }
 
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
     .modal-overlay.active { display: flex; }
@@ -888,7 +974,7 @@
 
       <div style="margin-bottom:12px;">
         <button type="button" class="btn-gmail" onclick="signInWithGmailFirebase()" id="txtGmailBtn">
-          <span>G</span>
+          <span style="font-weight:900; color:#ea4335;">G</span>
           <span>Gmail से लॉगिन करें (Google)</span>
         </button>
         <p style="font-size:11px; color:#6b7280; text-align:center; margin-top:6px;" id="txtLoginPolicyNote">
@@ -1009,9 +1095,12 @@
     </ul>
 
     <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">
-      CROP & SABZI DOCTOR • v13.9
+      CROP & SABZI DOCTOR • v14.0
     </div>
   </div>
+
+  <!-- ऊपर जाने का तीर बटन -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" onclick="scrollPageToTop()" aria-label="ऊपर जाएं" title="ऊपर जाएं">↑</button>
 
   <!-- तुरंत समाधान फ्लोटिंग बटन -->
   <button class="fab-solution" onclick="openSolutionModal()">
@@ -1200,6 +1289,51 @@
         <a href="https://www.facebook.com/share/19joE3v9ib/" target="_blank" class="social-link link-fb"><span>🌐</span> Facebook</a>
       </div>
     </div>
+
+    <!-- खेती करते किसान इलस्ट्रेशन सेक्शन -->
+    <div class="farm-footer-scene" id="farmFooterScene">
+      <div class="farm-footer-caption" id="txtFarmFooterCaption">🌱 खुशहाल किसान • समृद्ध फसल</div>
+      <svg class="farm-footer-svg" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="किसान खेती करते हुए">
+        <rect x="0" y="108" width="420" height="42" rx="10" fill="#4d7c0f" opacity="0.28"/>
+        <ellipse cx="210" cy="116" rx="195" ry="12" fill="#15803d" opacity="0.22"/>
+
+        <circle cx="118" cy="46" r="11" fill="#f5cba7"/>
+        <path d="M107 44 Q118 32 129 44 Q126 37 118 37 Q110 37 107 44 Z" fill="#1e293b"/>
+        <circle cx="118" cy="47" r="1.4" fill="#1e293b"/>
+        <path d="M104 59 Q118 54 132 59 L136 96 L100 96 Z" fill="#eab308"/>
+        <path d="M102 88 L138 88 L144 112 L96 112 Z" fill="#15803d"/>
+        <path d="M128 66 Q142 74 148 82" stroke="#f5cba7" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+        <path d="M128 94 L176 94 L170 116 L134 116 Z" fill="#d97706"/>
+        <circle cx="140" cy="91" r="6" fill="#ef4444"/>
+        <circle cx="152" cy="89" r="6.5" fill="#dc2626"/>
+        <circle cx="164" cy="91" r="6" fill="#ef4444"/>
+        <circle cx="146" cy="85" r="5.5" fill="#f87171"/>
+
+        <rect x="188" y="88" width="24" height="22" rx="4" fill="#16a34a"/>
+        <path d="M212 96 L225 86 L228 90 L214 102 Z" fill="#15803d"/>
+        <path d="M192 88 Q200 76 208 88" stroke="#15803d" stroke-width="3.5" fill="none"/>
+
+        <line x1="252" y1="112" x2="252" y2="72" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="244" cy="84" rx="8" ry="4" fill="#22c55e"/>
+        <ellipse cx="260" cy="78" rx="8" ry="4" fill="#22c55e"/>
+        <ellipse cx="246" cy="96" rx="8" ry="4" fill="#16a34a"/>
+
+        <line x1="278" y1="112" x2="278" y2="66" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="270" cy="80" rx="8" ry="4" fill="#22c55e"/>
+        <ellipse cx="286" cy="74" rx="8" ry="4" fill="#22c55e"/>
+        <ellipse cx="272" cy="94" rx="8" ry="4" fill="#16a34a"/>
+
+        <circle cx="326" cy="38" r="11" fill="#f5cba7"/>
+        <ellipse cx="326" cy="30" rx="18" ry="4.5" fill="#ca8a04"/>
+        <path d="M315 30 Q326 18 337 30 Z" fill="#eab308"/>
+        <path d="M312 51 Q326 47 340 51 L343 88 L309 88 Z" fill="#4ade80"/>
+        <rect x="313" y="88" width="10" height="28" rx="3" fill="#e2e8f0"/>
+        <rect x="329" y="88" width="10" height="28" rx="3" fill="#e2e8f0"/>
+        <line x1="308" y1="64" x2="292" y2="96" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M286 96 L298 96 L292 106 Z" fill="#94a3b8"/>
+      </svg>
+    </div>
   </div>
 
   <!-- SCREEN: सलाहकार फॉर्म स्क्रीन -->
@@ -1300,7 +1434,7 @@
   <!-- SCREEN: फसल की A से Z पूरी जानकारी -->
   <div id="screen-atoz-detail" class="screen"><div id="atozDetailContainer"></div></div>
 
-  <!-- SCREEN: किसान चर्चा (KisanCharcha + Drive फोटो) -->
+  <!-- SCREEN: किसान चर्चा -->
   <div id="screen-farmer-discussion" class="screen">
     <div class="variety-card" style="border-left:5px solid #0284c7; padding: 16px; margin-bottom: 14px;">
       <div class="form-group"><input type="text" id="discussionAuthor" class="form-control" placeholder="किसान का नाम"></div>
@@ -1311,7 +1445,7 @@
     <div id="discussionPostsContainer"></div>
   </div>
 
-  <!-- SCREEN: बीज ऑर्डर ट्रैकिंग (SeedOrders) -->
+  <!-- SCREEN: बीज ऑर्डर ट्रैकिंग -->
   <div id="screen-track-order" class="screen">
     <div class="variety-card" style="border-left:5px solid #16a34a; padding:16px; margin-bottom:14px;">
       <h3 style="color:#1b5e20; font-size:16px; margin-bottom:6px;">📦 अपना बीज ऑर्डर ट्रैक करें</h3>
@@ -1616,8 +1750,14 @@
     <div class="nav-tab" onclick="openAdvisorFormScreen()"><span>💬</span><span id="navHelp">सलाहकार</span></div>
   </div>
 
+  <!-- इमेज प्रीव्यू मोडल -->
+  <div class="image-preview-modal" id="imagePreviewModal" onclick="closeImageModal()">
+    <button class="image-preview-close" onclick="closeImageModal()">✕</button>
+    <img id="fullScreenPreviewImg" class="image-preview-content" src="" alt="Preview">
+  </div>
+
   <script>
-    const APP_VERSION = '13.9';
+    const APP_VERSION = '14.0';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
     const SEEN_NOTIFICATIONS_KEY = 'seen_bell_notifications_sig_v1';
@@ -1796,6 +1936,27 @@
       pa: 'pa-IN', bn: 'bn-IN', te: 'te-IN', ta: 'ta-IN'
     };
 
+    function scrollPageToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateScrollTopVisibility() {
+      const btn = document.getElementById('scrollTopBtn');
+      if (!btn) return;
+      const threshold = 260;
+      const isModalOpen = Boolean(
+        document.querySelector('.modal-overlay.active, .login-modal-overlay.active, .story-fullscreen-modal.active, .image-preview-modal.active')
+      );
+      if (window.scrollY > threshold && !isModalOpen) {
+        btn.classList.add('show');
+      } else {
+        btn.classList.remove('show');
+      }
+    }
+
+    window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
+    window.addEventListener('resize', updateScrollTopVisibility, { passive: true });
+
     function cleanExtraIdTokens(text) {
       if (!text || typeof text !== 'string') return text || '';
       return text
@@ -1909,7 +2070,6 @@
       return list.map(n => `${cleanExtraIdTokens(n.title || '')}::${cleanExtraIdTokens(n.desc || '')}`).join('||');
     }
 
-    /* ऊपर चलने वाली सूचना पट्टी — केवल Ticket alerts शीट से */
     function updateTopTickerMessage(customMessage = '') {
       const textA = document.getElementById('liveTickerTextA');
       const textB = document.getElementById('liveTickerTextB');
@@ -1952,7 +2112,6 @@
       }
     }
 
-    /* घंटी नोटिफिकेशन बैज — केवल नई / अनदेखी Notifications की संख्या व लाल रंग */
     function syncBellBadgeCount() {
       const badge = document.getElementById('notifBadge');
       const wrapper = document.getElementById('bellWrapper');
@@ -2179,6 +2338,7 @@
       document.getElementById('onboardPinInput').value = savedPin;
 
       document.getElementById('onboardingLocationModal').classList.add('active');
+      updateScrollTopVisibility();
 
       if (!savedState && !savedDistrict && !savedCity && navigator.onLine) {
         autoFillLocationFromGps(false);
@@ -2259,6 +2419,7 @@
       userCurrentCity = districtVal || cityVal || stateVal;
       cachedMandiData = null;
       document.getElementById('onboardingLocationModal').classList.remove('active');
+      updateScrollTopVisibility();
       updateProfileUI();
       fetchLiveWeather();
       if (document.getElementById('screen-mandi-bhav').classList.contains('active')) {
@@ -2345,11 +2506,13 @@
 
       updateSeedOrderSummary();
       document.getElementById('seedOrderModal').classList.add('active');
+      updateScrollTopVisibility();
     }
 
     function closeSeedOrderModal() {
       document.getElementById('seedOrderModal').classList.remove('active');
       activeSeedOrderItem = null;
+      updateScrollTopVisibility();
     }
 
     function selectSeedPaymentMode(mode) {
@@ -2862,6 +3025,7 @@
         gDisc: "किसान चर्चा", gAdv: "सलाहकार", gComp: "All Brands", gChem: "दवाइयाँ Chemicals", gServ: "Other सेवाएं",
         txtPlaySub: "हमें प्ले स्टोर पर रेट करें और ऐप शेयर करें।", txtRateBtn: "रेट करें",
         txtVideoHead: "📺 ताज़ा कृषि वीडियो व रील्स", txtSeeAll: "सभी देखें >", txtSocialHead: "हमारे साथ सोशल मीडिया पर जुड़ें",
+        farmFooterCaption: "🌱 खुशहाल किसान • समृद्ध फसल",
         fabText: "तुरंत समाधान", navHome: "होम", navCrops: "किस्में", navSched: "शेड्यूल", navProt: "सुरक्षा", navHelp: "सलाहकार",
         cropsTitle: "सभी किस्में", protTitle: "फसल सुरक्षा", schedTitle: "स्प्रे शेड्यूल", compTitle: "All Brands",
         chemTitle: "दवाइयाँ Chemicals", mandiTitle: "मंडी भाव", weatherTitle: "मौसम", profileTitle: "किसान प्रोफाइल",
@@ -2915,6 +3079,7 @@
         gDisc: "Farmer Discussion", gAdv: "Advisor", gComp: "All Brands", gChem: "Chemicals & Medicines", gServ: "Other Services",
         txtPlaySub: "Rate us on Play Store and share app.", txtRateBtn: "Rate Us",
         txtVideoHead: "📺 Latest Agri Videos & Reels", txtSeeAll: "See All >", txtSocialHead: "Connect with us on Social Media",
+        farmFooterCaption: "🌱 Happy Farmer • Prosperous Harvest",
         fabText: "Instant Solution", navHome: "Home", navCrops: "Varieties", navSched: "Schedule", navProt: "Protection", navHelp: "Advisor",
         cropsTitle: "All Varieties", protTitle: "Crop Protection", schedTitle: "Spray Schedule", compTitle: "All Brands",
         chemTitle: "Chemicals", mandiTitle: "Mandi Prices", weatherTitle: "Weather", profileTitle: "Farmer Profile",
@@ -3468,6 +3633,7 @@
       setText('txtVideoHead', t.txtVideoHead);
       setText('txtSeeAll', t.txtSeeAll);
       setText('txtSocialHead', t.txtSocialHead);
+      setText('txtFarmFooterCaption', t.farmFooterCaption || '🌱 खुशहाल किसान • समृद्ध फसल');
       setText('fabText', t.fabText);
       setText('navHome', t.navHome);
       setText('navCrops', t.navCrops);
@@ -3502,7 +3668,7 @@
       setText('txtLoginSub', t.txtLoginSub);
       const gmailBtnEl = document.getElementById('txtGmailBtn');
       if (gmailBtnEl && t.txtGmailBtn) {
-        gmailBtnEl.innerHTML = `<span>G</span><span>${escapeHtml(t.txtGmailBtn)}</span>`;
+        gmailBtnEl.innerHTML = `<span style="font-weight:900; color:#ea4335;">G</span><span>${escapeHtml(t.txtGmailBtn)}</span>`;
       }
       setText('txtLoginPolicyNote', t.txtLoginPolicyNote);
       setText('txtSkipLogin', t.txtSkipLogin);
@@ -3599,6 +3765,7 @@
       localStorage.setItem('app_lang', currentLang);
       document.documentElement.lang = currentLang;
       document.getElementById('languageSelectModal').classList.remove('active');
+      updateScrollTopVisibility();
 
       showLoader();
       await translateUIBundleToCurrentLang();
@@ -3623,6 +3790,7 @@
       if (!localStorage.getItem('is_logged_in')) {
         populateLoginFormFromStorage();
         document.getElementById('loginScreenModal').classList.add('active');
+        updateScrollTopVisibility();
       } else {
         openOnboardingLocationModal(false);
       }
@@ -3631,6 +3799,7 @@
 
     function toggleAppLanguage() {
       document.getElementById('languageSelectModal').classList.add('active');
+      updateScrollTopVisibility();
     }
 
     function speakAiAnswer(text) {
@@ -4500,7 +4669,6 @@
       }
     }
 
-    /* घंटी मोडल — केवल Notifications शीट की सूचनाएं */
     function renderNotificationsUI() {
       const notifContainer = document.getElementById('notificationListContent');
       if (!notifContainer) return;
@@ -4620,7 +4788,6 @@
           }
         }
 
-        /* Ticket alerts -> केवल सूचना पट्टी के लिए */
         if (csvTicketAlerts) {
           tickerAlertsList = parseAlertRowsFromCSV(csvTicketAlerts);
         } else {
@@ -4628,7 +4795,6 @@
         }
         updateTopTickerMessage();
 
-        /* Notifications -> केवल घंटी नोटिफिकेशन के लिए */
         if (csvNotif) {
           notificationsList = parseAlertRowsFromCSV(csvNotif);
         } else {
@@ -4835,6 +5001,7 @@
       }
 
       modal.classList.add('active');
+      updateScrollTopVisibility();
     }
 
     function closeStoryPlayer() {
@@ -4844,6 +5011,7 @@
       const barEl = document.getElementById('storyProgressBar');
       if (barEl) barEl.style.width = '0%';
       document.getElementById('storyPlayerModal').classList.remove('active');
+      updateScrollTopVisibility();
     }
 
     function getWeatherCodeIconAndDesc(code, isNight) {
@@ -4999,6 +5167,7 @@
         }
       }
       window.scrollTo(0, 0);
+      updateScrollTopVisibility();
       syncBannerOffset();
       initAndShowCapacitorBannerAd();
     }
@@ -5015,6 +5184,7 @@
       document.getElementById('headerTitle').innerText = cleanExtraIdTokens(prev.title || 'CROP & SABZI DOCTOR');
       document.getElementById('headerBack').style.display = prev.id !== 'screen-home' ? 'inline-block' : 'none';
       window.scrollTo(0, 0);
+      updateScrollTopVisibility();
       syncBannerOffset();
     }
 
@@ -5917,6 +6087,7 @@
       if (navigator.onLine) {
         populateLoginFormFromStorage();
         document.getElementById('loginScreenModal').classList.add('active');
+        updateScrollTopVisibility();
       }
     }
 
@@ -6059,12 +6230,14 @@
       updateProfileUI();
       fetchLiveWeather();
       document.getElementById('loginScreenModal').classList.remove('active');
+      updateScrollTopVisibility();
       showToast('जानकारी सेव हो गई है');
     }
 
     function skipLogin() {
       localStorage.setItem('is_logged_in', 'skipped');
       document.getElementById('loginScreenModal').classList.remove('active');
+      updateScrollTopVisibility();
       openOnboardingLocationModal(false);
     }
 
@@ -6079,7 +6252,10 @@
       } catch (err) {}
     }
 
-    function openSolutionModal() { document.getElementById('solutionModal').classList.add('active'); }
+    function openSolutionModal() {
+      document.getElementById('solutionModal').classList.add('active');
+      updateScrollTopVisibility();
+    }
     function closeSolutionModal() {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.getElementById('solutionModal').classList.remove('active');
@@ -6087,6 +6263,7 @@
       document.getElementById('btnDiagnose').style.display = 'none';
       document.getElementById('docResultCard').style.display = 'none';
       base64ImageRaw = "";
+      updateScrollTopVisibility();
     }
 
     function handleImage(input) {
@@ -6483,8 +6660,12 @@
     function openImageModal(url) {
       document.getElementById('fullScreenPreviewImg').src = url;
       document.getElementById('imagePreviewModal').classList.add('active');
+      updateScrollTopVisibility();
     }
-    function closeImageModal() { document.getElementById('imagePreviewModal').classList.remove('active'); }
+    function closeImageModal() {
+      document.getElementById('imagePreviewModal').classList.remove('active');
+      updateScrollTopVisibility();
+    }
 
     function openNotificationModal() {
       const currentSig = getNotificationsSignature(notificationsList);
@@ -6495,6 +6676,7 @@
       }
       renderNotificationsUI();
       document.getElementById('notificationModal').classList.add('active');
+      updateScrollTopVisibility();
     }
 
     function updateProfileUI() {
@@ -6524,7 +6706,10 @@
 
     function openDrawer() { document.getElementById('drawerOverlay').classList.add('active'); document.getElementById('drawerContent').classList.add('active'); }
     function closeDrawer() { document.getElementById('drawerOverlay').classList.remove('active'); document.getElementById('drawerContent').classList.remove('active'); }
-    function closeNotificationModal() { document.getElementById('notificationModal').classList.remove('active'); }
+    function closeNotificationModal() {
+      document.getElementById('notificationModal').classList.remove('active');
+      updateScrollTopVisibility();
+    }
 
     window.addEventListener('resize', syncBannerOffset);
     window.addEventListener('online', () => {
@@ -6576,10 +6761,12 @@
       fetchLiveWeather();
       calculateCropSchedule();
       renderPromoBanners();
+      updateScrollTopVisibility();
 
       const savedLang = localStorage.getItem('app_lang');
       if (!savedLang || !ALLOWED_LANGUAGES.includes(savedLang)) {
         document.getElementById('languageSelectModal').classList.add('active');
+        updateScrollTopVisibility();
       } else {
         currentLang = savedLang;
         document.documentElement.lang = currentLang;
@@ -6588,6 +6775,7 @@
         if (!localStorage.getItem('is_logged_in') && navigator.onLine) {
           populateLoginFormFromStorage();
           document.getElementById('loginScreenModal').classList.add('active');
+          updateScrollTopVisibility();
         } else {
           openOnboardingLocationModal(false);
         }
@@ -6605,12 +6793,5 @@
       });
     }
   </script>
-
-  <!-- इमेज प्रीव्यू मोडल -->
-  <div class="image-preview-modal" id="imagePreviewModal" onclick="closeImageModal()">
-    <button class="image-preview-close" onclick="closeImageModal()">✕</button>
-    <img id="fullScreenPreviewImg" class="image-preview-content" src="" alt="Preview">
-  </div>
-
 </body>
 </html>
