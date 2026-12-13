@@ -644,15 +644,16 @@
     .link-yt { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
     .link-fb { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
 
+    /* फुल-विड्थ फ़ोटो सेक्शन */
     .farm-footer-scene {
       margin-top: 14px;
       margin-bottom: 12px;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      background: linear-gradient(180deg, #f3f8f4 0%, #dcfce7 58%, #bbf7d0 100%);
-      border: 1.5px solid #86efac;
-      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.1);
-      padding: 12px 12px 10px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      padding: 0;
     }
 
     .farm-footer-caption {
@@ -660,8 +661,8 @@
       font-size: 13px;
       font-weight: 800;
       color: #14532d;
-      margin-bottom: 8px;
-      letter-spacing: 0.2px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.72);
     }
 
     .farm-footer-img {
@@ -669,18 +670,19 @@
       width: 100%;
       max-width: 100%;
       height: auto;
-      border-radius: 12px;
-      object-fit: contain;
+      border-radius: 0;
+      object-fit: cover;
     }
 
     body.dark-mode .farm-footer-scene {
-      background: linear-gradient(180deg, #172536 0%, #112a20 65%, #0d2119 100%);
-      border-color: #166534;
+      background: #1e293b;
+      border-color: #334155;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     body.dark-mode .farm-footer-caption {
       color: #86efac;
+      background: rgba(15, 23, 42, 0.75);
     }
 
     @keyframes pulseFab {
@@ -1294,7 +1296,7 @@
       </div>
     </div>
 
-    <!-- गूगल शीट से आने वाली किसान + ट्रैक्टर + खेत फ़ोटो सेक्शन -->
+    <!-- गूगल शीट से आने वाली फुल-विड्थ फ़ोटो सेक्शन -->
     <div class="farm-footer-scene" id="farmFooterScene">
       <div class="farm-footer-caption" id="txtFarmFooterCaption">🌾 खुशहाल किसान • समृद्ध फसल</div>
       <img
