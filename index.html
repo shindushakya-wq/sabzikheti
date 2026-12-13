@@ -68,7 +68,7 @@
 
     html, body { max-width: 100%; overflow-x: hidden; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: #f0fdf4; color: #1f2937; padding-bottom: 145px; transition: background 0.3s, color 0.3s; }
+    body { background-color: #f0fdf4; color: #1f2937; padding-bottom: 58px; transition: background 0.3s, color 0.3s; }
 
     .app-toast {
       position: fixed;
@@ -644,15 +644,17 @@
     .link-yt { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
     .link-fb { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
 
-    /* फुल-विड्थ फ़ोटो सेक्शन */
+    /* किनारे से किनारे और नीचे तक पूरी चौड़ाई वाला फ़ोटो सेक्शन */
     .farm-footer-scene {
       margin-top: 14px;
-      margin-bottom: 12px;
-      border-radius: 16px;
+      margin-left: -14px;
+      margin-right: -14px;
+      margin-bottom: 0;
+      border-radius: 0;
       overflow: hidden;
       background: #dcfce7;
-      border: 1px solid #86efac;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      border-top: 1px solid #86efac;
+      box-shadow: none;
       padding: 0;
     }
 
@@ -662,7 +664,7 @@
       font-weight: 800;
       color: #14532d;
       padding: 8px 10px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
     }
 
     .farm-footer-img {
@@ -676,13 +678,13 @@
 
     body.dark-mode .farm-footer-scene {
       background: #1e293b;
-      border-color: #334155;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      border-top-color: #334155;
+      box-shadow: none;
     }
 
     body.dark-mode .farm-footer-caption {
       color: #86efac;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.8);
     }
 
     @keyframes pulseFab {
@@ -691,12 +693,12 @@
       100% { transform: scale(1); box-shadow: 0 4px 14px rgba(5, 150, 105, 0.45); }
     }
 
-    .fab-solution { position: fixed; right: 16px; bottom: 128px; background: #059669; color: white; border: none; border-radius: 30px; padding: 12px 18px; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; z-index: 1001; animation: pulseFab 2s infinite ease-in-out; }
+    .fab-solution { position: fixed; right: 16px; bottom: 72px; background: #059669; color: white; border: none; border-radius: 30px; padding: 12px 18px; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; z-index: 1001; animation: pulseFab 2s infinite ease-in-out; }
 
     .scroll-top-btn {
       position: fixed;
       right: 16px;
-      bottom: 184px;
+      bottom: 128px;
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -1296,7 +1298,7 @@
       </div>
     </div>
 
-    <!-- गूगल शीट से आने वाली फुल-विड्थ फ़ोटो सेक्शन -->
+    <!-- किनारे से किनारे और नीचे तक पूरी चौड़ाई वाला फ़ोटो सेक्शन -->
     <div class="farm-footer-scene" id="farmFooterScene">
       <div class="farm-footer-caption" id="txtFarmFooterCaption">🌾 खुशहाल किसान • समृद्ध फसल</div>
       <img
