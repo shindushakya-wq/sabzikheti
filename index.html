@@ -664,11 +664,13 @@
       letter-spacing: 0.2px;
     }
 
-    .farm-footer-svg {
-      width: 100%;
-      height: 185px;
+    .farm-footer-img {
       display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
       border-radius: 12px;
+      object-fit: contain;
     }
 
     body.dark-mode .farm-footer-scene {
@@ -1292,82 +1294,18 @@
       </div>
     </div>
 
-    <!-- खेत, ट्रैक्टर और किसान इलस्ट्रेशन सेक्शन -->
+    <!-- गूगल शीट से आने वाली किसान + ट्रैक्टर + खेत फ़ोटो सेक्शन -->
     <div class="farm-footer-scene" id="farmFooterScene">
       <div class="farm-footer-caption" id="txtFarmFooterCaption">🌾 खुशहाल किसान • समृद्ध फसल</div>
-      <svg class="farm-footer-svg" viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="खेत, ट्रैक्टर और किसान">
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e0f2fe"/>
-            <stop offset="65%" stop-color="#f0fdf4"/>
-            <stop offset="100%" stop-color="#dcfce7"/>
-          </linearGradient>
-          <linearGradient id="fieldGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4ade80"/>
-            <stop offset="55%" stop-color="#22c55e"/>
-            <stop offset="100%" stop-color="#15803d"/>
-          </linearGradient>
-          <linearGradient id="tractorBodyGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#22c55e"/>
-            <stop offset="100%" stop-color="#15803d"/>
-          </linearGradient>
-        </defs>
-
-        <rect x="0" y="0" width="440" height="190" fill="url(#skyGrad)"/>
-        <circle cx="375" cy="38" r="20" fill="#fde047" opacity="0.75"/>
-        <path d="M0 95 Q75 56 155 88 Q235 52 325 86 Q390 62 440 84 L440 120 L0 120 Z" fill="#86efac" opacity="0.55"/>
-
-        <path d="M0 112 Q220 100 440 112 L440 190 L0 190 Z" fill="url(#fieldGrad)"/>
-        <path d="M0 132 Q190 122 390 136" stroke="#166534" stroke-width="2" fill="none" opacity="0.35"/>
-        <path d="M10 156 Q230 144 430 160" stroke="#14532d" stroke-width="2.5" fill="none" opacity="0.35"/>
-
-        <g fill="#166534" opacity="0.75">
-          <path d="M24 128 Q20 114 14 110 Q22 112 26 124 Q30 112 37 110 Q32 115 28 128 Z"/>
-          <path d="M52 132 Q48 117 42 113 Q50 115 54 128 Q58 115 65 113 Q60 118 56 132 Z"/>
-          <path d="M82 126 Q78 112 72 108 Q80 110 84 122 Q88 110 95 108 Q90 113 86 126 Z"/>
-          <path d="M205 138 Q201 122 195 118 Q203 120 207 134 Q211 120 218 118 Q213 123 209 138 Z"/>
-          <path d="M236 142 Q232 126 226 122 Q234 124 238 138 Q242 124 249 122 Q244 127 240 142 Z"/>
-          <path d="M268 136 Q264 120 258 116 Q266 118 270 132 Q274 118 281 116 Q276 121 272 136 Z"/>
-        </g>
-
-        <g transform="translate(88, 66)">
-          <path d="M26 32 L34 8 L66 8 L72 32 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
-          <rect x="37" y="13" width="26" height="14" rx="3" fill="#bae6fd" opacity="0.85"/>
-          <rect x="28" y="4" width="44" height="5" rx="2.5" fill="#15803d"/>
-
-          <rect x="66" y="24" width="44" height="24" rx="6" fill="url(#tractorBodyGrad)"/>
-          <rect x="92" y="8" width="5" height="18" rx="2" fill="#334155"/>
-          <circle cx="111" cy="34" r="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
-
-          <circle cx="34" cy="52" r="21" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
-          <circle cx="34" cy="52" r="10" fill="#eab308"/>
-          <circle cx="34" cy="52" r="4" fill="#15803d"/>
-
-          <circle cx="96" cy="57" r="13" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
-          <circle cx="96" cy="57" r="6" fill="#eab308"/>
-          <circle cx="96" cy="57" r="2.5" fill="#15803d"/>
-        </g>
-
-        <g transform="translate(302, 34)">
-          <path d="M24 44 Q42 38 62 46 L66 56 Q44 50 22 56 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-          <path d="M26 46 Q44 41 62 46 L68 106 L22 106 Z" fill="#84cc16"/>
-          <rect x="27" y="106" width="13" height="44" rx="4" fill="#1e3a8a"/>
-          <rect x="46" y="106" width="13" height="44" rx="4" fill="#1e3a8a"/>
-          <ellipse cx="33" cy="151" rx="9" ry="4" fill="#334155"/>
-          <ellipse cx="53" cy="151" rx="9" ry="4" fill="#334155"/>
-
-          <circle cx="44" cy="25" r="12" fill="#f5cba7"/>
-          <path d="M30 22 Q44 6 58 22 Q55 13 44 13 Q33 13 30 22 Z" fill="#166534"/>
-          <circle cx="40" cy="25" r="1.5" fill="#1e293b"/>
-          <circle cx="49" cy="25" r="1.5" fill="#1e293b"/>
-          <path d="M41 31 Q44.5 34 48 31" stroke="#9a3412" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-
-          <path d="M28 54 Q14 64 18 74" stroke="#f5cba7" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <rect x="8" y="64" width="18" height="28" rx="3.5" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
-          <rect x="10.5" y="67.5" width="13" height="20" rx="1.5" fill="#4ade80"/>
-          <path d="M58 54 Q42 68 26 75" stroke="#f5cba7" stroke-width="6" stroke-linecap="round" fill="none"/>
-        </g>
-      </svg>
+      <img
+        id="farmFooterImg"
+        class="farm-footer-img"
+        src="https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=800"
+        alt="किसान, ट्रैक्टर और खेत"
+        loading="lazy"
+        onclick="openImageModal(this.src)"
+        onerror="this.src='https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800'"
+      >
     </div>
   </div>
 
@@ -2754,6 +2692,7 @@
     function normalizeMenuKey(rawKey) {
       if (!rawKey) return '';
       const k = rawKey.trim().toLowerCase();
+      if (k === 'farmfooterphoto' || k === 'farm_footer_photo' || k === 'footerphoto' || k.includes('footer')) return 'farmFooterPhoto';
       if (k === 'gcrops' || k.includes('variety') || k.includes('किस्मे')) return 'gCrops';
       if (k === 'gprot' || k.includes('protect') || k.includes('सुरक्षा')) return 'gProt';
       if (k === 'gsched' || k.includes('sched') || k.includes('शेड्यूल')) return 'gSched';
@@ -2791,6 +2730,15 @@
         map[rawKey] = url;
       });
       return map;
+    }
+
+    function applyFarmFooterPhotoFromSheet() {
+      const footerImgEl = document.getElementById('farmFooterImg');
+      if (!footerImgEl) return;
+      const sheetUrl = (buttonPhotoMap.farmFooterPhoto || buttonPhotoMap.farm_footer_photo || buttonPhotoMap.footerPhoto || '').trim();
+      if (sheetUrl && sheetUrl.startsWith('http')) {
+        footerImgEl.src = sheetUrl;
+      }
     }
 
     function parseCategoryPhotosCSV(text) {
@@ -3012,6 +2960,7 @@
     }
 
     function renderGridButtonPhotos() {
+      applyFarmFooterPhotoFromSheet();
       MENU_BUTTON_KEYS.forEach(key => {
         const cardEl = document.getElementById(`menuCard_${key}`);
         const iconEl = document.getElementById(`menuIcon_${key}`);
@@ -4952,6 +4901,14 @@
       return '';
     }
 
+    function getBestVideoThumbnail(v) {
+      const thumb = (v.thumbnail || '').trim();
+      if (thumb.startsWith('http')) return thumb;
+      const ytId = extractYouTubeVideoId(v.videoUrl || '');
+      if (ytId) return `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`;
+      return 'https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400';
+    }
+
     function playVideoInsideCard(cardEl, videoUrl) {
       if (!cardEl || !videoUrl) return;
       const ytId = extractYouTubeVideoId(videoUrl);
@@ -4982,11 +4939,14 @@
         vids = [{ title: "YouTube", thumbnail: "https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400", videoUrl: "https://www.youtube.com/@NMGKISAN" }];
       }
       vids.forEach(v => {
-        const safeThumb = String(v.thumbnail || '').replace(/"/g, '&quot;');
+        const chosenThumb = getBestVideoThumbnail(v);
+        const safeThumb = String(chosenThumb || '').replace(/"/g, '&quot;');
+        const ytId = extractYouTubeVideoId(v.videoUrl || '');
+        const ytFallback = ytId ? `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg` : 'https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400';
         container.innerHTML += `
           <div class="video-card-item" onclick="playVideoInsideCard(this, ${escapeJsArg(v.videoUrl || '')})">
             <div class="video-thumb-box">
-              <img src="${safeThumb}" onerror="this.src='https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400'">
+              <img src="${safeThumb}" onerror="if(this.dataset.fbDone){this.src='https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400';}else{this.dataset.fbDone='1';this.src='${ytFallback.replace(/"/g, '&quot;')}';}">
               <div class="video-play-icon">▶</div>
             </div>
             <div class="video-card-title">${escapeHtml(v.title)}</div>
