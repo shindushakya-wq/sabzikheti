@@ -1300,7 +1300,7 @@
 
     <!-- किनारे से किनारे और नीचे तक पूरी चौड़ाई वाला फ़ोटो सेक्शन -->
     <div class="farm-footer-scene" id="farmFooterScene">
-      <div class="farm-footer-caption" id="txtFarmFooterCaption">🌾 खुशहाल किसान • समृद्ध फसल</div>
+      <div class="farm-footer-caption" id="txtFarmFooterCaption">🌱 खुशहाल किसान • समृद्ध फसल</div>
       <img
         id="farmFooterImg"
         class="farm-footer-img"
@@ -1805,7 +1805,9 @@
     let companyPhotoMap = {};
     let bannerRecords = [];
     let scheduleRecords = {};
+    let scheduleRecordsByLang = {};
     let protectionRecords = {};
+    let protectionRecordsByLang = {};
     let chemicalsRecords = [];
     let chemicalsRecordsByLang = {};
     let alertsRecords = [];
@@ -1814,11 +1816,14 @@
     let dailyStories = [];
     let videoRecords = [];
     let atozGuideRecords = {};
+    let atozGuideRecordsByLang = {};
     let privacyData = { items: [] };
     let tickerAlertsList = [];
     let notificationsList = [];
     let allSchedRowsGlobal = [];
+    let allSchedRowsByLang = {};
     let allProtRowsGlobal = [];
+    let allProtRowsByLang = {};
 
     let base64ImageRaw = "";
     let imageMimeType = "image/jpeg";
@@ -3131,11 +3136,12 @@
       try {
         const payload = {
           savedAt: Date.now(),
-          sheetRecords, cropPhotoSheetMap, buttonPhotoMap, categoryPhotoMap, companyPhotoMap, bannerRecords, scheduleRecords, protectionRecords,
+          sheetRecords, cropPhotoSheetMap, buttonPhotoMap, categoryPhotoMap, companyPhotoMap, bannerRecords,
+          scheduleRecords, scheduleRecordsByLang, protectionRecords, protectionRecordsByLang,
           chemicalsRecords, chemicalsRecordsByLang,
           alertsRecords, tipsRecords, aiReportsRecords, dailyStories,
-          videoRecords, atozGuideRecords, privacyData, tickerAlertsList, notificationsList,
-          allSchedRowsGlobal, allProtRowsGlobal
+          videoRecords, atozGuideRecords, atozGuideRecordsByLang, privacyData, tickerAlertsList, notificationsList,
+          allSchedRowsGlobal, allSchedRowsByLang, allProtRowsGlobal, allProtRowsByLang
         };
         localStorage.setItem(OFFLINE_SHEETS_CACHE_KEY, JSON.stringify(payload));
       } catch (e) {}
@@ -3154,8 +3160,29 @@
         categoryPhotoMap = data.categoryPhotoMap && typeof data.categoryPhotoMap === 'object' ? data.categoryPhotoMap : {};
         companyPhotoMap = data.companyPhotoMap && typeof data.companyPhotoMap === 'object' ? data.companyPhotoMap : {};
         bannerRecords = Array.isArray(data.bannerRecords) ? data.bannerRecords : [];
-        scheduleRecords = data.scheduleRecords && typeof data.scheduleRecords === 'object' ? data.scheduleRecords : {};
-        protectionRecords = data.protectionRecords && typeof data.protectionRecords === 'object' ? data.protectionRecords : {};
+
+        scheduleRecordsByLang = data.scheduleRecordsByLang && typeof data.scheduleRecordsByLang === 'object' ? data.scheduleRecordsByLang : {};
+        allSchedRowsByLang = data.allSchedRowsByLang && typeof data.allSchedRowsByLang === 'object' ? data.allSchedRowsByLang : {};
+        allSchedRowsGlobal = Array.isArray(allSchedRowsByLang[currentLang]) && allSchedRowsByLang[currentLang].length > 0
+          ? allSchedRowsByLang[currentLang]
+          : (Array.isArray(allSchedRowsByLang['hi']) && allSchedRowsByLang['hi'].length > 0
+              ? allSchedRowsByLang['hi']
+              : (Array.isArray(data.allSchedRowsGlobal) ? data.allSchedRowsGlobal : []));
+        scheduleRecords = scheduleRecordsByLang[currentLang] && Object.keys(scheduleRecordsByLang[currentLang]).length > 0
+          ? scheduleRecordsByLang[currentLang]
+          : (data.scheduleRecords && typeof data.scheduleRecords === 'object' ? data.scheduleRecords : {});
+
+        protectionRecordsByLang = data.protectionRecordsByLang && typeof data.protectionRecordsByLang === 'object' ? data.protectionRecordsByLang : {};
+        allProtRowsByLang = data.allProtRowsByLang && typeof data.allProtRowsByLang === 'object' ? data.allProtRowsByLang : {};
+        allProtRowsGlobal = Array.isArray(allProtRowsByLang[currentLang]) && allProtRowsByLang[currentLang].length > 0
+          ? allProtRowsByLang[currentLang]
+          : (Array.isArray(allProtRowsByLang['hi']) && allProtRowsByLang['hi'].length > 0
+              ? allProtRowsByLang['hi']
+              : (Array.isArray(data.allProtRowsGlobal) ? data.allProtRowsGlobal : []));
+        protectionRecords = protectionRecordsByLang[currentLang] && Object.keys(protectionRecordsByLang[currentLang]).length > 0
+          ? protectionRecordsByLang[currentLang]
+          : (data.protectionRecords && typeof data.protectionRecords === 'object' ? data.protectionRecords : {});
+
         chemicalsRecordsByLang = data.chemicalsRecordsByLang && typeof data.chemicalsRecordsByLang === 'object' ? data.chemicalsRecordsByLang : {};
         chemicalsRecords = Array.isArray(chemicalsRecordsByLang[currentLang]) && chemicalsRecordsByLang[currentLang].length > 0
           ? chemicalsRecordsByLang[currentLang]
@@ -3165,7 +3192,12 @@
         aiReportsRecords = Array.isArray(data.aiReportsRecords) ? data.aiReportsRecords : [];
         dailyStories = Array.isArray(data.dailyStories) ? data.dailyStories : [];
         videoRecords = Array.isArray(data.videoRecords) ? data.videoRecords : [];
-        atozGuideRecords = data.atozGuideRecords && typeof data.atozGuideRecords === 'object' ? data.atozGuideRecords : {};
+
+        atozGuideRecordsByLang = data.atozGuideRecordsByLang && typeof data.atozGuideRecordsByLang === 'object' ? data.atozGuideRecordsByLang : {};
+        atozGuideRecords = atozGuideRecordsByLang[currentLang] && Object.keys(atozGuideRecordsByLang[currentLang]).length > 0
+          ? atozGuideRecordsByLang[currentLang]
+          : (data.atozGuideRecords && typeof data.atozGuideRecords === 'object' ? data.atozGuideRecords : {});
+
         privacyData = data.privacyData && Array.isArray(data.privacyData.items) ? data.privacyData : { items: [] };
         tickerAlertsList = Array.isArray(data.tickerAlertsList)
           ? data.tickerAlertsList.filter(n => !isAlertPlaceholderText(n.title, n.desc))
@@ -3173,11 +3205,9 @@
         notificationsList = Array.isArray(data.notificationsList)
           ? data.notificationsList.filter(n => !isAlertPlaceholderText(n.title, n.desc))
           : [];
-        allSchedRowsGlobal = Array.isArray(data.allSchedRowsGlobal) ? data.allSchedRowsGlobal : [];
-        allProtRowsGlobal = Array.isArray(data.allProtRowsGlobal) ? data.allProtRowsGlobal : [];
 
-        if (allSchedRowsGlobal.length > 0) rebuildScheduleMap(allSchedRowsGlobal);
-        if (allProtRowsGlobal.length > 0) rebuildProtectionMap(allProtRowsGlobal);
+        if (Object.keys(scheduleRecords).length === 0 && allSchedRowsGlobal.length > 0) rebuildScheduleMap(allSchedRowsGlobal);
+        if (Object.keys(protectionRecords).length === 0 && allProtRowsGlobal.length > 0) rebuildProtectionMap(allProtRowsGlobal);
 
         renderGridButtonPhotos();
         renderCategoryListIcons();
@@ -3516,14 +3546,6 @@
       const onRefresh = () => refreshActiveScreenOnTranslation();
 
       runBackgroundTranslation(sheetRecords, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount'], onRefresh);
-      runBackgroundTranslation(allSchedRowsGlobal, ['crop', 'time', 'med', 'purpose'], () => {
-        rebuildScheduleMap(allSchedRowsGlobal);
-        onRefresh();
-      });
-      runBackgroundTranslation(allProtRowsGlobal, ['crop', 'name', 'symptoms', 'cure'], () => {
-        rebuildProtectionMap(allProtRowsGlobal);
-        onRefresh();
-      });
       runBackgroundTranslation(alertsRecords, ['title', 'desc'], onRefresh);
       runBackgroundTranslation(tipsRecords, ['title', 'desc'], onRefresh);
       runBackgroundTranslation(aiReportsRecords, ['title', 'desc'], onRefresh);
@@ -3536,19 +3558,6 @@
         renderNotificationsUI();
         syncBellBadgeCount();
       });
-
-      const atozArr = Object.keys(atozGuideRecords).map(k => ({ key: k, ...atozGuideRecords[k] }));
-      if (atozArr.length > 0) {
-        runBackgroundTranslation(atozArr, ['key', 'soil', 'sowing', 'seed', 'fertilizer', 'weed', 'irrigation', 'care', 'harvesting', 'postHarvest'], () => {
-          const nextMap = {};
-          atozArr.forEach(item => {
-            const { key, ...rest } = item;
-            nextMap[key] = rest;
-          });
-          atozGuideRecords = nextMap;
-          onRefresh();
-        });
-      }
 
       if (Array.isArray(privacyData.items) && privacyData.items.length > 0) {
         runBackgroundTranslation(privacyData.items, ['title', 'desc'], () => {
@@ -3770,7 +3779,13 @@
       }
 
       fetchLiveWeather();
-      await loadChemicalsForCurrentLang();
+      await Promise.all([
+        loadChemicalsForCurrentLang(),
+        loadScheduleForCurrentLang(currentLang),
+        loadProtectionForCurrentLang(currentLang),
+        loadAtoZForCurrentLang(currentLang)
+      ]);
+      populateCalculatorCropsFromSheets();
       await translateAllLoadedSheetsToCurrentLang();
       refreshActiveScreenOnTranslation();
       hideLoader();
@@ -4321,14 +4336,6 @@
       }
     }
 
-    async function fetchFirstAvailableCSV(sheetNames) {
-      for (const name of sheetNames) {
-        const csv = await fetchRawCSV(name);
-        if (csv && csv.trim().length > 0) return csv;
-      }
-      return '';
-    }
-
     function isPlaceholderOrHeaderRow(c0, c1, c2, index) {
       const s0 = (c0 || '').trim().toLowerCase();
       const s1 = (c1 || '').trim().toLowerCase();
@@ -4468,7 +4475,159 @@
       return list;
     }
 
-    function parseProtectionCSV(text, categoryName) {
+    function getLangSheetCandidates(baseNames, lang) {
+      const safeLang = ALLOWED_LANGUAGES.includes(lang) ? lang : 'hi';
+      const candidates = [];
+      baseNames.forEach((base) => {
+        if (safeLang !== 'hi') {
+          candidates.push(`${base}_${safeLang}`);
+        }
+        candidates.push(`${base}_hi`);
+        candidates.push(base);
+      });
+      return [...new Set(candidates)];
+    }
+
+    async function fetchScheduleRowsForCategory(baseNames, defaultCategoryName, lang) {
+      const candidates = getLangSheetCandidates(baseNames, lang);
+      for (const tabName of candidates) {
+        const csv = await fetchRawCSV(tabName);
+        if (csv && csv.trim().length > 0) {
+          const parsed = parseScheduleCSV(csv, defaultCategoryName);
+          if (parsed.length > 0) {
+            return parsed;
+          }
+        }
+      }
+      return [];
+    }
+
+    function buildScheduleMapFromRows(rows) {
+      const map = {};
+      (rows || []).forEach((s) => {
+        if (!s || !s.category || !s.crop) return;
+        if (!map[s.category]) map[s.category] = {};
+        if (!map[s.category][s.crop]) map[s.category][s.crop] = [];
+        map[s.category][s.crop].push({
+          time: cleanExtraIdTokens(s.time),
+          med: cleanExtraIdTokens(s.med),
+          purpose: cleanExtraIdTokens(s.purpose),
+          photo: s.photo
+        });
+      });
+      return map;
+    }
+
+    async function loadScheduleForCurrentLang(targetLang = currentLang) {
+      const lang = ALLOWED_LANGUAGES.includes(targetLang) ? targetLang : 'hi';
+
+      if (!navigator.onLine) {
+        const cachedRows =
+          (Array.isArray(allSchedRowsByLang[lang]) && allSchedRowsByLang[lang].length > 0)
+            ? allSchedRowsByLang[lang]
+            : ((Array.isArray(allSchedRowsByLang['hi']) && allSchedRowsByLang['hi'].length > 0)
+                ? allSchedRowsByLang['hi']
+                : allSchedRowsGlobal);
+        allSchedRowsGlobal = Array.isArray(cachedRows) ? cachedRows : [];
+        scheduleRecords = scheduleRecordsByLang[lang] && Object.keys(scheduleRecordsByLang[lang]).length > 0
+          ? scheduleRecordsByLang[lang]
+          : buildScheduleMapFromRows(allSchedRowsGlobal);
+        return scheduleRecords;
+      }
+
+      const [sabziRows, anaajRows, phalRows, phoolRows, otherRows] = await Promise.all([
+        fetchScheduleRowsForCategory(['Schedule', 'Sabzi'], 'सब्जियां', lang),
+        fetchScheduleRowsForCategory(['Anaaj', 'Cereal crop schedule', 'Cereal crops'], 'अनाज', lang),
+        fetchScheduleRowsForCategory(['Phal', 'Fruit crop schedule', 'Fruit crops'], 'फल', lang),
+        fetchScheduleRowsForCategory(['Phool', 'Flower crop schedule', 'Flower crops'], 'फूल', lang),
+        fetchScheduleRowsForCategory(['Other', 'other schedule', 'Other crops'], 'अन्य', lang)
+      ]);
+
+      const combinedRows = [
+        ...sabziRows,
+        ...anaajRows,
+        ...phalRows,
+        ...phoolRows,
+        ...otherRows
+      ];
+
+      if (combinedRows.length > 0) {
+        allSchedRowsByLang[lang] = combinedRows;
+        scheduleRecordsByLang[lang] = buildScheduleMapFromRows(combinedRows);
+        allSchedRowsGlobal = combinedRows;
+        scheduleRecords = scheduleRecordsByLang[lang];
+        saveOfflineSheetsSnapshot();
+      } else if (Array.isArray(allSchedRowsByLang[lang]) && allSchedRowsByLang[lang].length > 0) {
+        allSchedRowsGlobal = allSchedRowsByLang[lang];
+        scheduleRecords = buildScheduleMapFromRows(allSchedRowsGlobal);
+      }
+
+      return scheduleRecords;
+    }
+
+    function parseAtoZGuideCSV(csvText) {
+      const map = {};
+      if (!csvText) return map;
+      parseCSV(csvText).forEach((cols) => {
+        if (cols[0] && !cols[0].includes('Crop') && !cols[0].toLowerCase().includes('crop')) {
+          const rawC = getStandardCropName(cols[0]);
+          map[rawC] = {
+            rawCrop: rawC,
+            soil: cleanExtraIdTokens(cols[1] || ''),
+            sowing: cleanExtraIdTokens(cols[2] || ''),
+            seed: cleanExtraIdTokens(cols[3] || ''),
+            fertilizer: cleanExtraIdTokens(cols[4] || ''),
+            weed: cleanExtraIdTokens(cols[5] || ''),
+            irrigation: cleanExtraIdTokens(cols[6] || ''),
+            care: cleanExtraIdTokens(cols[7] || ''),
+            harvesting: cleanExtraIdTokens(cols[8] || ''),
+            postHarvest: cleanExtraIdTokens(cols[9] || '')
+          };
+        }
+      });
+      return map;
+    }
+
+    async function loadAtoZForCurrentLang(targetLang = currentLang) {
+      const lang = ALLOWED_LANGUAGES.includes(targetLang) ? targetLang : 'hi';
+
+      if (!navigator.onLine) {
+        const cachedMap =
+          (atozGuideRecordsByLang[lang] && Object.keys(atozGuideRecordsByLang[lang]).length > 0)
+            ? atozGuideRecordsByLang[lang]
+            : ((atozGuideRecordsByLang['hi'] && Object.keys(atozGuideRecordsByLang['hi']).length > 0)
+                ? atozGuideRecordsByLang['hi']
+                : atozGuideRecords);
+        atozGuideRecords = cachedMap || {};
+        return atozGuideRecords;
+      }
+
+      const candidates = getLangSheetCandidates(['AtoZ'], lang);
+      let parsedMap = {};
+
+      for (const tabName of candidates) {
+        const csv = await fetchRawCSV(tabName);
+        if (csv && csv.trim().length > 0) {
+          const candidateMap = parseAtoZGuideCSV(csv);
+          if (Object.keys(candidateMap).length > 0) {
+            parsedMap = candidateMap;
+            break;
+          }
+        }
+      }
+
+      if (Object.keys(parsedMap).length > 0) {
+        atozGuideRecordsByLang[lang] = parsedMap;
+        atozGuideRecords = parsedMap;
+        saveOfflineSheetsSnapshot();
+      } else if (atozGuideRecordsByLang[lang] && Object.keys(atozGuideRecordsByLang[lang]).length > 0) {
+        atozGuideRecords = atozGuideRecordsByLang[lang];
+      }
+
+      return atozGuideRecords;
+    }
+
+    function parseProtectionCSV(text, defaultCategoryName = 'सब्जियां') {
       if (!text) return [];
       const list = [];
       parseCSV(text).forEach((cols) => {
@@ -4488,10 +4647,31 @@
         }
 
         let imgUrl = '';
-        for (let i = 0; i < cols.length; i++) {
-          const val = cols[i] ? cols[i].trim() : '';
-          if (val.startsWith('http')) { imgUrl = val; break; }
+        let categoryText = '';
+
+        cols.forEach((cell) => {
+          const val = (cell || '').trim();
+          if (!val) return;
+          if (val.startsWith('http')) {
+            if (!imgUrl) imgUrl = val;
+          } else if (
+            val.includes('सब्ज') || val.includes('veg') ||
+            val.includes('अनाज') || val.includes('grain') || val.includes('cereal') ||
+            val.includes('फल') || val.includes('fruit') ||
+            val.includes('फूल') || val.includes('flower') ||
+            val.includes('अन्य') || val.includes('other')
+          ) {
+            categoryText = normalizeCategoryKey(val);
+          }
+        });
+
+        if (!categoryText && cols[6]) {
+          const c6 = cols[6].trim();
+          if (!c6.startsWith('http') && c6) {
+            categoryText = normalizeCategoryKey(c6);
+          }
         }
+
         const stdCrop = getStandardCropName(rawCrop);
         if (!stdCrop) return;
 
@@ -4501,10 +4681,71 @@
           symptoms: cleanExtraIdTokens(cols[2] || ''),
           cure: cleanExtraIdTokens(cols[3] || ''),
           photo: imgUrl,
-          category: categoryName
+          category: categoryText || defaultCategoryName
         });
       });
       return list;
+    }
+
+    function buildProtectionMapFromRows(rows) {
+      const map = {};
+      (rows || []).forEach((p) => {
+        if (!p || !p.category || !p.crop) return;
+        if (!map[p.category]) map[p.category] = {};
+        if (!map[p.category][p.crop]) map[p.category][p.crop] = [];
+        map[p.category][p.crop].push({
+          name: cleanExtraIdTokens(p.name),
+          symptoms: cleanExtraIdTokens(p.symptoms),
+          cure: cleanExtraIdTokens(p.cure),
+          photo: p.photo
+        });
+      });
+      return map;
+    }
+
+    async function loadProtectionForCurrentLang(targetLang = currentLang) {
+      const lang = ALLOWED_LANGUAGES.includes(targetLang) ? targetLang : 'hi';
+
+      if (!navigator.onLine) {
+        const cachedRows =
+          (Array.isArray(allProtRowsByLang[lang]) && allProtRowsByLang[lang].length > 0)
+            ? allProtRowsByLang[lang]
+            : ((Array.isArray(allProtRowsByLang['hi']) && allProtRowsByLang['hi'].length > 0)
+                ? allProtRowsByLang['hi']
+                : allProtRowsGlobal);
+        allProtRowsGlobal = Array.isArray(cachedRows) ? cachedRows : [];
+        protectionRecords = protectionRecordsByLang[lang] && Object.keys(protectionRecordsByLang[lang]).length > 0
+          ? protectionRecordsByLang[lang]
+          : buildProtectionMapFromRows(allProtRowsGlobal);
+        return protectionRecords;
+      }
+
+      const candidates = getLangSheetCandidates(['Protection'], lang);
+      let parsedRows = [];
+
+      for (const tabName of candidates) {
+        const csv = await fetchRawCSV(tabName);
+        if (csv && csv.trim().length > 0) {
+          const rows = parseProtectionCSV(csv, 'सब्जियां');
+          if (rows.length > 0) {
+            parsedRows = rows;
+            break;
+          }
+        }
+      }
+
+      if (parsedRows.length > 0) {
+        allProtRowsByLang[lang] = parsedRows;
+        protectionRecordsByLang[lang] = buildProtectionMapFromRows(parsedRows);
+        allProtRowsGlobal = parsedRows;
+        protectionRecords = protectionRecordsByLang[lang];
+        saveOfflineSheetsSnapshot();
+      } else if (Array.isArray(allProtRowsByLang[lang]) && allProtRowsByLang[lang].length > 0) {
+        allProtRowsGlobal = allProtRowsByLang[lang];
+        protectionRecords = buildProtectionMapFromRows(allProtRowsGlobal);
+      }
+
+      return protectionRecords;
     }
 
     function parseChemicalsCSV(text) {
@@ -4583,33 +4824,11 @@
     }
 
     function rebuildScheduleMap(allSchedRows) {
-      scheduleRecords = {};
-      allSchedRows.forEach(s => {
-        if (!s || !s.category || !s.crop) return;
-        if (!scheduleRecords[s.category]) scheduleRecords[s.category] = {};
-        if (!scheduleRecords[s.category][s.crop]) scheduleRecords[s.category][s.crop] = [];
-        scheduleRecords[s.category][s.crop].push({
-          time: cleanExtraIdTokens(s.time),
-          med: cleanExtraIdTokens(s.med),
-          purpose: cleanExtraIdTokens(s.purpose),
-          photo: s.photo
-        });
-      });
+      scheduleRecords = buildScheduleMapFromRows(allSchedRows);
     }
 
     function rebuildProtectionMap(allProtRows) {
-      protectionRecords = {};
-      allProtRows.forEach(p => {
-        if (!p || !p.category || !p.crop) return;
-        if (!protectionRecords[p.category]) protectionRecords[p.category] = {};
-        if (!protectionRecords[p.category][p.crop]) protectionRecords[p.category][p.crop] = [];
-        protectionRecords[p.category][p.crop].push({
-          name: cleanExtraIdTokens(p.name),
-          symptoms: cleanExtraIdTokens(p.symptoms),
-          cure: cleanExtraIdTokens(p.cure),
-          photo: p.photo
-        });
-      });
+      protectionRecords = buildProtectionMapFromRows(allProtRows);
     }
 
     function drawPrivacyItems(items) {
@@ -4690,9 +4909,7 @@
       try {
         const [
           csvSheet1, csvCropPhotos, csvButtonPhotos, csvCategoryPhotos, csvCompanyPhotos, csvBanners, csvPriv, csvTicketAlerts, csvNotif,
-          csvSchedSabzi, csvSchedAnaaj, csvSchedPhal, csvSchedPhool, csvSchedOther,
-          csvProtSabzi, csvProtAnaaj, csvProtPhal, csvProtPhool, csvProtOther,
-          csvAtoZ, csvStories, csvVideos,
+          csvStories, csvVideos,
           csvAlerts1, csvAlerts2, csvTips1, csvTips2, csvDiagnosis
         ] = await Promise.all([
           fetchRawCSV('Sheet1'),
@@ -4704,17 +4921,6 @@
           fetchRawCSV('Privacy'),
           fetchRawCSV('Ticket alerts'),
           fetchRawCSV('Notifications'),
-          fetchFirstAvailableCSV(['Schedule', 'Sabzi']),
-          fetchFirstAvailableCSV(['Anaaj', 'Cereal crop schedule', 'Cereal crops']),
-          fetchFirstAvailableCSV(['Phal', 'Fruit crop schedule', 'Fruit crops']),
-          fetchFirstAvailableCSV(['Phool', 'Flower crop schedule', 'Flower crops']),
-          fetchFirstAvailableCSV(['Other', 'other schedule', 'Other crops']),
-          fetchRawCSV('Protection'),
-          fetchRawCSV('Cereal crop protection'),
-          fetchRawCSV('Fruit crop protection'),
-          fetchRawCSV('Flower crop protection'),
-          fetchRawCSV('other Protection'),
-          fetchRawCSV('AtoZ'),
           fetchRawCSV('Stories'),
           fetchRawCSV('Videos'),
           fetchRawCSV('PestAlerts'),
@@ -4724,7 +4930,12 @@
           fetchRawCSV('Diagnosis')
         ]);
 
-        await loadChemicalsForCurrentLang();
+        await Promise.all([
+          loadChemicalsForCurrentLang(),
+          loadScheduleForCurrentLang(currentLang),
+          loadProtectionForCurrentLang(currentLang),
+          loadAtoZForCurrentLang(currentLang)
+        ]);
 
         const parsedCropPhotos = parseCropPhotosCSV(csvCropPhotos);
         if (Object.keys(parsedCropPhotos).length > 0) {
@@ -4790,52 +5001,6 @@
         }
         renderNotificationsUI();
         syncBellBadgeCount();
-
-        const schedRows = [
-          ...parseScheduleCSV(csvSchedSabzi, 'सब्जियां'),
-          ...parseScheduleCSV(csvSchedAnaaj, 'अनाज'),
-          ...parseScheduleCSV(csvSchedPhal, 'फल'),
-          ...parseScheduleCSV(csvSchedPhool, 'फूल'),
-          ...parseScheduleCSV(csvSchedOther, 'अन्य')
-        ];
-        if (schedRows.length > 0) {
-          allSchedRowsGlobal = schedRows;
-          rebuildScheduleMap(allSchedRowsGlobal);
-        }
-
-        const protRows = [
-          ...parseProtectionCSV(csvProtSabzi, 'सब्जियां'),
-          ...parseProtectionCSV(csvProtAnaaj, 'अनाज'),
-          ...parseProtectionCSV(csvProtPhal, 'फल'),
-          ...parseProtectionCSV(csvProtPhool, 'फूल'),
-          ...parseProtectionCSV(csvProtOther, 'अन्य')
-        ];
-        if (protRows.length > 0) {
-          allProtRowsGlobal = protRows;
-          rebuildProtectionMap(allProtRowsGlobal);
-        }
-
-        if (csvAtoZ) {
-          const nextAtoZ = {};
-          parseCSV(csvAtoZ).forEach(cols => {
-            if (cols[0] && !cols[0].includes('Crop') && !cols[0].toLowerCase().includes('crop')) {
-              const rawC = getStandardCropName(cols[0]);
-              nextAtoZ[rawC] = {
-                rawCrop: rawC,
-                soil: cleanExtraIdTokens(cols[1] || ''),
-                sowing: cleanExtraIdTokens(cols[2] || ''),
-                seed: cleanExtraIdTokens(cols[3] || ''),
-                fertilizer: cleanExtraIdTokens(cols[4] || ''),
-                weed: cleanExtraIdTokens(cols[5] || ''),
-                irrigation: cleanExtraIdTokens(cols[6] || ''),
-                care: cleanExtraIdTokens(cols[7] || ''),
-                harvesting: cleanExtraIdTokens(cols[8] || ''),
-                postHarvest: cleanExtraIdTokens(cols[9] || '')
-              };
-            }
-          });
-          if (Object.keys(nextAtoZ).length > 0) atozGuideRecords = nextAtoZ;
-        }
 
         const parsedStories = csvStories ? parseCSV(csvStories).map(cols => ({
           title: cleanExtraIdTokens(cols[0] || 'स्टोरी'),
@@ -5355,6 +5520,7 @@
 
     async function showProtectionCropsListByCategory(categoryName, isRefresh = false) {
       currentActiveProtectionCat = categoryName;
+      await loadProtectionForCurrentLang(currentLang);
       const container = document.getElementById('protectionCropsContainer');
       const catData = protectionRecords[categoryName] || {};
       const cropRows = Object.keys(catData).sort().map(c => ({ origCrop: c, displayCrop: cleanExtraIdTokens(c) }));
@@ -5363,10 +5529,8 @@
       if (currentLang !== 'hi' && navigator.onLine) {
         await translateUIBundleToCurrentLang();
         headerTitleText = cleanExtraIdTokens(await translateSheetText(categoryName, currentLang));
-        await translateObjectListNow(cropRows, ['displayCrop'], currentLang);
       } else if (currentLang !== 'hi') {
         headerTitleText = cleanExtraIdTokens(getCachedTranslation(categoryName, currentLang) || categoryName);
-        applyCachedStringsToObjectList(cropRows, ['displayCrop']);
       }
 
       if (cropRows.length === 0) {
@@ -5406,6 +5570,7 @@
 
     async function showScheduleCropsListByCategory(categoryName, isRefresh = false) {
       currentActiveScheduleCat = categoryName;
+      await loadScheduleForCurrentLang(currentLang);
       const container = document.getElementById('scheduleCropsContainer');
       const catData = scheduleRecords[categoryName] || {};
       const cropRows = Object.keys(catData).sort().map(c => ({ origCrop: c, displayCrop: cleanExtraIdTokens(c) }));
@@ -5414,10 +5579,8 @@
       if (currentLang !== 'hi' && navigator.onLine) {
         await translateUIBundleToCurrentLang();
         headerTitleText = cleanExtraIdTokens(await translateSheetText(categoryName, currentLang));
-        await translateObjectListNow(cropRows, ['displayCrop'], currentLang);
       } else if (currentLang !== 'hi') {
         headerTitleText = cleanExtraIdTokens(getCachedTranslation(categoryName, currentLang) || categoryName);
-        applyCachedStringsToObjectList(cropRows, ['displayCrop']);
       }
 
       if (cropRows.length === 0) {
@@ -5730,6 +5893,7 @@
     async function showCropDiseasesList(categoryName, crop, isRefresh = false) {
       currentActiveProtectionCat = categoryName;
       currentActiveProtectionCrop = crop;
+      await loadProtectionForCurrentLang(currentLang);
       const headingEl = document.getElementById('cropDiseaseHeading');
       const container = document.getElementById('cropDiseasesContainer');
       const items = ((protectionRecords[categoryName] && protectionRecords[categoryName][crop]) ? protectionRecords[categoryName][crop] : []).map(d => ({ ...d }));
@@ -5738,10 +5902,8 @@
       if (currentLang !== 'hi' && navigator.onLine) {
         await translateUIBundleToCurrentLang();
         headerTitleText = cleanExtraIdTokens(await translateSheetText(crop, currentLang));
-        await translateObjectListNow(items, ['name', 'symptoms', 'cure'], currentLang);
       } else if (currentLang !== 'hi') {
         headerTitleText = cleanExtraIdTokens(getCachedTranslation(crop, currentLang) || crop);
-        applyCachedStringsToObjectList(items, ['name', 'symptoms', 'cure']);
       }
 
       const t = getT();
@@ -5781,6 +5943,7 @@
     async function openCropScheduleDetail(categoryName, crop, isRefresh = false) {
       currentActiveScheduleCat = categoryName;
       currentActiveScheduleCrop = crop;
+      await loadScheduleForCurrentLang(currentLang);
       const titleEl = document.getElementById('scheduleCropTitle');
       const container = document.getElementById('scheduleStepsContainer');
       const steps = ((scheduleRecords[categoryName] && scheduleRecords[categoryName][crop]) ? scheduleRecords[categoryName][crop] : []).map(s => ({ ...s }));
@@ -5789,10 +5952,8 @@
       if (currentLang !== 'hi' && navigator.onLine) {
         await translateUIBundleToCurrentLang();
         headerTitleText = cleanExtraIdTokens(await translateSheetText(crop, currentLang));
-        await translateObjectListNow(steps, ['time', 'med', 'purpose'], currentLang);
       } else if (currentLang !== 'hi') {
         headerTitleText = cleanExtraIdTokens(getCachedTranslation(crop, currentLang) || crop);
-        applyCachedStringsToObjectList(steps, ['time', 'med', 'purpose']);
       }
 
       const t = getT();
@@ -6367,18 +6528,12 @@
     }
 
     async function showAtoZCropsScreen(isRefresh = false) {
+      await loadAtoZForCurrentLang(currentLang);
       const cropRows = Object.keys(atozGuideRecords)
         .filter(c => c && c.toLowerCase() !== 'crop')
         .sort()
         .map(c => ({ origCrop: c, displayCrop: cleanExtraIdTokens(c), rawCrop: atozGuideRecords[c].rawCrop || c }));
       const container = document.getElementById('atozCropsContainer');
-
-      if (currentLang !== 'hi' && navigator.onLine) {
-        await translateUIBundleToCurrentLang();
-        await translateObjectListNow(cropRows, ['displayCrop'], currentLang);
-      } else if (currentLang !== 'hi') {
-        applyCachedStringsToObjectList(cropRows, ['displayCrop']);
-      }
 
       container.className = 'visual-card-grid-4';
       container.innerHTML = cropRows.map(item => {
@@ -6398,16 +6553,10 @@
 
     async function openAtoZDetail(crop, isRefresh = false) {
       currentActiveAtoZCrop = crop;
+      await loadAtoZForCurrentLang(currentLang);
       const baseData = atozGuideRecords[crop] || { soil: "-", sowing: "-", seed: "-", fertilizer: "-", weed: "-", irrigation: "-", care: "-", harvesting: "-", postHarvest: "-" };
       const d = { ...baseData, titleText: cleanExtraIdTokens(crop) };
       const container = document.getElementById('atozDetailContainer');
-
-      if (currentLang !== 'hi' && navigator.onLine) {
-        await translateUIBundleToCurrentLang();
-        await translateObjectListNow([d], ['titleText', 'soil', 'sowing', 'seed', 'fertilizer', 'weed', 'irrigation', 'care', 'harvesting', 'postHarvest'], currentLang);
-      } else if (currentLang !== 'hi') {
-        applyCachedStringsToObjectList([d], ['titleText', 'soil', 'sowing', 'seed', 'fertilizer', 'weed', 'irrigation', 'care', 'harvesting', 'postHarvest']);
-      }
 
       const cleanTitle = escapeHtml(d.titleText);
       const cropImgUrl = getSheetCropPhotoUrl(d.rawCrop || crop) || getMappedCropImageUrl(d.rawCrop || crop) || '';
