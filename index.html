@@ -2009,6 +2009,18 @@
       return JSON.stringify(String(str || '')).replace(/"/g, '&quot;');
     }
 
+    function isCompanyOrBrandToken(rawName) {
+      const s = cleanExtraIdTokens(rawName || '').trim().toLowerCase();
+      if (!s) return true;
+      if (s === 'company' || s === 'brand' || s === 'crop' || s === '(crop)') return true;
+      const brandWords = [
+        'seeds', 'seed', 'biotech', 'syngenta', 'bayer', 'seminis',
+        'namdhari', 'sakata', 'sanyogita', 'advanta', 'nuziveedu',
+        'pahuja', 'pioneer', 'shriram', 'iari', 'pau', 'iihr', 'mahyco', 'vnr'
+      ];
+      return brandWords.some(w => s === w || s.includes(` ${w}`) || s.startsWith(`${w} `) || s.endsWith(` ${w}`));
+    }
+
     function syncBannerOffset() {
       const header = document.getElementById('mainAppHeader');
       const ticker = document.getElementById('liveTickerBar');
@@ -4000,8 +4012,8 @@
       const existing = new Set(Array.from(sel.options).map(o => o.value));
       const allSheetCrops = new Set();
 
-      sheetRecords.forEach(r => { if (r.crop) allSheetCrops.add(r.crop); });
-      Object.keys(atozGuideRecords).forEach(c => { if (c) allSheetCrops.add(c); });
+      sheetRecords.forEach(r => { if (r.crop && !isCompanyOrBrandToken(r.crop)) allSheetCrops.add(r.crop); });
+      Object.keys(atozGuideRecords).forEach(c => { if (c && !isCompanyOrBrandToken(c)) allSheetCrops.add(c); });
 
       Array.from(allSheetCrops).sort().forEach(cropName => {
         if (!existing.has(cropName) && cropName.toLowerCase() !== 'crop') {
@@ -4516,7 +4528,7 @@
         if (!rawCrop) return;
         const lowCrop = rawCrop.toLowerCase();
         if (idx === 0 && (lowCrop === 'crop' || lowCrop.includes('column a') || lowCrop.includes('फसल'))) return;
-        if (lowCrop === 'crop' || lowCrop.includes('column a')) return;
+        if (lowCrop === 'crop' || lowCrop.includes('column a') || isCompanyOrBrandToken(rawCrop)) return;
 
         const col4 = (cols[4] || '').trim();
         const col5 = (cols[5] || '').trim();
@@ -4524,7 +4536,7 @@
         const rawCatF = col5 && !col5.startsWith('http') ? col5 : '';
         const targetCategory = rawCatF ? normalizeCategoryKey(rawCatF) : defaultCategoryName;
         const stdCrop = getStandardCropName(rawCrop);
-        if (!stdCrop || !targetCategory) return;
+        if (!stdCrop || !targetCategory || isCompanyOrBrandToken(stdCrop)) return;
 
         list.push({
           crop: stdCrop,
@@ -4568,7 +4580,7 @@
     function buildScheduleMapFromRows(rows) {
       const map = {};
       (rows || []).forEach((s) => {
-        if (!s || !s.category || !s.crop) return;
+        if (!s || !s.category || !s.crop || isCompanyOrBrandToken(s.crop)) return;
         if (!map[s.category]) map[s.category] = {};
         if (!map[s.category][s.crop]) map[s.category][s.crop] = [];
         map[s.category][s.crop].push({
@@ -4599,11 +4611,11 @@
       }
 
       const [sabziRows, anaajRows, phalRows, phoolRows, otherRows] = await Promise.all([
-        fetchScheduleRowsForCategory(['Schedule', 'Sabzi'], 'सब्जियां', lang),
-        fetchScheduleRowsForCategory(['Anaaj', 'Cereal crop schedule', 'Cereal crops'], 'अनाज', lang),
-        fetchScheduleRowsForCategory(['Phal', 'Fruit crop schedule', 'Fruit crops'], 'फल', lang),
-        fetchScheduleRowsForCategory(['Phool', 'Flower crop schedule', 'Flower crops'], 'फूल', lang),
-        fetchScheduleRowsForCategory(['Other', 'other schedule', 'Other crops'], 'अन्य', lang)
+        fetchScheduleRowsForCategory(['Schedule'], 'सब्जियां', lang),
+        fetchScheduleRowsForCategory(['Anaaj'], 'अनाज', lang),
+        fetchScheduleRowsForCategory(['Phal'], 'फल', lang),
+        fetchScheduleRowsForCategory(['Phool'], 'फूल', lang),
+        fetchScheduleRowsForCategory(['Other'], 'अन्य', lang)
       ]);
 
       const combinedRows = [
@@ -4634,6 +4646,7 @@
       parseCSV(csvText).forEach((cols) => {
         if (cols[0] && !cols[0].includes('Crop') && !cols[0].toLowerCase().includes('crop')) {
           const rawC = getStandardCropName(cols[0]);
+          if (!rawC || isCompanyOrBrandToken(rawC)) return;
           map[rawC] = {
             rawCrop: rawC,
             soil: cleanExtraIdTokens(cols[1] || ''),
@@ -4693,50 +4706,33 @@
     function parseProtectionCSV(text, defaultCategoryName = 'सब्जियां') {
       if (!text) return [];
       const list = [];
-      parseCSV(text).forEach((cols) => {
+      parseCSV(text).forEach((cols, idx) => {
         const rawCrop = (cols[0] || '').trim();
         const rawDisease = (cols[1] || '').trim();
         if (!rawCrop) return;
         const lowCrop = rawCrop.toLowerCase();
         const lowDisease = rawDisease.toLowerCase();
         if (
+          idx === 0 ||
           lowCrop === 'crop' ||
+          lowCrop === '(crop)' ||
           lowCrop === 'a' ||
           lowCrop.includes('फसल') ||
           lowDisease.includes('b (disease') ||
-          lowDisease === 'disease'
+          lowDisease === 'disease' ||
+          isCompanyOrBrandToken(rawCrop)
         ) {
           return;
         }
 
-        let imgUrl = '';
-        let categoryText = '';
-
-        cols.forEach((cell) => {
-          const val = (cell || '').trim();
-          if (!val) return;
-          if (val.startsWith('http')) {
-            if (!imgUrl) imgUrl = val;
-          } else if (
-            val.includes('सब्ज') || val.includes('veg') ||
-            val.includes('अनाज') || val.includes('grain') || val.includes('cereal') ||
-            val.includes('फल') || val.includes('fruit') ||
-            val.includes('फूल') || val.includes('flower') ||
-            val.includes('अन्य') || val.includes('other')
-          ) {
-            categoryText = normalizeCategoryKey(val);
-          }
-        });
-
-        if (!categoryText && cols[6]) {
-          const c6 = cols[6].trim();
-          if (!c6.startsWith('http') && c6) {
-            categoryText = normalizeCategoryKey(c6);
-          }
-        }
+        const imgUrl = (cols[4] && cols[4].trim().startsWith('http')) ? cols[4].trim() : '';
+        const rawCatG = (cols[6] || '').trim();
+        const categoryText = (rawCatG && !rawCatG.startsWith('http'))
+          ? normalizeCategoryKey(rawCatG)
+          : defaultCategoryName;
 
         const stdCrop = getStandardCropName(rawCrop);
-        if (!stdCrop) return;
+        if (!stdCrop || isCompanyOrBrandToken(stdCrop)) return;
 
         list.push({
           crop: stdCrop,
@@ -4744,7 +4740,7 @@
           symptoms: cleanExtraIdTokens(cols[2] || ''),
           cure: cleanExtraIdTokens(cols[3] || ''),
           photo: imgUrl,
-          category: categoryText || defaultCategoryName
+          category: categoryText
         });
       });
       return list;
@@ -4753,7 +4749,7 @@
     function buildProtectionMapFromRows(rows) {
       const map = {};
       (rows || []).forEach((p) => {
-        if (!p || !p.category || !p.crop) return;
+        if (!p || !p.category || !p.crop || isCompanyOrBrandToken(p.crop)) return;
         if (!map[p.category]) map[p.category] = {};
         if (!map[p.category][p.crop]) map[p.category][p.crop] = [];
         map[p.category][p.crop].push({
@@ -4769,45 +4765,29 @@
     async function loadProtectionForCurrentLang(targetLang = currentLang) {
       const lang = ALLOWED_LANGUAGES.includes(targetLang) ? targetLang : 'hi';
 
-      if (!navigator.onLine) {
-        const cachedRows =
-          (Array.isArray(allProtRowsByLang[lang]) && allProtRowsByLang[lang].length > 0)
-            ? allProtRowsByLang[lang]
-            : ((Array.isArray(allProtRowsByLang['hi']) && allProtRowsByLang['hi'].length > 0)
-                ? allProtRowsByLang['hi']
-                : allProtRowsGlobal);
-        allProtRowsGlobal = Array.isArray(cachedRows) ? cachedRows : [];
-        protectionRecords = protectionRecordsByLang[lang] && Object.keys(protectionRecordsByLang[lang]).length > 0
-          ? protectionRecordsByLang[lang]
-          : buildProtectionMapFromRows(allProtRowsGlobal);
-        return protectionRecords;
-      }
+      const candidates = lang === 'hi'
+        ? ['Protection', 'Protection_hi']
+        : [`Protection_${lang}`, 'Protection', 'Protection_hi'];
 
-      const candidates = getLangSheetCandidates(['Protection'], lang);
-      let parsedRows = [];
-
-      for (const tabName of candidates) {
-        const csv = await fetchRawCSV(tabName);
-        if (csv && csv.trim().length > 0) {
-          const rows = parseProtectionCSV(csv, 'सब्जियां');
-          if (rows.length > 0) {
-            parsedRows = rows;
-            break;
+      if (navigator.onLine) {
+        for (const tabName of candidates) {
+          const csv = await fetchRawCSV(tabName);
+          if (csv && csv.trim().length > 0) {
+            const rows = parseProtectionCSV(csv, 'सब्जियां');
+            if (rows.length > 0) {
+              allProtRowsByLang[lang] = rows;
+              protectionRecordsByLang[lang] = buildProtectionMapFromRows(rows);
+              allProtRowsGlobal = rows;
+              protectionRecords = protectionRecordsByLang[lang];
+              saveOfflineSheetsSnapshot();
+              return protectionRecords;
+            }
           }
         }
       }
 
-      if (parsedRows.length > 0) {
-        allProtRowsByLang[lang] = parsedRows;
-        protectionRecordsByLang[lang] = buildProtectionMapFromRows(parsedRows);
-        allProtRowsGlobal = parsedRows;
-        protectionRecords = protectionRecordsByLang[lang];
-        saveOfflineSheetsSnapshot();
-      } else if (Array.isArray(allProtRowsByLang[lang]) && allProtRowsByLang[lang].length > 0) {
-        allProtRowsGlobal = allProtRowsByLang[lang];
-        protectionRecords = buildProtectionMapFromRows(allProtRowsGlobal);
-      }
-
+      const cachedRows = allProtRowsByLang[lang] || allProtRowsByLang['hi'] || allProtRowsGlobal || [];
+      protectionRecords = buildProtectionMapFromRows(cachedRows);
       return protectionRecords;
     }
 
@@ -5511,7 +5491,7 @@
       const filteredRecords = sheetRecords.filter(r => r.rawCategory.toLowerCase().includes(categoryName.toLowerCase()));
       const cropsSet = new Set();
       filteredRecords.forEach(r => {
-        if (r.crop && r.crop.toLowerCase() !== 'crop') {
+        if (r.crop && r.crop.toLowerCase() !== 'crop' && !isCompanyOrBrandToken(r.crop)) {
           cropsSet.add(r.crop);
         }
       });
@@ -5586,7 +5566,10 @@
       await loadProtectionForCurrentLang(currentLang);
       const container = document.getElementById('protectionCropsContainer');
       const catData = protectionRecords[categoryName] || {};
-      const cropRows = Object.keys(catData).sort().map(c => ({ origCrop: c, displayCrop: cleanExtraIdTokens(c) }));
+      const cropRows = Object.keys(catData)
+        .filter(c => c && !isCompanyOrBrandToken(c))
+        .sort()
+        .map(c => ({ origCrop: c, displayCrop: cleanExtraIdTokens(c) }));
 
       let headerTitleText = cleanExtraIdTokens(categoryName);
       if (currentLang !== 'hi' && navigator.onLine) {
@@ -5636,7 +5619,10 @@
       await loadScheduleForCurrentLang(currentLang);
       const container = document.getElementById('scheduleCropsContainer');
       const catData = scheduleRecords[categoryName] || {};
-      const cropRows = Object.keys(catData).sort().map(c => ({ origCrop: c, displayCrop: cleanExtraIdTokens(c) }));
+      const cropRows = Object.keys(catData)
+        .filter(c => c && !isCompanyOrBrandToken(c))
+        .sort()
+        .map(c => ({ origCrop: c, displayCrop: cleanExtraIdTokens(c) }));
 
       let headerTitleText = cleanExtraIdTokens(categoryName);
       if (currentLang !== 'hi' && navigator.onLine) {
@@ -6616,7 +6602,7 @@
     async function showAtoZCropsScreen(isRefresh = false) {
       await loadAtoZForCurrentLang(currentLang);
       const cropRows = Object.keys(atozGuideRecords)
-        .filter(c => c && c.toLowerCase() !== 'crop')
+        .filter(c => c && c.toLowerCase() !== 'crop' && !isCompanyOrBrandToken(c))
         .sort()
         .map(c => ({ origCrop: c, displayCrop: cleanExtraIdTokens(c), rawCrop: atozGuideRecords[c].rawCrop || c }));
       const container = document.getElementById('atozCropsContainer');
