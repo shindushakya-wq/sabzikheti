@@ -94,6 +94,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* पीली सूचना पट्टी */
     .live-ticker-bar {
       position: sticky;
       top: 56px;
@@ -102,9 +103,9 @@
       align-items: center;
       gap: 8px;
       padding: 6px 10px;
-      background: linear-gradient(90deg, #14532d 0%, #166534 50%, #15803d 100%);
-      color: #ffffff;
-      border-bottom: 1px solid rgba(134, 239, 172, 0.45);
+      background: linear-gradient(90deg, #facc15 0%, #eab308 50%, #facc15 100%);
+      color: #14532d;
+      border-bottom: 1px solid #ca8a04;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
       overflow: hidden;
       cursor: pointer;
@@ -112,8 +113,8 @@
 
     .live-ticker-badge {
       flex-shrink: 0;
-      background: #facc15;
-      color: #14532d;
+      background: #14532d;
+      color: #fef08a;
       font-size: 10.5px;
       font-weight: 800;
       padding: 3px 8px;
@@ -147,9 +148,9 @@
       display: inline-block;
       padding-right: 48px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.2px;
-      color: #f0fdf4;
+      color: #14532d;
     }
 
     @keyframes tickerScrollLeft {
@@ -160,6 +161,7 @@
     body.dark-mode .live-ticker-bar {
       background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
       border-bottom-color: #334155;
+      color: #e2e8f0;
     }
 
     body.dark-mode .live-ticker-badge {
@@ -453,7 +455,21 @@
     .seed-grid-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 3px 10px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
     .seed-discount-pill { position: absolute; top: 8px; left: 8px; background: #ea580c; color: #ffffff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
     .seed-weight-pill { position: absolute; top: 8px; right: 8px; background: rgba(15, 23, 42, 0.85); color: #ffffff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; z-index: 2; }
-    .seed-grid-img-wrap { width: 100%; height: 132px; background: #f8fafc; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; border: 1px solid #f1f5f9; }
+    .seed-out-of-stock-pill {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+      background: rgba(185, 28, 28, 0.92);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 6px;
+      border-radius: 6px;
+      text-align: center;
+      z-index: 3;
+    }
+    .seed-grid-img-wrap { position: relative; width: 100%; height: 132px; background: #f8fafc; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; border: 1px solid #f1f5f9; }
     .seed-grid-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .seed-grid-title { font-size: 13px; font-weight: 800; color: #111827; line-height: 1.35; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .seed-grid-company { font-size: 11px; font-weight: 600; color: #4b5563; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -463,6 +479,13 @@
     .seed-grid-saving-row { font-size: 11px; font-weight: 700; color: #15803d; margin-bottom: 4px; display: flex; align-items: center; gap: 3px; }
     .seed-grid-pack-row { font-size: 11px; font-weight: 700; color: #374151; margin-bottom: 7px; }
     .seed-grid-buy-btn { width: 100%; background: #4d7c0f; color: #ffffff; border: none; border-radius: 8px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; text-align: center; letter-spacing: 0.2px; }
+    .seed-grid-buy-btn.disabled-stock,
+    .btn-action.disabled-stock {
+      background: #9ca3af !important;
+      color: #ffffff !important;
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
 
     .detail-price-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin: 10px 0 12px; }
     body.dark-mode .detail-price-card { background: #162030; border-color: #334155; }
@@ -551,17 +574,29 @@
     .story-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
     .story-name { font-size: 11px; font-weight: 600; color: #374151; margin-top: 5px; max-width: 65px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .weather-card { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 14px; padding: 14px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid #bbf7d0; cursor: pointer; position: relative; overflow: hidden; transition: background 0.3s ease; }
+    /* आसमानी मौसम कार्ड */
+    .weather-card {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12);
+      border: 1px solid #7dd3fc;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
     .weather-card.night-mode,
     body.dark-mode .weather-card { background: linear-gradient(135deg, #1e2937 0%, #0f172a 100%); border-color: #334155; color: #f8fafc; }
     .weather-card.night-mode h4, .weather-card.night-mode .weather-datetime, .weather-card.night-mode .weather-temp { color: #f8fafc; }
     .weather-card.night-mode .weather-header-row { border-bottom-color: #475569; }
 
-    .weather-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #a7f3d0; padding-bottom: 6px; margin-bottom: 8px; }
-    .weather-card h4 { color: #1b5e20; font-size: 14px; font-weight: 700; }
-    .weather-datetime { font-size: 11px; color: #166534; font-weight: 600; }
+    .weather-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #7dd3fc; padding-bottom: 6px; margin-bottom: 8px; }
+    .weather-card h4 { color: #0369a1; font-size: 14px; font-weight: 700; }
+    .weather-datetime { font-size: 11px; color: #0284c7; font-weight: 600; }
     .weather-body-row { display: flex; justify-content: space-between; align-items: center; }
-    .weather-temp { font-size: 26px; font-weight: bold; color: #1b5e20; }
+    .weather-temp { font-size: 26px; font-weight: bold; color: #0369a1; }
 
     .forecast-15-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .forecast-day-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
@@ -1039,7 +1074,7 @@
     </div>
   </div>
 
-  <!-- हमेशा चलती हुई ऊपर की सूचना पट्टी (Ticket alerts) -->
+  <!-- हमेशा चलती हुई ऊपर की पीली सूचना पट्टी (Ticket alerts) -->
   <div class="live-ticker-bar" id="liveTickerBar" title="पढ़ने के लिए छूकर रोकें">
     <span class="live-ticker-badge" id="liveTickerBadge">📢 सूचना</span>
     <div class="live-ticker-viewport">
@@ -1195,6 +1230,7 @@
       <div style="background:#16a34a; color:white; min-width:38px; height:38px; border-radius:50%; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">🗣️</div>
     </div>
 
+    <!-- आसमानी मौसम कार्ड -->
     <div class="weather-card" id="weatherCardMain" onclick="showWeatherDetailScreen()">
       <div class="weather-header-row">
         <h4 id="weatherPlace">📍 श्रीगंगानगर</h4>
@@ -2419,6 +2455,21 @@
       return clean;
     }
 
+    function isVarietyOutOfStock(stockVal) {
+      const s = cleanExtraIdTokens(stockVal || '').toLowerCase();
+      if (!s) return false;
+      return (
+        s === '0' ||
+        s === 'no' ||
+        s === 'out' ||
+        s.includes('out of stock') ||
+        s.includes('sold out') ||
+        s.includes('खत्म') ||
+        s.includes('उपलब्ध नहीं') ||
+        s.includes('नहीं')
+      );
+    }
+
     function parsePriceAndDiscount(rawPrice, rawDiscount) {
       const cleanPriceStr = cleanExtraIdTokens(rawPrice || '');
       const numMatch = cleanPriceStr.replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
@@ -2474,6 +2525,10 @@
     function openSeedOrderModal(idx) {
       const v = lastVarietiesList[idx];
       if (!v) return;
+      if (v.outOfStock || isVarietyOutOfStock(v.stock)) {
+        showToast('इस किस्म का स्टॉक खत्म है, अभी ऑर्डर नहीं हो सकता');
+        return;
+      }
       activeSeedOrderItem = v;
       selectedSeedPaymentMode = "Cash on Delivery (नकद पेमेंट)";
       document.getElementById('payModeCod').classList.add('active');
@@ -2534,6 +2589,11 @@
     async function confirmSeedOrderOnWhatsApp() {
       if (!activeSeedOrderItem) return;
       const v = activeSeedOrderItem;
+      if (v.outOfStock || isVarietyOutOfStock(v.stock)) {
+        showToast('इस किस्म का स्टॉक खत्म है, अभी ऑर्डर नहीं हो सकता');
+        closeSeedOrderModal();
+        return;
+      }
       const qty = Math.max(1, parseInt(document.getElementById('orderQtyInput').value || '1', 10));
       const farmerName = cleanExtraIdTokens(document.getElementById('orderFarmerName').value || '');
       const farmerPhone = cleanExtraIdTokens(document.getElementById('orderFarmerPhone').value || '');
@@ -3060,7 +3120,7 @@
         btnSaveLocModal: "✅ स्थान सेव करें और आगे बढ़ें",
         lblRate: "मूल्य", lblSavingValue: "बचत मूल्य", lblPackWeight: "पैकेट वजन", lblAskWhatsApp: "WhatsApp पर पूछें", lblCompany: "कंपनी", lblCrop: "फसल",
         lblSegment: "सेगमेंट", lblPackSize: "माप / पैकेट वजन", lblFeatures: "विशेषताएं", lblWeight: "फल का वजन / आकार",
-        lblMaturity: "पकने का समय", lblDisease: "रोग", lblBuySeed: "खरीदे बीज", lblSaved: "सेव हुआ",
+        lblMaturity: "पकने का समय", lblDisease: "रोग", lblBuySeed: "खरीदे बीज", lblOutOfStock: "स्टॉक खत्म है", lblSaved: "सेव हुआ",
         lblRemove: "हटाएं", lblNoFav: "कोई पसंदीदा किस्म सेव नहीं है", lblSymptoms: "लक्षण", lblCure: "उपचार",
         lblTime: "समय", lblMed: "दवा", lblPurpose: "उद्देश्य", lblTech: "तकनीक", lblUse: "उपयोग", lblDose: "खुराक"
       },
@@ -3114,7 +3174,7 @@
         btnSaveLocModal: "✅ Save Location & Continue",
         lblRate: "Price", lblSavingValue: "You Save", lblPackWeight: "Pack Weight", lblAskWhatsApp: "Ask on WhatsApp", lblCompany: "Company", lblCrop: "Crop",
         lblSegment: "Segment", lblPackSize: "Pack Size / Weight", lblFeatures: "Features", lblWeight: "Fruit Weight / Size",
-        lblMaturity: "Maturity", lblDisease: "Disease", lblBuySeed: "Buy Seeds", lblSaved: "Saved",
+        lblMaturity: "Maturity", lblDisease: "Disease", lblBuySeed: "Buy Seeds", lblOutOfStock: "Out of Stock", lblSaved: "Saved",
         lblRemove: "Remove", lblNoFav: "No favorite varieties saved", lblSymptoms: "Symptoms", lblCure: "Cure",
         lblTime: "Time", lblMed: "Medicine", lblPurpose: "Purpose", lblTech: "Technical", lblUse: "Usage", lblDose: "Dosage"
       }
@@ -3545,7 +3605,7 @@
       if (currentLang === 'hi' || !navigator.onLine) return;
       const onRefresh = () => refreshActiveScreenOnTranslation();
 
-      runBackgroundTranslation(sheetRecords, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount'], onRefresh);
+      runBackgroundTranslation(sheetRecords, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount', 'stock'], onRefresh);
       runBackgroundTranslation(alertsRecords, ['title', 'desc'], onRefresh);
       runBackgroundTranslation(tipsRecords, ['title', 'desc'], onRefresh);
       runBackgroundTranslation(aiReportsRecords, ['title', 'desc'], onRefresh);
@@ -4417,6 +4477,7 @@
         const rawPrice = cleanExtraIdTokens(cols[10] || '');
         const rawPackSize = cleanExtraIdTokens(cols[11] || '');
         const rawDiscount = cleanExtraIdTokens(cols[12] || '');
+        const rawStock = cleanExtraIdTokens(cols[13] || '');
 
         return {
           idx,
@@ -4434,7 +4495,9 @@
           photos: photoList,
           price: rawPrice,
           packSize: rawPackSize,
-          discount: rawDiscount
+          discount: rawDiscount,
+          stock: rawStock,
+          outOfStock: isVarietyOutOfStock(rawStock)
         };
       }).filter(r => {
         const cLower = (r.crop || '').toLowerCase();
@@ -5616,9 +5679,9 @@
 
       if (currentLang !== 'hi' && navigator.onLine) {
         await translateUIBundleToCurrentLang();
-        await translateObjectListNow(list, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount'], currentLang);
+        await translateObjectListNow(list, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount', 'stock'], currentLang);
       } else if (currentLang !== 'hi') {
-        applyCachedStringsToObjectList(list, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount']);
+        applyCachedStringsToObjectList(list, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount', 'stock']);
       }
 
       const t = getT();
@@ -5663,6 +5726,7 @@
     function buildSeedGridCardHtml(v, idx, t) {
       const pInfo = parsePriceAndDiscount(v.price, v.discount);
       const packLabel = formatPacketWeightLabel(v.packSize);
+      const outStock = Boolean(v.outOfStock || isVarietyOutOfStock(v.stock));
       const imgSrc = (v.photos && v.photos.length > 0 && v.photos[0].startsWith('http'))
         ? v.photos[0]
         : (getSheetCropPhotoUrl(v.crop) || getMappedCropImageUrl(v.crop) || '');
@@ -5680,6 +5744,10 @@
         ? `<span class="seed-weight-pill">📦 ${escapeHtml(packLabel)}</span>`
         : '';
 
+      const outOfStockBadgeHtml = outStock
+        ? `<div class="seed-out-of-stock-pill">❌ ${escapeHtml(t.lblOutOfStock || 'स्टॉक खत्म है')}</div>`
+        : '';
+
       const savingHtml = pInfo.hasDiscount
         ? `<div class="seed-grid-saving-row">🏷️ ${escapeHtml(t.lblSavingValue)} ₹${pInfo.savingAmount}</div>`
         : '';
@@ -5692,11 +5760,18 @@
         ? `<img src="${imgSrc.replace(/"/g, '&quot;')}" alt="${escapeHtml(v.variety || v.crop || '')}" loading="lazy" onerror="this.remove()">`
         : `<span style="font-size:38px;">${getCropEmoji(v.crop)}</span>`;
 
+      const buyBtnHtml = outStock
+        ? `<button type="button" class="seed-grid-buy-btn disabled-stock" disabled aria-disabled="true" onclick="event.stopPropagation(); showToast('इस किस्म का स्टॉक खत्म है, अभी ऑर्डर नहीं हो सकता');">❌ ${escapeHtml(t.lblOutOfStock || 'स्टॉक खत्म है')}</button>`
+        : `<button type="button" class="seed-grid-buy-btn" onclick="event.stopPropagation(); openSeedOrderModal(${idx})">🛒 ${escapeHtml(t.lblBuySeed)}</button>`;
+
       return `
         <div class="seed-grid-card" onclick="openSingleVarietyDetail(${idx})">
           ${discountBadgeHtml}
           ${weightBadgeHtml}
-          <div class="seed-grid-img-wrap">${imgHtml}</div>
+          <div class="seed-grid-img-wrap">
+            ${imgHtml}
+            ${outOfStockBadgeHtml}
+          </div>
           <div>
             <div class="seed-grid-title">${cardTitle}</div>
             <div class="seed-grid-company">${escapeHtml(v.company || '')}</div>
@@ -5704,7 +5779,7 @@
             ${savingHtml}
             ${packInfoHtml}
           </div>
-          <button type="button" class="seed-grid-buy-btn" onclick="event.stopPropagation(); openSeedOrderModal(${idx})">🛒 ${escapeHtml(t.lblBuySeed)}</button>
+          ${buyBtnHtml}
         </div>`;
     }
 
@@ -5718,10 +5793,10 @@
       if (currentLang !== 'hi' && navigator.onLine) {
         await translateUIBundleToCurrentLang();
         headerTitleText = cleanExtraIdTokens(await translateSheetText(title, currentLang));
-        await translateObjectListNow(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount'], currentLang);
+        await translateObjectListNow(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount', 'stock'], currentLang);
       } else if (currentLang !== 'hi') {
         headerTitleText = cleanExtraIdTokens(getCachedTranslation(title, currentLang) || title);
-        applyCachedStringsToObjectList(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount']);
+        applyCachedStringsToObjectList(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount', 'stock']);
       }
 
       const t = getT();
@@ -5777,13 +5852,14 @@
 
       if (currentLang !== 'hi' && navigator.onLine) {
         await translateUIBundleToCurrentLang();
-        await translateObjectListNow(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount'], currentLang);
+        await translateObjectListNow(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount', 'stock'], currentLang);
       } else if (currentLang !== 'hi') {
-        applyCachedStringsToObjectList(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount']);
+        applyCachedStringsToObjectList(renderItems, ['company', 'crop', 'variety', 'segment', 'features', 'weight', 'maturity', 'resistance', 'packSize', 'price', 'discount', 'stock']);
       }
 
       const v = renderItems[0];
       const moreTranslatedItems = renderItems.slice(1);
+      const outStock = Boolean(origItem.outOfStock || isVarietyOutOfStock(origItem.stock) || v.outOfStock || isVarietyOutOfStock(v.stock));
 
       const t = getT();
       const favs = JSON.parse(localStorage.getItem('farmer_favorites') || '[]');
@@ -5808,6 +5884,14 @@
       const packLineHtml = packLabel
         ? `<div class="detail-pack-line"><span>📦 ${escapeHtml(t.lblPackWeight)}:</span> <span class="detail-pack-pill">${escapeHtml(packLabel)}</span></div>`
         : '';
+
+      const stockStatusLineHtml = outStock
+        ? `<div class="detail-saving-line" style="color:#b91c1c;">❌ ${escapeHtml(t.lblOutOfStock || 'स्टॉक खत्म है')} — अभी ऑर्डर बंद है</div>`
+        : '';
+
+      const detailBuyBtnHtml = outStock
+        ? `<button type="button" class="btn-action disabled-stock" style="flex:2;" disabled aria-disabled="true" onclick="showToast('इस किस्म का स्टॉक खत्म है, अभी ऑर्डर नहीं हो सकता')">❌ ${escapeHtml(t.lblOutOfStock || 'स्टॉक खत्म है')}</button>`
+        : `<button type="button" class="btn-action btn-wa" style="flex:2;" onclick="openSeedOrderModal(${idx})">🛒 ${escapeHtml(t.lblBuySeed)}</button>`;
 
       let moreVarietiesHtml = '';
       if (fallbackRaw.length > 0) {
@@ -5837,6 +5921,7 @@
           <div class="var-header-row">
             <span class="badge-variety">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)}</span>
             <span class="badge-company">${escapeHtml(v.company)}</span>
+            ${outStock ? `<span class="badge-discount" style="background:#fef2f2; color:#b91c1c; border-color:#fca5a5;">❌ ${escapeHtml(t.lblOutOfStock || 'स्टॉक खत्म है')}</span>` : ''}
             ${pInfo.hasDiscount ? `<span class="badge-discount">${escapeHtml(pInfo.discountLabel)}</span>` : ''}
           </div>
           <div class="var-title">${getCropEmoji(v.crop)} ${escapeHtml(v.variety)} (${escapeHtml(v.crop)})</div>
@@ -5845,6 +5930,7 @@
             <div class="detail-price-main">${rateMainHtml}</div>
             ${savingLineHtml}
             ${packLineHtml}
+            ${stockStatusLineHtml}
           </div>
 
           <div class="var-info-row">🏢 <b>${escapeHtml(t.lblCompany)}:</b> <span>${escapeHtml(v.company || '-')}</span></div>
@@ -5857,7 +5943,7 @@
           <div class="var-info-row">🛡️ <b>${escapeHtml(t.lblDisease)}:</b> <span>${escapeHtml(v.resistance || '-')}</span></div>
 
           <div style="display:flex; gap:8px; margin-top:14px;">
-            <button type="button" class="btn-action btn-wa" style="flex:2;" onclick="openSeedOrderModal(${idx})">🛒 ${escapeHtml(t.lblBuySeed)}</button>
+            ${detailBuyBtnHtml}
             <button type="button" class="btn-action bookmark-btn ${savedClass}" style="flex:1;" onclick="toggleBookmark(${escapeJsArg(origItem.variety)}, this)">${escapeHtml(saveBtnText)}</button>
           </div>
         </div>
