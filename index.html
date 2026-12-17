@@ -274,11 +274,11 @@
     body.dark-mode p, body.dark-mode span, body.dark-mode label,
     body.dark-mode b, body.dark-mode strong, body.dark-mode div { color: inherit; }
 
-    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .scroll-top-btn, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card, .brand-grid-card {
+    button, .menu-box, .list-item, .social-link, .btn-action, .fab-solution, .scroll-top-btn, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card, .brand-grid-card, .footer-tap-btn, .footer-nav-link, .footer-social-btn, .footer-legal-link {
       transition: transform 0.1s ease, opacity 0.1s ease;
       cursor: pointer;
     }
-    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .scroll-top-btn:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active, .visual-tile-card:active, .brand-grid-card:active {
+    button:active, .menu-box:active, .list-item:active, .social-link:active, .btn-action:active, .fab-solution:active, .scroll-top-btn:active, .story-item:active, .video-card-item:active, .upload-opt-btn:active, .lang-choice-btn:active, .seed-grid-card:active, .visual-tile-card:active, .brand-grid-card:active, .footer-tap-btn:active, .footer-nav-link:active, .footer-social-btn:active, .footer-legal-link:active {
       transform: scale(0.97);
       opacity: 0.9;
     }
@@ -679,47 +679,222 @@
     .link-yt { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
     .link-fb { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
 
-    /* किनारे से किनारे और नीचे तक पूरी चौड़ाई वाला फ़ोटो सेक्शन */
+    /* होम के अंत में लेयर्ड ऐप फ़ुटर: Layer 1 नॉन-क्लिकेबल बैकग्राउंड फ़ोटो, Layer 2 डार्क ग्रीन ओवरले, Layer 3 इंटरैक्टिव लिंक/बटन */
     .farm-footer-scene {
-      margin-top: 14px;
+      position: relative;
+      margin-top: 16px;
       margin-left: -14px;
       margin-right: -14px;
       margin-bottom: 0;
       border-radius: 0;
       overflow: hidden;
-      background: #dcfce7;
-      border-top: 1px solid #86efac;
-      box-shadow: none;
-      padding: 0;
+      background-color: #14532d;
+      border-top: 2px solid #16a34a;
+      color: #ffffff;
     }
 
-    .farm-footer-caption {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: #14532d;
-      padding: 8px 10px;
-      background: rgba(255, 255, 255, 0.78);
+    .footer-layer-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .farm-footer-img {
-      display: block;
+    .footer-layer-bg img {
       width: 100%;
-      max-width: 100%;
-      height: auto;
-      border-radius: 0;
+      height: 100%;
       object-fit: cover;
+      object-position: center bottom;
+      display: block;
+      pointer-events: none;
+      user-select: none;
     }
 
-    body.dark-mode .farm-footer-scene {
-      background: #1e293b;
-      border-top-color: #334155;
-      box-shadow: none;
+    .footer-layer-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 54, 29, 0.92) 0%,
+        rgba(14, 62, 33, 0.84) 48%,
+        rgba(8, 36, 19, 0.92) 100%
+      );
     }
 
-    body.dark-mode .farm-footer-caption {
-      color: #86efac;
-      background: rgba(15, 23, 42, 0.8);
+    .footer-layer-content {
+      position: relative;
+      z-index: 3;
+      padding: 18px 16px 20px;
+      color: #ffffff;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #15803d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+
+    .footer-brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .footer-brand-tagline {
+      font-size: 12px;
+      color: #dcfce7;
+      margin-top: 2px;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .footer-social-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-col-heading {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      pointer-events: none;
+    }
+
+    .footer-link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .footer-nav-link {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .footer-nav-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-meta-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #f1f5f9;
+    }
+
+    .footer-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #f1f5f9;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .footer-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ecfdf5;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .footer-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 10px;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-legal-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+      font-size: 11px;
+      text-decoration: underline;
     }
 
     @keyframes pulseFab {
@@ -1334,19 +1509,84 @@
       </div>
     </div>
 
-    <!-- किनारे से किनारे और नीचे तक पूरी चौड़ाई वाला फ़ोटो सेक्शन -->
-    <div class="farm-footer-scene" id="farmFooterScene">
-      <div class="farm-footer-caption" id="txtFarmFooterCaption">🌱 खुशहाल किसान • समृद्ध फसल</div>
-      <img
-        id="farmFooterImg"
-        class="farm-footer-img"
-        src="https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=800"
-        alt="किसान, ट्रैक्टर और खेत"
-        loading="lazy"
-        onclick="openImageModal(this.src)"
-        onerror="this.src='https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800'"
-      >
-    </div>
+    <!-- होम के सबसे आखिर में लेयर्ड ऐप फ़ुटर (Google Sheet से जुड़ा हुआ) -->
+    <footer class="farm-footer-scene" id="farmFooterScene" aria-label="App Footer">
+      <!-- Layer 1: नॉन-क्लिकेबल बैकग्राउंड फ़ोटो -->
+      <div class="footer-layer-bg" aria-hidden="true">
+        <img
+          id="farmFooterImg"
+          src="https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=800"
+          alt=""
+          loading="lazy"
+          onerror="this.src='https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800'"
+        >
+      </div>
+
+      <!-- Layer 2: डार्क ग्रीन पारदर्शी ग्रेडिएंट ओवरले -->
+      <div class="footer-layer-overlay" aria-hidden="true"></div>
+
+      <!-- Layer 3: मुख्य इंटरैक्टिव बटन व लिंक -->
+      <div class="footer-layer-content">
+        <div class="footer-brand-row">
+          <div class="footer-brand-badge">🌱</div>
+          <div>
+            <div class="footer-brand-title" id="footerBrandTitle">CROP & SABZI DOCTOR</div>
+            <div class="footer-brand-tagline" id="footerBrandTagline">Let's do farming together</div>
+          </div>
+        </div>
+
+        <div class="footer-social-row">
+          <a id="footerFbLink" href="https://www.facebook.com/share/19joE3v9ib/" target="_blank" class="footer-social-btn" title="Facebook">f</a>
+          <a id="footerIgLink" href="https://www.instagram.com/" target="_blank" class="footer-social-btn" title="Instagram">◎</a>
+          <a id="footerYtLink" href="https://www.youtube.com/@NMGKISAN" target="_blank" class="footer-social-btn" title="YouTube">▶</a>
+          <a id="footerWaLink" href="https://wa.me/916378475002" target="_blank" class="footer-social-btn" title="WhatsApp">💬</a>
+        </div>
+
+        <div class="footer-links-grid">
+          <div>
+            <div class="footer-col-heading" id="footerColQuick">Quick Links</div>
+            <ul class="footer-link-list">
+              <li><button type="button" class="footer-nav-link" onclick="showAllCategoriesScreen()" id="fLinkShopSeeds">Shop Seeds</button></li>
+              <li><button type="button" class="footer-nav-link" onclick="showAtoZCropsScreen()" id="fLinkAboutUs">About Us</button></li>
+              <li><button type="button" class="footer-nav-link" onclick="openAdvisorFormScreen()" id="fLinkContact">Contact</button></li>
+              <li><button type="button" class="footer-nav-link" onclick="showExpertAdviceScreen()" id="fLinkFaqs">FAQs</button></li>
+              <li><button type="button" class="footer-nav-link" onclick="openFarmerDiscussionScreen()" id="fLinkAgriBlogs">Agri Blogs</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-heading" id="footerColSupport">Support</div>
+            <ul class="footer-link-list">
+              <li><button type="button" class="footer-nav-link" onclick="showTrackOrderScreen()" id="fLinkTrackOrder">Track Order</button></li>
+              <li><button type="button" class="footer-nav-link" onclick="showPrivacyPolicyScreen()" id="fLinkShipping">Shipping Policy</button></li>
+              <li><button type="button" class="footer-nav-link" onclick="showPrivacyPolicyScreen()" id="fLinkReturn">Return & Refund</button></li>
+              <li><button type="button" class="footer-nav-link" onclick="showPrivacyPolicyScreen()" id="fLinkTerms">Terms of Service</button></li>
+              <li><button type="button" class="footer-nav-link" onclick="showPrivacyPolicyScreen()" id="fLinkPrivacy">Privacy Policy</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-meta-box" id="footerMetaBox">
+          <div class="footer-meta-item" id="footerDeliveryRow">
+            <span>📍</span>
+            <span id="footerDeliveryText">All India Delivery</span>
+          </div>
+        </div>
+
+        <div class="footer-trust-strip" id="footerTrustStrip">
+          <span id="txtFarmFooterCaption">✓ Tested Seeds • ✓ All India Delivery • ✓ Expert Support</span>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <span id="footerCopyrightText">© 2026 Crop & Sabzi Doctor</span>
+          <div class="footer-legal-links">
+            <button type="button" class="footer-legal-link" onclick="showPrivacyPolicyScreen()" id="footerBottomPrivacy">Privacy Policy</button>
+            <span>•</span>
+            <button type="button" class="footer-legal-link" onclick="showPrivacyPolicyScreen()" id="footerBottomTerms">Terms & Conditions</button>
+          </div>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- SCREEN: सलाहकार फॉर्म स्क्रीन -->
@@ -1837,6 +2077,7 @@
     let sheetRecords = [];
     let cropPhotoSheetMap = {};
     let buttonPhotoMap = {};
+    let footerConfigMap = {};
     let categoryPhotoMap = {};
     let companyPhotoMap = {};
     let bannerRecords = [];
@@ -2773,7 +3014,7 @@
     function normalizeMenuKey(rawKey) {
       if (!rawKey) return '';
       const k = rawKey.trim().toLowerCase();
-      if (k === 'farmfooterphoto' || k === 'farm_footer_photo' || k === 'footerphoto' || k.includes('footer')) return 'farmFooterPhoto';
+      if (k === 'farmfooterphoto' || k === 'farm_footer_photo' || k === 'footerphoto' || k === 'bg_photo' || k.includes('footer')) return 'farmFooterPhoto';
       if (k === 'gcrops' || k.includes('variety') || k.includes('किस्मे')) return 'gCrops';
       if (k === 'gprot' || k.includes('protect') || k.includes('सुरक्षा')) return 'gProt';
       if (k === 'gsched' || k.includes('sched') || k.includes('शेड्यूल')) return 'gSched';
@@ -2813,12 +3054,79 @@
       return map;
     }
 
-    function applyFarmFooterPhotoFromSheet() {
+    function parseFooterConfigCSV(text) {
+      const map = {};
+      if (!text) return map;
+      parseCSV(text).forEach((cols, idx) => {
+        const rawKey = cleanExtraIdTokens(cols[0] || '').toLowerCase();
+        const val = cleanExtraIdTokens(cols[1] || '');
+        if (!rawKey || !val) return;
+        if (idx === 0 && (rawKey === 'key' || rawKey === 'कुंजी' || rawKey === 'field')) return;
+        map[rawKey] = val;
+      });
+      return map;
+    }
+
+    function applyFarmFooterFromSheet() {
       const footerImgEl = document.getElementById('farmFooterImg');
-      if (!footerImgEl) return;
-      const sheetUrl = (buttonPhotoMap.farmFooterPhoto || buttonPhotoMap.farm_footer_photo || buttonPhotoMap.footerPhoto || '').trim();
-      if (sheetUrl && sheetUrl.startsWith('http')) {
-        footerImgEl.src = sheetUrl;
+      const sheetBgPhoto = (
+        footerConfigMap.bg_photo ||
+        footerConfigMap.footer_photo ||
+        footerConfigMap.photo ||
+        buttonPhotoMap.farmFooterPhoto ||
+        buttonPhotoMap.farm_footer_photo ||
+        buttonPhotoMap.footerPhoto ||
+        ''
+      ).trim();
+
+      if (footerImgEl && sheetBgPhoto.startsWith('http')) {
+        footerImgEl.src = sheetBgPhoto;
+      }
+
+      const setElText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val) el.innerText = val;
+      };
+
+      if (footerConfigMap.brand_name || footerConfigMap.title) {
+        setElText('footerBrandTitle', footerConfigMap.brand_name || footerConfigMap.title);
+      }
+      if (footerConfigMap.tagline || footerConfigMap.subtitle) {
+        setElText('footerBrandTagline', footerConfigMap.tagline || footerConfigMap.subtitle);
+      }
+      if (footerConfigMap.delivery_text || footerConfigMap.location_text) {
+        setElText('footerDeliveryText', footerConfigMap.delivery_text || footerConfigMap.location_text);
+      }
+      if (footerConfigMap.badges_text || footerConfigMap.trust_text || footerConfigMap.caption) {
+        setElText('txtFarmFooterCaption', footerConfigMap.badges_text || footerConfigMap.trust_text || footerConfigMap.caption);
+      }
+      if (footerConfigMap.copyright_text || footerConfigMap.copyright) {
+        setElText('footerCopyrightText', footerConfigMap.copyright_text || footerConfigMap.copyright);
+      }
+
+      const setLinkHref = (id, url) => {
+        const el = document.getElementById(id);
+        if (el && url && url.startsWith('http')) el.href = url;
+      };
+      setLinkHref('footerFbLink', footerConfigMap.facebook_url || footerConfigMap.fb_url);
+      setLinkHref('footerIgLink', footerConfigMap.instagram_url || footerConfigMap.ig_url);
+      setLinkHref('footerYtLink', footerConfigMap.youtube_url || footerConfigMap.yt_url);
+      setLinkHref('footerWaLink', footerConfigMap.whatsapp_url || footerConfigMap.wa_url);
+
+      const metaBox = document.getElementById('footerMetaBox');
+      if (metaBox) {
+        const extraRows = [];
+        const phoneVal = (footerConfigMap.phone || footerConfigMap.contact_phone || '').trim();
+        const emailVal = (footerConfigMap.email || footerConfigMap.contact_email || '').trim();
+        if (phoneVal) {
+          extraRows.push(`<a class="footer-meta-item" href="tel:${escapeHtml(phoneVal)}"><span>📞</span><span>${escapeHtml(phoneVal)}</span></a>`);
+        }
+        if (emailVal) {
+          extraRows.push(`<a class="footer-meta-item" href="mailto:${escapeHtml(emailVal)}"><span>✉️</span><span>${escapeHtml(emailVal)}</span></a>`);
+        }
+        const delText = document.getElementById('footerDeliveryText')?.innerText || 'All India Delivery';
+        extraRows.push(`<div class="footer-meta-item" id="footerDeliveryRow"><span>📍</span><span id="footerDeliveryText">${escapeHtml(delText)}</span></div>`);
+        metaBox.innerHTML = extraRows.join('');
       }
     }
 
@@ -3041,7 +3349,7 @@
     }
 
     function renderGridButtonPhotos() {
-      applyFarmFooterPhotoFromSheet();
+      applyFarmFooterFromSheet();
       MENU_BUTTON_KEYS.forEach(key => {
         const cardEl = document.getElementById(`menuCard_${key}`);
         const iconEl = document.getElementById(`menuIcon_${key}`);
@@ -3090,7 +3398,7 @@
         gDisc: "किसान चर्चा", gAdv: "सलाहकार", gComp: "All Brands", gChem: "दवाइयाँ Chemicals", gServ: "Other सेवाएं",
         txtPlaySub: "हमें प्ले स्टोर पर रेट करें और ऐप शेयर करें।", txtRateBtn: "रेट करें",
         txtVideoHead: "📺 ताज़ा कृषि वीडियो व रील्स", txtSeeAll: "सभी देखें >", txtSocialHead: "हमारे साथ सोशल मीडिया पर जुड़ें",
-        farmFooterCaption: "🌱 खुशहाल किसान • समृद्ध फसल",
+        farmFooterCaption: "✓ Tested Seeds • ✓ All India Delivery • ✓ Expert Support",
         fabText: "तुरंत समाधान", navHome: "होम", navCrops: "किस्में", navSched: "शेड्यूल", navProt: "सुरक्षा", navHelp: "सलाहकार",
         cropsTitle: "सभी किस्में", protTitle: "फसल सुरक्षा", schedTitle: "स्प्रे शेड्यूल", compTitle: "All Brands",
         chemTitle: "दवाइयाँ Chemicals", mandiTitle: "मंडी भाव", weatherTitle: "मौसम", profileTitle: "किसान प्रोफाइल",
@@ -3144,7 +3452,7 @@
         gDisc: "Farmer Discussion", gAdv: "Advisor", gComp: "All Brands", gChem: "Chemicals & Medicines", gServ: "Other Services",
         txtPlaySub: "Rate us on Play Store and share app.", txtRateBtn: "Rate Us",
         txtVideoHead: "📺 Latest Agri Videos & Reels", txtSeeAll: "See All >", txtSocialHead: "Connect with us on Social Media",
-        farmFooterCaption: "🌱 Happy Farmer • Prosperous Harvest",
+        farmFooterCaption: "✓ Tested Seeds • ✓ All India Delivery • ✓ Expert Support",
         fabText: "Instant Solution", navHome: "Home", navCrops: "Varieties", navSched: "Schedule", navProt: "Protection", navHelp: "Advisor",
         cropsTitle: "All Varieties", protTitle: "Crop Protection", schedTitle: "Spray Schedule", compTitle: "All Brands",
         chemTitle: "Chemicals", mandiTitle: "Mandi Prices", weatherTitle: "Weather", profileTitle: "Farmer Profile",
@@ -3208,7 +3516,7 @@
       try {
         const payload = {
           savedAt: Date.now(),
-          sheetRecords, cropPhotoSheetMap, buttonPhotoMap, categoryPhotoMap, companyPhotoMap, bannerRecords,
+          sheetRecords, cropPhotoSheetMap, buttonPhotoMap, footerConfigMap, categoryPhotoMap, companyPhotoMap, bannerRecords,
           scheduleRecords, scheduleRecordsByLang, protectionRecords, protectionRecordsByLang,
           chemicalsRecords, chemicalsRecordsByLang,
           alertsRecords, tipsRecords, aiReportsRecords, dailyStories,
@@ -3229,6 +3537,7 @@
         sheetRecords = Array.isArray(data.sheetRecords) ? data.sheetRecords : [];
         cropPhotoSheetMap = data.cropPhotoSheetMap && typeof data.cropPhotoSheetMap === 'object' ? data.cropPhotoSheetMap : {};
         buttonPhotoMap = data.buttonPhotoMap && typeof data.buttonPhotoMap === 'object' ? data.buttonPhotoMap : {};
+        footerConfigMap = data.footerConfigMap && typeof data.footerConfigMap === 'object' ? data.footerConfigMap : {};
         categoryPhotoMap = data.categoryPhotoMap && typeof data.categoryPhotoMap === 'object' ? data.categoryPhotoMap : {};
         companyPhotoMap = data.companyPhotoMap && typeof data.companyPhotoMap === 'object' ? data.companyPhotoMap : {};
         bannerRecords = Array.isArray(data.bannerRecords) ? data.bannerRecords : [];
@@ -3702,7 +4011,9 @@
       setText('txtVideoHead', t.txtVideoHead);
       setText('txtSeeAll', t.txtSeeAll);
       setText('txtSocialHead', t.txtSocialHead);
-      setText('txtFarmFooterCaption', t.farmFooterCaption || '🌱 खुशहाल किसान • समृद्ध फसल');
+      if (!footerConfigMap.badges_text && !footerConfigMap.trust_text && !footerConfigMap.caption) {
+        setText('txtFarmFooterCaption', t.farmFooterCaption || '✓ Tested Seeds • ✓ All India Delivery • ✓ Expert Support');
+      }
       setText('fabText', t.fabText);
       setText('navHome', t.navHome);
       setText('navCrops', t.navCrops);
@@ -4951,13 +5262,14 @@
       showLoader();
       try {
         const [
-          csvSheet1, csvCropPhotos, csvButtonPhotos, csvCategoryPhotos, csvCompanyPhotos, csvBanners, csvPriv, csvTicketAlerts, csvNotif,
+          csvSheet1, csvCropPhotos, csvButtonPhotos, csvFooterConfig, csvCategoryPhotos, csvCompanyPhotos, csvBanners, csvPriv, csvTicketAlerts, csvNotif,
           csvStories, csvVideos,
           csvAlerts1, csvAlerts2, csvTips1, csvTips2, csvDiagnosis
         ] = await Promise.all([
           fetchRawCSV('Sheet1'),
           fetchRawCSV('CropPhotos'),
           fetchRawCSV('ButtonPhotos'),
+          fetchRawCSV('FooterConfig'),
           fetchRawCSV('CategoryPhotos'),
           fetchRawCSV('CompanyPhotos'),
           fetchRawCSV('Banners'),
@@ -4989,6 +5301,12 @@
         if (Object.keys(parsedButtonPhotos).length > 0) {
           buttonPhotoMap = parsedButtonPhotos;
         }
+
+        const parsedFooterConfig = parseFooterConfigCSV(csvFooterConfig);
+        if (Object.keys(parsedFooterConfig).length > 0) {
+          footerConfigMap = parsedFooterConfig;
+        }
+
         renderGridButtonPhotos();
 
         const parsedCategoryPhotos = parseCategoryPhotosCSV(csvCategoryPhotos);
