@@ -201,27 +201,71 @@
     body.dark-mode .visual-tile-label,
     body.dark-mode .brand-grid-title { color: #f8fafc; }
 
-    /* वैरायटी इमेज रैपर्स: मिंट-ग्रीन वेव बैकग्राउंड (सभी फसलों की वैरायटी में लागू) */
+    /* सभी वैरायटी + कैटेगरी/ब्रांड इमेज बॉक्सेस: मिंट-क्रीम + ग्रीन वेव बैकग्राउंड */
     .seed-grid-img-wrap,
     .var-carousel-slide,
-    .variety-detail-img-wrap {
-      background-color: #eef7f1;
-      background-image:
-        radial-gradient(circle at 50% 20%, #f6fbf8 0%, #e7f5ec 68%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0,44 Q115,6 235,48 T400,32 L400,120 L0,120 Z' fill='%2388be96' fill-opacity='0.52'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: bottom center;
-      background-size: 100% 44%;
+    .variety-detail-img-wrap,
+    .visual-tile-img-box,
+    .brand-grid-logo-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #eff7f1 0%, #e4f2e8 58%, #98c7a3 58%, #85b992 100%);
+      border-radius: 12px;
     }
+
+    .seed-grid-img-wrap::before,
+    .var-carousel-slide::before,
+    .variety-detail-img-wrap::before,
+    .visual-tile-img-box::before,
+    .brand-grid-logo-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: 100% 52%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C105,6 215,78 400,28 L400,120 L0,120 Z' fill='%2388be96' fill-opacity='0.78'/%3E%3C/svg%3E");
+    }
+
+    .seed-grid-img-wrap > img,
+    .var-carousel-slide > img,
+    .variety-detail-img-wrap > img,
+    .visual-tile-img-box > img,
+    .brand-grid-logo-box > img {
+      position: relative;
+      z-index: 1;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 8px 14px rgba(20, 83, 45, 0.16));
+    }
+
+    .no-blend { mix-blend-mode: normal !important; }
 
     body.dark-mode .seed-grid-img-wrap,
     body.dark-mode .var-carousel-slide,
-    body.dark-mode .variety-detail-img-wrap {
-      background-color: #0f172a;
-      background-image:
-        radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 72%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0,44 Q115,6 235,48 T400,32 L400,120 L0,120 Z' fill='%2316a34a' fill-opacity='0.22'/%3E%3C/svg%3E");
+    body.dark-mode .variety-detail-img-wrap,
+    body.dark-mode .visual-tile-img-box,
+    body.dark-mode .brand-grid-logo-box {
+      background: linear-gradient(180deg, #13221b 0%, #0f172a 100%);
       border-color: #334155;
+    }
+
+    body.dark-mode .seed-grid-img-wrap::before,
+    body.dark-mode .var-carousel-slide::before,
+    body.dark-mode .variety-detail-img-wrap::before,
+    body.dark-mode .visual-tile-img-box::before,
+    body.dark-mode .brand-grid-logo-box::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C105,6 215,78 400,28 L400,120 L0,120 Z' fill='%2316a34a' fill-opacity='0.24'/%3E%3C/svg%3E");
+    }
+
+    body.dark-mode .seed-grid-img-wrap > img,
+    body.dark-mode .var-carousel-slide > img,
+    body.dark-mode .variety-detail-img-wrap > img,
+    body.dark-mode .visual-tile-img-box > img,
+    body.dark-mode .brand-grid-logo-box > img {
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
     }
 
     body.dark-mode .pest-alert-card { background-color: #2a161d; border-color: #7f1d1d; border-left-color: #ef4444; }
@@ -280,54 +324,18 @@
       opacity: 0.9;
     }
 
-    .cat-mini-search {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid #e5e7eb;
-      background: #ffffff;
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-    }
-
+    .cat-mini-search { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #e5e7eb; background: #ffffff; font-size: 14px; outline: none; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03); }
     .visual-card-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
     .visual-card-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
     .brand-grid-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 
-    .brand-grid-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 8px 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 92px;
-    }
-
-    .brand-grid-logo-box { width: 100%; height: 52px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; overflow: hidden; padding: 2px; }
+    .brand-grid-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 92px; }
+    .brand-grid-logo-box { width: 100%; height: 52px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; padding: 2px; }
     .brand-grid-logo-box img { max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; display: block; }
     .brand-grid-title { font-size: 11.5px; font-weight: 700; color: #1f2937; line-height: 1.2; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-    .visual-tile-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      padding: 10px 8px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-    }
-
-    .visual-tile-img-box { width: 100%; height: 112px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; }
+    .visual-tile-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 10px 8px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+    .visual-tile-img-box { width: 100%; height: 112px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
     .visual-card-grid-4 .visual-tile-img-box { height: 64px; margin-bottom: 6px; }
     .visual-tile-img-box img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
     .visual-tile-label { font-size: 14px; font-weight: 700; color: #1f2937; line-height: 1.25; word-break: break-word; }
@@ -491,14 +499,7 @@
     .card-services { background: #f1f5f9; border-color: #cbd5e1; } .card-services h3 { color: #334155; }
 
     /* YouTube Reels / Shorts कैरोसेल */
-    .reels-section-card {
-      background: #2e6b3e;
-      border-radius: 18px;
-      padding: 12px 0 14px;
-      margin-bottom: 15px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-      border: 1px solid #1b5e20;
-    }
+    .reels-section-card { background: #2e6b3e; border-radius: 18px; padding: 12px 0 14px; margin-bottom: 15px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); border: 1px solid #1b5e20; }
     .reels-section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 14px 10px; color: #ffffff; }
     .reels-carousel-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0 14px; -webkit-overflow-scrolling: touch; }
     .reels-carousel-track::-webkit-scrollbar { display: none; }
@@ -576,12 +577,10 @@
     .arrow { color: #9ca3af; font-weight: bold; }
 
     .variety-card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 16px; border: 1px solid #e5e7eb; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-
     .var-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
     .badge-variety { background: #e8f5e9; color: #1b5e20; font-size: 12px; padding: 4px 10px; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #bbf7d0; }
     .badge-company { background: #eff6ff; color: #1d4ed8; font-size: 12px; padding: 4px 10px; border-radius: 8px; font-weight: 700; display: inline-block; border: 1px solid #bfdbfe; }
     .badge-discount { background: #fff7ed; color: #ea580c; font-size: 12px; padding: 4px 10px; border-radius: 8px; font-weight: 800; display: inline-block; border: 1px solid #fdba74; }
-
     .var-title { font-size: 18px; font-weight: 800; color: #111827; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 8px; }
     .var-info-row { font-size: 13.5px; color: #374151; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 6px; line-height: 1.5; }
     .var-info-row b { color: #1f2937; }
@@ -693,10 +692,7 @@
   <!-- बीज ऑर्डर फॉर्म मोडल -->
   <div class="modal-overlay" id="seedOrderModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3>🛒 बीज ऑर्डर फॉर्म</h3>
-        <button class="modal-close" onclick="closeSeedOrderModal()">✕</button>
-      </div>
+      <div class="modal-header"><h3>🛒 बीज ऑर्डर फॉर्म</h3><button class="modal-close" onclick="closeSeedOrderModal()">✕</button></div>
       <div class="seed-order-summary" id="seedOrderSummaryBox"></div>
       <div class="form-group">
         <label>💳 भुगतान का तरीका चुनें:</label>
@@ -826,7 +822,7 @@
       <li class="drawer-item" onclick="closeDrawer(); openAdvisorFormScreen();"><span>💬</span><span id="mHelp">सलाहकार से पूछें</span></li>
       <li class="drawer-item" style="color:#dc2626; border-top:1px solid #fee2e2; margin-top:10px;" onclick="appLogout()"><span>🚪</span><span id="mLogout">लॉगआउट</span></li>
     </ul>
-    <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">CROP & SABZI DOCTOR • v14.2</div>
+    <div style="margin-top:auto; padding:16px; text-align:center; font-size:11px; color:#9ca3af; border-top:1px solid #f3f4f6;">CROP & SABZI DOCTOR • v14.3</div>
   </div>
 
   <!-- ऊपर जाने का तीर बटन -->
@@ -1184,7 +1180,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '14.2';
+    const APP_VERSION = '14.3';
     const ALLOWED_LANGUAGES = ['hi', 'en', 'mr', 'gu', 'pa', 'bn', 'te', 'ta'];
     const ADMOB_BANNER_UNIT_ID = "ca-app-pub-9080924068230638/3485494917";
     const SEEN_NOTIFICATIONS_KEY = 'seen_bell_notifications_sig_v1';
@@ -1224,9 +1220,7 @@
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAL07-rB5fhtMhiJsxVwLNeoULqGA8JZ60VHhhVYrzEYyyuzVvdUFI8JuFgNxVFcS63g/exec";
     const BASE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1F6RufBWk0pIaRutCf_Na7fqsc8y7bNgNyQjOkl3Gc7Y/gviz/tq?tqx=out:csv&sheet=';
-    const OFFLINE_SHEETS_CACHE_KEY = 'crop_sabzi_offline_sheets_v14';
     const TR_CACHE_PREFIX = 'sheet_tr_v14_';
-    const MENU_BUTTON_KEYS = ['gCrops', 'gProt', 'gSched', 'gAtoz', 'gDisc', 'gAdv', 'gComp', 'gChem', 'gServ'];
 
     const FALLBACK_PROMO_BANNERS = [
       { image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800', link: '' },
@@ -1237,31 +1231,21 @@
     const navHistory = [{ id: 'screen-home', title: 'CROP & SABZI DOCTOR' }];
     let sheetRecords = [];
     let cropPhotoSheetMap = {};
-    let buttonPhotoMap = {};
-    let footerConfigMap = {};
     let categoryPhotoMap = {};
     let companyPhotoMap = {};
     let bannerRecords = [];
     let scheduleRecords = {};
-    let scheduleRecordsByLang = {};
     let protectionRecords = {};
-    let protectionRecordsByLang = {};
     let chemicalsRecords = [];
-    let chemicalsRecordsByLang = {};
     let alertsRecords = [];
     let tipsRecords = [];
     let aiReportsRecords = [];
     let dailyStories = [];
     let videoRecords = [];
     let atozGuideRecords = {};
-    let atozGuideRecordsByLang = {};
     let privacyData = { items: [] };
     let tickerAlertsList = [];
     let notificationsList = [];
-    let allSchedRowsGlobal = [];
-    let allSchedRowsByLang = {};
-    let allProtRowsGlobal = [];
-    let allProtRowsByLang = {};
 
     let reelsMuted = true;
     let base64ImageRaw = "";
@@ -1282,17 +1266,9 @@
     let promoBannerPaused = false;
     let tickerPauseTimeout = null;
 
-    let currentActiveCategory = null;
-    let currentActiveProtectionCat = null;
-    let currentActiveProtectionCrop = null;
-    let currentActiveScheduleCat = null;
-    let currentActiveScheduleCrop = null;
-    let currentActiveChemicalCat = null;
-    let currentActiveAtoZCrop = null;
     let currentActiveVarietyIdx = null;
     let lastVarietiesList = [];
     let lastVarietiesTitle = "";
-    let cachedMandiData = null;
 
     const CROP_IMAGE_MAP = {
       'टमाटर': 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300',
@@ -1318,11 +1294,7 @@
         lblRate: "मूल्य", lblSavingValue: "बचत मूल्य", lblPackWeight: "पैकेट वजन", lblAskWhatsApp: "WhatsApp पर पूछें",
         lblCompany: "कंपनी", lblCrop: "फसल", lblSegment: "सेगमेंट", lblFeatures: "विशेषताएं",
         lblWeight: "फल का वजन / आकार", lblMaturity: "पकने का समय", lblDisease: "रोग", lblBuySeed: "खरीदे बीज",
-        lblOutOfStock: "स्टॉक खत्म है", lblSaved: "सेव हुआ", lblRemove: "हटाएं", lblNoFav: "कोई पसंदीदा किस्म सेव नहीं है",
-        lblSymptoms: "लक्षण", lblCure: "उपचार", lblTime: "समय", lblMed: "दवा", lblPurpose: "उद्देश्य",
-        lblTech: "तकनीक", lblUse: "उपयोग", lblDose: "खुराक", chatYou: "आप", chatDoc: "डॉक्टर",
-        chatThinking: "⏳ जवाब तैयार हो रहा है...", chatNetErrHead: "नेटवर्क", chatNetErrDesc: "कनेक्शन समस्या",
-        voiceNotSupported: "इस ब्राउज़र में वॉइस फीचर उपलब्ध नहीं है", offlineBanner: "📴 ऑफ़लाइन मोड: सेव्ड भाषा और डेटा चल रहा है",
+        lblOutOfStock: "स्टॉक खत्म है", voiceNotSupported: "इस ब्राउज़र में वॉइस फीचर उपलब्ध नहीं है",
         catItemVeg: "सब्जियां", catItemFruit: "फल", catItemFlower: "फूल", catItemGrain: "अनाज", catItemOther: "अन्य"
       },
       en: {
@@ -1337,11 +1309,7 @@
         lblRate: "Price", lblSavingValue: "You Save", lblPackWeight: "Pack Weight", lblAskWhatsApp: "Ask on WhatsApp",
         lblCompany: "Company", lblCrop: "Crop", lblSegment: "Segment", lblFeatures: "Features",
         lblWeight: "Fruit Weight / Size", lblMaturity: "Maturity", lblDisease: "Disease", lblBuySeed: "Buy Seeds",
-        lblOutOfStock: "Out of Stock", lblSaved: "Saved", lblRemove: "Remove", lblNoFav: "No favorite varieties saved",
-        lblSymptoms: "Symptoms", lblCure: "Cure", lblTime: "Time", lblMed: "Medicine", lblPurpose: "Purpose",
-        lblTech: "Technical", lblUse: "Usage", lblDose: "Dosage", chatYou: "You", chatDoc: "Doctor",
-        chatThinking: "⏳ Generating reply...", chatNetErrHead: "Network", chatNetErrDesc: "Connection issue",
-        voiceNotSupported: "Voice input is not supported on this browser", offlineBanner: "📴 Offline Mode: Saved language and data",
+        lblOutOfStock: "Out of Stock", voiceNotSupported: "Voice input is not supported on this browser",
         catItemVeg: "Vegetables", catItemFruit: "Fruits", catItemFlower: "Flowers", catItemGrain: "Grains", catItemOther: "Other"
       }
     };
@@ -1497,23 +1465,6 @@
       };
     }
 
-    async function translateSheetText(text, targetLang) {
-      const clean = cleanExtraIdTokens(text || '');
-      if (!clean || targetLang === 'hi' || !navigator.onLine) return clean;
-      const cacheKey = `${TR_CACHE_PREFIX}${targetLang}_${clean}`;
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) return cleanExtraIdTokens(cached);
-      try {
-        const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`);
-        if (res.ok) {
-          const data = await res.json();
-          const tr = cleanExtraIdTokens((data?.[0] || []).map(x => x[0]).join(''));
-          if (tr) { try { localStorage.setItem(cacheKey, tr); } catch (e) {} return tr; }
-        }
-      } catch (e) {}
-      return clean;
-    }
-
     async function setAppLanguage(langCode) {
       currentLang = ALLOWED_LANGUAGES.includes(langCode) ? langCode : 'hi';
       localStorage.setItem('app_lang', currentLang);
@@ -1605,7 +1556,7 @@
       const list = dailyStories.slice(0, 7);
       while (list.length < 7) list.push({ title: '🌾', type: 'photo', url: 'https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=400', icon: '🌱', desc: '' });
       container.innerHTML = list.map((st, idx) => {
-        const thumb = (st.url && st.url.startsWith('http') && st.type !== 'video') ? `<img src="${st.url.replace(/"/g, '&quot;')}">` : escapeHtml(st.icon || '🌱');
+        const thumb = (st.url && st.url.startsWith('http') && st.type !== 'video') ? `<img class="no-blend" src="${st.url.replace(/"/g, '&quot;')}">` : escapeHtml(st.icon || '🌱');
         return `<div class="story-item" onclick="openStoryPlayer(${idx})"><div class="story-ring">${thumb}</div><span class="story-name">${escapeHtml(st.title)}</span></div>`;
       }).join('');
       window.activeStories = list;
@@ -1894,13 +1845,21 @@
     function openFarmerDiscussionScreen() { openScreen('screen-farmer-discussion', 'किसान चर्चा'); loadDiscussionPosts(); }
     function showCompaniesList() {
       const comps = [...new Set(sheetRecords.map(r => r.company).filter(Boolean))];
-      document.getElementById('companiesContainer').innerHTML = comps.map(c => `<div class="brand-grid-card" onclick="showVarietiesListForCrop(sheetRecords.filter(r=>r.company===${escapeJsArg(c)}), ${escapeJsArg(c)})"><div class="brand-grid-logo-box"><span style="font-size:26px;">🏢</span></div><div class="brand-grid-title">${escapeHtml(c)}</div></div>`).join('');
+      document.getElementById('companiesContainer').innerHTML = comps.map(c => {
+        const logo = companyPhotoMap[c] || '';
+        const logoHtml = logo ? `<img src="${logo.replace(/"/g, '&quot;')}" alt="${escapeHtml(c)}" loading="lazy">` : `<span style="font-size:26px;">🏢</span>`;
+        return `<div class="brand-grid-card" onclick="showVarietiesListForCrop(sheetRecords.filter(r=>r.company===${escapeJsArg(c)}), ${escapeJsArg(c)})"><div class="brand-grid-logo-box">${logoHtml}</div><div class="brand-grid-title">${escapeHtml(c)}</div></div>`;
+      }).join('');
       openScreen('screen-companies', 'All Brands');
     }
     function showAtoZCropsScreen() {
       const crops = Object.keys(atozGuideRecords);
       document.getElementById('atozCropsContainer').className = 'visual-card-grid-4';
-      document.getElementById('atozCropsContainer').innerHTML = crops.map(c => `<div class="visual-tile-card" onclick="openAtoZDetail(${escapeJsArg(c)})"><div class="visual-tile-img-box"><span style="font-size:32px;">${getCropEmoji(c)}</span></div><div class="visual-tile-label">${escapeHtml(c)}</div></div>`).join('');
+      document.getElementById('atozCropsContainer').innerHTML = crops.map(c => {
+        const photo = cropPhotoSheetMap[c] || CROP_IMAGE_MAP[c] || '';
+        const imgHtml = photo ? `<img src="${photo.replace(/"/g, '&quot;')}" alt="${escapeHtml(c)}" loading="lazy">` : `<span style="font-size:32px;">${getCropEmoji(c)}</span>`;
+        return `<div class="visual-tile-card" onclick="openAtoZDetail(${escapeJsArg(c)})"><div class="visual-tile-img-box">${imgHtml}</div><div class="visual-tile-label">${escapeHtml(c)}</div></div>`;
+      }).join('');
       openScreen('screen-atoz-crops', 'खेती गाइड (A-Z)');
     }
     function openAtoZDetail(crop) {
@@ -1910,6 +1869,13 @@
     }
     function openProfileScreen() { closeDrawer(); openScreen('screen-profile', 'किसान प्रोफाइल'); }
     function openOnboardingLocationModal() { document.getElementById('onboardingLocationModal').classList.add('active'); }
+    function autoFillLocationFromGps(showFeedback = true) {
+      if (!navigator.geolocation) { if (showFeedback) showToast('GPS उपलब्ध नहीं'); return; }
+      navigator.geolocation.getCurrentPosition(pos => {
+        userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        if (showFeedback) showToast('GPS लोकेशन मिल गई');
+      }, () => { if (showFeedback) showToast('लोकेशन अनुमति नहीं मिली'); });
+    }
     function saveOnboardingLocation() {
       const s = document.getElementById('onboardStateInput').value.trim();
       const d = document.getElementById('onboardDistrictInput').value.trim();
@@ -1923,6 +1889,22 @@
     function startVoiceAssistant() { openScreen('screen-ai-doctor-chat', 'AI डॉक्टर'); }
     function filterByCrop(crop) { showVarietiesListForCrop(sheetRecords.filter(r => r.crop.includes(crop)), crop); }
 
+    function handleCategoryScreenSearch(query, mode) {
+      const q = (query || '').trim().toLowerCase();
+      if (!q) { renderCategoryGrid(mode === 'all' ? 'categoriesContainer' : mode === 'prot' ? 'protectionCategoriesContainer' : 'scheduleCategoriesContainer', mode === 'all' ? 'crop' : mode); return; }
+      const matches = sheetRecords.filter(r => r.crop.toLowerCase().includes(q) || r.variety.toLowerCase().includes(q));
+      const targetId = mode === 'all' ? 'categoriesContainer' : mode === 'prot' ? 'protectionCategoriesContainer' : 'scheduleCategoriesContainer';
+      document.getElementById(targetId).className = 'seed-grid-2col';
+      document.getElementById(targetId).innerHTML = matches.map((v, i) => buildSeedGridCardHtml(v, i)).join('');
+    }
+
+    function filterVisibleCropTiles(query) {
+      const q = (query || '').trim().toLowerCase();
+      document.querySelectorAll('#cropsContainer .visual-tile-card').forEach(el => {
+        el.style.display = (!q || el.innerText.toLowerCase().includes(q)) ? 'flex' : 'none';
+      });
+    }
+
     function renderCategoryGrid(containerId, mode) {
       const t = getT();
       const cats = [
@@ -1935,11 +1917,25 @@
       const el = document.getElementById(containerId);
       el.className = 'visual-card-grid-2';
       el.innerHTML = cats.map(c => {
-        const fn = mode === 'crop' ? `showVarietiesListForCrop(sheetRecords.filter(r=>r.category.includes(${escapeJsArg(c.key)})), ${escapeJsArg(c.label)})`
+        const photo = categoryPhotoMap[c.key] || '';
+        const imgHtml = photo ? `<img src="${photo.replace(/"/g, '&quot;')}" alt="${escapeHtml(c.label)}" loading="lazy">` : `<span style="font-size:34px;">${c.emoji}</span>`;
+        const fn = mode === 'crop' ? `showCropsForCategory(${escapeJsArg(c.key)}, ${escapeJsArg(c.label)})`
           : mode === 'prot' ? `renderCropListFromMap('protectionCropsContainer', protectionRecords[${escapeJsArg(c.key)}] || {}, 'prot')`
           : `renderCropListFromMap('scheduleCropsContainer', scheduleRecords[${escapeJsArg(c.key)}] || {}, 'sched')`;
-        return `<div class="visual-tile-card" onclick="${fn}"><div class="visual-tile-img-box"><span style="font-size:34px;">${c.emoji}</span></div><div class="visual-tile-label">${escapeHtml(c.label)}</div></div>`;
+        return `<div class="visual-tile-card" onclick="${fn}"><div class="visual-tile-img-box">${imgHtml}</div><div class="visual-tile-label">${escapeHtml(c.label)}</div></div>`;
       }).join('');
+    }
+
+    function showCropsForCategory(catKey, label) {
+      const crops = [...new Set(sheetRecords.filter(r => (r.category || '').includes(catKey)).map(r => r.crop).filter(Boolean))];
+      const box = document.getElementById('cropsContainer');
+      box.className = 'visual-card-grid-4';
+      box.innerHTML = crops.map(c => {
+        const photo = cropPhotoSheetMap[c] || CROP_IMAGE_MAP[c] || '';
+        const imgHtml = photo ? `<img src="${photo.replace(/"/g, '&quot;')}" alt="${escapeHtml(c)}" loading="lazy">` : `<span style="font-size:30px;">${getCropEmoji(c)}</span>`;
+        return `<div class="visual-tile-card" onclick="filterByCrop(${escapeJsArg(c)})"><div class="visual-tile-img-box">${imgHtml}</div><div class="visual-tile-label">${escapeHtml(c)}</div></div>`;
+      }).join('');
+      openScreen('screen-crops', label || catKey);
     }
 
     function renderCropListFromMap(containerId, mapObj, mode) {
@@ -1947,8 +1943,10 @@
       const screenId = mode === 'prot' ? 'screen-protection-crops' : 'screen-schedule-crops';
       document.getElementById(containerId).className = 'visual-card-grid-4';
       document.getElementById(containerId).innerHTML = crops.map(c => {
+        const photo = cropPhotoSheetMap[c] || CROP_IMAGE_MAP[c] || '';
+        const imgHtml = photo ? `<img src="${photo.replace(/"/g, '&quot;')}" alt="${escapeHtml(c)}" loading="lazy">` : `<span style="font-size:30px;">${getCropEmoji(c)}</span>`;
         const fn = mode === 'prot' ? `showCropDiseases(${escapeJsArg(c)})` : `showCropSchedule(${escapeJsArg(c)})`;
-        return `<div class="visual-tile-card" onclick="${fn}"><div class="visual-tile-img-box"><span style="font-size:30px;">${getCropEmoji(c)}</span></div><div class="visual-tile-label">${escapeHtml(c)}</div></div>`;
+        return `<div class="visual-tile-card" onclick="${fn}"><div class="visual-tile-img-box">${imgHtml}</div><div class="visual-tile-label">${escapeHtml(c)}</div></div>`;
       }).join('');
       openScreen(screenId, 'फसलें');
     }
@@ -2014,6 +2012,7 @@
         loading.style.display = 'none'; table.style.display = 'table';
       } catch (e) { loading.innerText = 'मंडी डेटा उपलब्ध नहीं'; }
     }
+    function refreshMandiWithGps() { autoFillLocationFromGps(true); fetchLiveMandiPrices(); }
 
     function calculateCropSchedule() {
       const crop = document.getElementById('calcCropSelect').value;
@@ -2154,13 +2153,16 @@
       if (isLoadingSheets && !force) return;
       isLoadingSheets = true; showLoader();
       try {
-        const [csvSheet1, csvCropPhotos, csvVideos, csvBanners, csvPriv, csvAlerts, csvTips, csvChems, csvSched, csvProt, csvAtoz] = await Promise.all([
-          fetchRawCSV('Sheet1'), fetchRawCSV('CropPhotos'), fetchRawCSV('Videos'), fetchRawCSV('Banners'),
-          fetchRawCSV('Privacy'), fetchRawCSV('PestAlerts'), fetchRawCSV('ExpertTips'), fetchRawCSV('Chemicals'),
-          fetchRawCSV('Schedule'), fetchRawCSV('Protection'), fetchRawCSV('AtoZ')
+        const [csvSheet1, csvCropPhotos, csvCatPhotos, csvCompPhotos, csvVideos, csvBanners, csvPriv, csvAlerts, csvTips, csvChems, csvSched, csvProt, csvAtoz, csvTicker, csvNotif] = await Promise.all([
+          fetchRawCSV('Sheet1'), fetchRawCSV('CropPhotos'), fetchRawCSV('CategoryPhotos'), fetchRawCSV('CompanyPhotos'),
+          fetchRawCSV('Videos'), fetchRawCSV('Banners'), fetchRawCSV('Privacy'), fetchRawCSV('PestAlerts'),
+          fetchRawCSV('ExpertTips'), fetchRawCSV('Chemicals'), fetchRawCSV('Schedule'), fetchRawCSV('Protection'),
+          fetchRawCSV('AtoZ'), fetchRawCSV('Ticket alerts'), fetchRawCSV('Notifications')
         ]);
 
         if (csvCropPhotos) parseCSV(csvCropPhotos).forEach(c => { if (c[0] && c[1]?.startsWith('http')) cropPhotoSheetMap[getStandardCropName(c[0])] = c[1]; });
+        if (csvCatPhotos) parseCSV(csvCatPhotos).forEach(c => { if (c[0] && c[1]?.startsWith('http')) categoryPhotoMap[c[0]] = c[1]; });
+        if (csvCompPhotos) parseCSV(csvCompPhotos).forEach(c => { if (c[0] && c[1]?.startsWith('http')) companyPhotoMap[c[0]] = c[1]; });
         if (csvSheet1) {
           sheetRecords = parseCSV(csvSheet1).slice(1).map(c => ({
             company: c[0] || '', crop: getStandardCropName(c[1] || ''), variety: c[2] || '',
@@ -2187,7 +2189,11 @@
           atozGuideRecords = {};
           parseCSV(csvAtoz).slice(1).forEach(c => { const cr = getStandardCropName(c[0] || ''); if (cr) atozGuideRecords[cr] = { soil: c[1] || '', sowing: c[2] || '', fertilizer: c[4] || '', irrigation: c[6] || '' }; });
         }
+        if (csvTicker) tickerAlertsList = parseCSV(csvTicker).slice(1).map(c => ({ title: c[0] || '', desc: c[1] || '' })).filter(x => x.title || x.desc);
+        if (csvNotif) notificationsList = parseCSV(csvNotif).slice(1).map(c => ({ title: c[0] || '', desc: c[1] || '' })).filter(x => x.title || x.desc);
 
+        updateTopTickerMessage();
+        renderNotificationsUI();
         renderPromoBanners();
         renderStoriesBar();
         renderDynamicVideos();
