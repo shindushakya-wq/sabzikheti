@@ -272,6 +272,13 @@
     body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
     body.dark-mode p, body.dark-mode span, body.dark-mode label,
     body.dark-mode b, body.dark-mode strong, body.dark-mode div { color: inherit; }
+.privacy-consent-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.78);z-index:9998;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(2px)}
+.privacy-consent-overlay.active{display:flex}
+.privacy-consent-card{background:#fff;color:#111827;border-radius:16px;padding:20px;max-width:400px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35);border-top:5px solid #1b5e20}
+body.dark-mode .privacy-consent-card{background:#1e2937;color:#f8fafc;border-color:#334155;border-top-color:#4ade80}
+.privacy-consent-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.privacy-btn-cancel{padding:10px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#334155;font-weight:700;font-size:13px}
+.privacy-btn-ok{padding:10px 18px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-weight:800;font-size:13.5px}
 
     button, .menu-box, .list-item, .btn-action, .fab-solution, .scroll-top-btn, .story-item, .video-card-item, .upload-opt-btn, .lang-choice-btn, .seed-grid-card, .visual-tile-card, .brand-grid-card, .footer-nav-link, .footer-social-btn, .footer-legal-link {
       transition: transform 0.1s ease, opacity 0.1s ease;
@@ -1043,6 +1050,14 @@
     .image-preview-modal.active { display: flex; }
     .image-preview-content { max-width: 100%; max-height: 85vh; object-fit: contain; border-radius: 12px; border: 2px solid white; }
     .image-preview-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.3); border: none; color: white; font-size: 26px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .privacy-consent-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.78);z-index:9998;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(2px)}
+.privacy-consent-overlay.active{display:flex}
+.privacy-consent-card{background:#fff;color:#111827;border-radius:16px;padding:20px;max-width:400px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35);border-top:5px solid #1b5e20}
+body.dark-mode .privacy-consent-card{background:#1e2937;color:#f8fafc;border-color:#334155;border-top-color:#4ade80}
+.privacy-consent-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.privacy-btn-cancel{padding:10px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#334155;font-weight:700;font-size:13px}
+.privacy-btn-ok{padding:10px 18px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-weight:800;font-size:13.5px}
+  
   </style>
 </head>
 <body>
