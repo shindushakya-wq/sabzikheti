@@ -78,11 +78,18 @@ jobs:
           p = Path("android/app/build.gradle")
           txt = p.read_text(encoding="utf-8")
 
-          store_pw = os.environ["KEYSTORE_PASSWORD"].replace("\\", "\\\\").replace('"', '\\"')
-          alias = os.environ["KEY_ALIAS"].replace("\\", "\\\\").replace('"', '\\"')
-          key_pw = os.environ["KEY_PASSWORD"].replace("\\", "\\\\").replace('"', '\\"')
+          def esc(val: str) -> str:
+              return val.replace("\\", "\\\\").replace('"', '\\"')
 
-          signing_cfg = (
+          store_pw = esc(os.environ["KEYSTORE_PASSWORD"])
+          alias = esc(os.environ["KEY_ALIAS"])
+          key_pw = esc(os.environ["KEY_PASSWORD"])
+
+          # पुरानी गलत signingConfig लाइनें हटाएं
+          txt = re.sub(r"[ \t]*signingConfig\s+signingConfigs\.\w+\s*\r?\n", "", txt)
+
+          # signingConfigs ब्लॉक बनाएं या अपडेट करें
+          signing_block = (
               "    signingConfigs {\n"
               "        release {\n"
               '            storeFile file("release-key.keystore")\n'
@@ -93,18 +100,31 @@ jobs:
               "    }\n"
           )
 
-          txt = re.sub(r"(?s)\n?\s*signingConfigs\s*\{.*?\n\s*\}\s*\n", "\n", txt, count=1)
-          txt = re.sub(r"\s*signingConfig\s+signingConfigs\.\w+\s*\n", "\n", txt)
+          if re.search(r"signingConfigs\s*\{", txt):
+              txt = re.sub(
+                  r"signingConfigs\s*\{.*?\n    \}",
+                  signing_block.strip(),
+                  txt,
+                  count=1,
+                  flags=re.S,
+              )
+          else:
+              txt = re.sub(
+                  r"([ \t]*)buildTypes\s*\{",
+                  signing_block + r"\1buildTypes {",
+                  txt,
+                  count=1,
+              )
 
-          if "buildTypes {" in txt:
-              txt = txt.replace("buildTypes {", signing_cfg + "    buildTypes {", 1)
-
+          # सिर्फ buildTypes के अंदर वाले release { ... } में signingConfig जोड़ें
           txt = re.sub(
-              r"(release\s*\{)",
+              r"(buildTypes\s*\{.*?release\s*\{)",
               r"\1\n            signingConfig signingConfigs.release",
               txt,
               count=1,
+              flags=re.S,
           )
+
           p.write_text(txt, encoding="utf-8")
           PY
 
