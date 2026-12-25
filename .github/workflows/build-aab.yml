@@ -61,37 +61,42 @@ jobs:
 
       - name: Configure Release Signing
         env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.keystore
-            python3 - << 'EOF'
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "ERROR: ANDROID_KEYSTORE_BASE64 secret is missing!"
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > android/app/release-key.keystore
+          python3 - << 'EOF'
           from pathlib import Path
 
           gradle_path = Path("android/app/build.gradle")
           g = gradle_path.read_text(encoding="utf-8")
-          signing_block = """
-          signingConfigs {
-              release {
-                  storeFile file("release-key.keystore")
-                  storePassword System.getenv("STORE_PASSWORD")
-                  keyAlias System.getenv("KEY_ALIAS")
-                  keyPassword System.getenv("KEY_PASSWORD")
-              }
-          }
-          """
+
+          signing_block = """    signingConfigs {
+        release {
+            storeFile file("release-key.keystore")
+            storePassword System.getenv("KEYSTORE_PASSWORD")
+            keyAlias System.getenv("KEY_ALIAS")
+            keyPassword System.getenv("KEY_PASSWORD")
+        }
+    }
+"""
           if "signingConfigs" not in g:
-              g = g.replace("buildTypes {", signing_block + "\n    buildTypes {")
-          g = g.replace(
-              "release {\n            minifyEnabled false",
-              "release {\n            signingConfig signingConfigs.release\n            minifyEnabled false"
-          )
+              g = g.replace("    buildTypes {", signing_block + "\n    buildTypes {", 1)
+
+          if "signingConfig signingConfigs.release" not in g:
+              g = g.replace(
+                  "release {\n            minifyEnabled false",
+                  "release {\n            signingConfig signingConfigs.release\n            minifyEnabled false",
+                  1
+              )
           gradle_path.write_text(g, encoding="utf-8")
           EOF
-          fi
 
       - name: Build Release AAB
         run: |
