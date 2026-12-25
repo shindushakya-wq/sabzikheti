@@ -71,41 +71,40 @@ jobs:
             exit 1
           fi
           echo "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > android/app/release-key.keystore
-          cat << 'EOF' > android/app/keystore.properties
-          storeFile=release-key.keystore
-          EOF
           python3 - << 'PY'
-          import os
+          import os, re
           from pathlib import Path
 
           p = Path("android/app/build.gradle")
           txt = p.read_text(encoding="utf-8")
 
-          store_pw = os.environ["KEYSTORE_PASSWORD"]
-          alias = os.environ["KEY_ALIAS"]
-          key_pw = os.environ["KEY_PASSWORD"]
+          store_pw = os.environ["KEYSTORE_PASSWORD"].replace("\\", "\\\\").replace('"', '\\"')
+          alias = os.environ["KEY_ALIAS"].replace("\\", "\\\\").replace('"', '\\"')
+          key_pw = os.environ["KEY_PASSWORD"].replace("\\", "\\\\").replace('"', '\\"')
 
-          block = (
+          signing_cfg = (
               "    signingConfigs {\n"
               "        release {\n"
-              "            storeFile file('release-key.keystore')\n"
-              f"            storePassword '{store_pw}'\n"
-              f"            keyAlias '{alias}'\n"
-              f"            keyPassword '{key_pw}'\n"
+              '            storeFile file("release-key.keystore")\n'
+              f'            storePassword "{store_pw}"\n'
+              f'            keyAlias "{alias}"\n'
+              f'            keyPassword "{key_pw}"\n'
               "        }\n"
               "    }\n"
           )
 
-          if "signingConfigs {" not in txt and "buildTypes {" in txt:
-              txt = txt.replace("buildTypes {", block + "    buildTypes {", 1)
+          txt = re.sub(r"(?s)\n?\s*signingConfigs\s*\{.*?\n\s*\}\s*\n", "\n", txt, count=1)
+          txt = re.sub(r"\s*signingConfig\s+signingConfigs\.\w+\s*\n", "\n", txt)
 
-          if "signingConfig signingConfigs.release" not in txt:
-              txt = txt.replace(
-                  "release {\n",
-                  "release {\n            signingConfig signingConfigs.release\n",
-                  1,
-              )
+          if "buildTypes {" in txt:
+              txt = txt.replace("buildTypes {", signing_cfg + "    buildTypes {", 1)
 
+          txt = re.sub(
+              r"(release\s*\{)",
+              r"\1\n            signingConfig signingConfigs.release",
+              txt,
+              count=1,
+          )
           p.write_text(txt, encoding="utf-8")
           PY
 
