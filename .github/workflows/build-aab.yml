@@ -39,6 +39,18 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Bump Android versionCode
+        run: |
+          python3 - << 'PY'
+          import re
+          from pathlib import Path
+
+          p = Path("android/app/build.gradle")
+          txt = p.read_text(encoding="utf-8")
+          txt = re.sub(r"\bversionCode\s+1\b", "versionCode 2", txt, count=1)
+          p.write_text(txt, encoding="utf-8")
+          PY
+
       - name: Add AdMob App ID
         run: |
           python3 - << 'EOF'
