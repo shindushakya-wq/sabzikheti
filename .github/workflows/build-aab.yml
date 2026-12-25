@@ -77,15 +77,17 @@ jobs:
           gradle_path = Path("android/app/build.gradle")
           g = gradle_path.read_text(encoding="utf-8")
 
-          signing_block = """    signingConfigs {
-        release {
-            storeFile file("release-key.keystore")
-            storePassword System.getenv("KEYSTORE_PASSWORD")
-            keyAlias System.getenv("KEY_ALIAS")
-            keyPassword System.getenv("KEY_PASSWORD")
-        }
-    }
-"""
+          signing_block = (
+              "    signingConfigs {\n"
+              "        release {\n"
+              "            storeFile file(\"release-key.keystore\")\n"
+              "            storePassword System.getenv(\"KEYSTORE_PASSWORD\")\n"
+              "            keyAlias System.getenv(\"KEY_ALIAS\")\n"
+              "            keyPassword System.getenv(\"KEY_PASSWORD\")\n"
+              "        }\n"
+              "    }\n"
+          )
+
           if "signingConfigs" not in g:
               g = g.replace("    buildTypes {", signing_block + "\n    buildTypes {", 1)
 
@@ -93,7 +95,7 @@ jobs:
               g = g.replace(
                   "release {\n            minifyEnabled false",
                   "release {\n            signingConfig signingConfigs.release\n            minifyEnabled false",
-                  1
+                  1,
               )
           gradle_path.write_text(g, encoding="utf-8")
           EOF
