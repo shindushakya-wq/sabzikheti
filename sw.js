@@ -1,7 +1,7 @@
-const STATIC_CACHE = 'crop-sabzi-doctor-static-v4';
-const SHEET_CACHE = 'crop-sabzi-doctor-sheets-v4';
-const MEDIA_CACHE = 'crop-sabzi-doctor-media-v4';
-const TRANSLATE_CACHE = 'crop-sabzi-doctor-translate-v4';
+const STATIC_CACHE = 'crop-sabzi-doctor-static-v5';
+const SHEET_CACHE = 'crop-sabzi-doctor-sheets-v5';
+const MEDIA_CACHE = 'crop-sabzi-doctor-media-v5';
+const TRANSLATE_CACHE = 'crop-sabzi-doctor-translate-v5';
 const ACTIVE_CACHES = [STATIC_CACHE, SHEET_CACHE, MEDIA_CACHE, TRANSLATE_CACHE];
 
 const CORE_ASSETS = [
@@ -31,6 +31,14 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const reqUrl = new URL(event.request.url);
+
+  // Google Drive / lh3 इमेज को sw.js से बाहर रखें, सीधा लोड होने दें
+  if (
+    reqUrl.hostname.includes('googleusercontent.com') ||
+    reqUrl.hostname.includes('drive.google.com')
+  ) {
+    return;
+  }
 
   // 1. Google Sheets CSV डेटा: पहले नेटवर्क, ऑफ़लाइन में कैश
   if (reqUrl.hostname.includes('docs.google.com') && reqUrl.pathname.includes('/gviz/tq')) {
@@ -69,7 +77,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. इमेजेज: पहले कैश, फिर नेटवर्क
+  // 3. बाकी इमेजेज: पहले कैश, फिर नेटवर्क
   if (event.request.destination === 'image') {
     event.respondWith(
       caches.match(event.request).then((cached) => {
